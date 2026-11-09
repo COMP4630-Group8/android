@@ -1,0 +1,65 @@
+buildscript {
+    repositories {
+        google()
+    }
+    dependencies {
+        classpath(
+                "androidx.navigation:navigation-safe-args-gradle-plugin:2.10.2"
+        )
+    }
+}
+
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+apply plugin: "androidx.navigation.safeargs"
+
+android {
+    namespace 'com.petersoboyejo.tasktracker'
+    compileSdk {
+        version = release(37)
+    }
+
+    defaultConfig {
+        applicationId "com.petersoboyejo.tasktracker"
+        minSdk 24
+        targetSdk 37
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            optimization {
+                enable false
+            }
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        viewBinding = true
+    }
+}
+
+dependencies {
+    implementation("androidx.navigation:navigation-fragment:2.10.2")
+    implementation("androidx.navigation:navigation-ui:2.10.2")
+    implementation("androidx.navigation:navigation-fragment-ktx:2.10.2")
+    implementation("androidx.navigation:navigation-ui-ktx:2.10.2")
+
+    implementation libs.activity.ktx
+    implementation libs.appcompat
+    implementation libs.cardview
+    implementation libs.constraintlayout
+    implementation libs.material
+
+    testImplementation libs.junit
+    androidTestImplementation libs.espresso.core
+    androidTestImplementation libs.ext.junit
+}

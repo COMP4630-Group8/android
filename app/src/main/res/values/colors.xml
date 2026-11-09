@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="brand_primary_emerald">#00DC82</color>
+    <color name="brand_primary_emerald_translucent">#192722</color>
+    <color name="md_theme_dark_surface">#111316</color>
+    <color name="md_theme_dark_surfaceContainerLow">#1A1C1F</color>
+    <color name="md_theme_dark_surfaceContainer">#202226</color>
+    <color name="md_theme_dark_surfaceContainerHighest">#37393D</color>
+    <color name="md_theme_dark_surfaceContainerLowest">#0C0E11</color>
+    <color name="md_theme_dark_onSurface">#E3E2E6</color>
+    <color name="md_theme_dark_onSurfaceVariant">#94969C</color>
+    <color name="md_theme_dark_outlineVariant">#2E3136</color>
+    <color name="amber_400">#FBBF24</color>
+</resources>
