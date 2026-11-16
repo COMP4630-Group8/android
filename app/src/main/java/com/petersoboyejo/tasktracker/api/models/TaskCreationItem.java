@@ -1,4 +1,4 @@
-package com.petersoboyejo.tasktracker.models;
+package com.petersoboyejo.tasktracker.api.models;
 
 public class TaskCreationItem {
     private String title, description;

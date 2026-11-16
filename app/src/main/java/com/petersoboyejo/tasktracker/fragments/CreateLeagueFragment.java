@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SimpleItemAnimator;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -27,7 +26,8 @@ import com.petersoboyejo.tasktracker.R;
 import com.petersoboyejo.tasktracker.adapters.OnTaskCreationListener;
 import com.petersoboyejo.tasktracker.adapters.TaskCreationAdapter;
 import com.petersoboyejo.tasktracker.databinding.FragmentCreateLeagueBinding;
-import com.petersoboyejo.tasktracker.models.TaskCreationItem;
+import com.petersoboyejo.tasktracker.dialogs.LoadingDialog;
+import com.petersoboyejo.tasktracker.api.models.TaskCreationItem;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +45,7 @@ public class CreateLeagueFragment extends Fragment {
 
     private DatePickerFragment startDatePicker, endDatePicker;
     private List<TaskCreationItem> newTasks;
+    private LoadingDialog loadingDialog;
 
     public CreateLeagueFragment() {}
 
@@ -64,6 +65,9 @@ public class CreateLeagueFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
 
         super.onViewCreated(view, savedInstanceState);
+        // Alert Dialog Init
+        loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
+        // Toolbar Config
         MenuHost menuHost = requireActivity();
         menuHost.addMenuProvider(new MenuProvider() {
             @Override
@@ -73,6 +77,7 @@ public class CreateLeagueFragment extends Fragment {
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
                 if (menuItem.getItemId() == R.id.action_submit) {
+                    loadingDialog.show();
                     return true;
                 }
                 return false;

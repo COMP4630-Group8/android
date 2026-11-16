@@ -3,7 +3,6 @@ package com.petersoboyejo.tasktracker.adapters;
 import android.annotation.SuppressLint;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,14 +10,13 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
-import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.petersoboyejo.tasktracker.R;
-import com.petersoboyejo.tasktracker.models.TaskCreationItem;
+import com.petersoboyejo.tasktracker.api.models.TaskCreationItem;
 
 import java.util.List;
 
