@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -53,6 +54,8 @@ public class LeaguesFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        TextView leagueCountTV = binding.leagueCountTV;
         RecyclerView recyclerView = binding.rvActiveEvents;
         ExtendedFloatingActionButton createLeagueButton = binding.fabCreateLeague;
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -71,6 +74,7 @@ public class LeaguesFragment extends Fragment {
             List<LeagueListItem> events = api.getEvents();
             LeaguesAdapter adapter = new LeaguesAdapter(events);
             recyclerView.setAdapter(adapter);
+            leagueCountTV.setText(String.format("%d in progress", events.size()));
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }

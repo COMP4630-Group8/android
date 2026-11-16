@@ -2,8 +2,23 @@
     <style name="Base.Theme.TaskTracker" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_primary_emerald</item>
         <item name="android:statusBarColor">@color/md_theme_dark_surface</item>
-        <!-- Change this to false for a dark background -->
         <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="DatePickerTheme" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="android:windowBackground">#181B1D</item>
+        <item name="colorSurface">#181B1D</item>
+        <item name="android:textColorPrimary">#F3F4F6</item>
+        <item name="android:textColorSecondary">#9CA3AF</item>
+        <item name="colorAccent">#00D97E</item>
+        <item name="colorPrimary">#00D97E</item>
+        <item name="colorOnPrimary">#0F1112</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/WhiteDialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/WhiteDialogButton</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+    </style>
+    <style name="WhiteDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">#FFFFFF</item>
     </style>
     <style name="Theme.TaskTracker" parent="Base.Theme.TaskTracker" />
 </resources>

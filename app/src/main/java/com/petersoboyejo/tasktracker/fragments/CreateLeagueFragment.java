@@ -2,48 +2,34 @@ package com.petersoboyejo.tasktracker.fragments;
 
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.DatePicker;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import com.petersoboyejo.tasktracker.R;
+import com.petersoboyejo.tasktracker.databinding.FragmentCreateLeagueBinding;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link CreateLeagueFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Calendar;
+import java.util.Locale;
+
 public class CreateLeagueFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    FragmentCreateLeagueBinding binding;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    public CreateLeagueFragment() {}
 
-    public CreateLeagueFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment CreateLeagueFragment.
-     */
-    // TODO: Rename and change types and number of parameters
     public static CreateLeagueFragment newInstance(String param1, String param2) {
         CreateLeagueFragment fragment = new CreateLeagueFragment();
         Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
         fragment.setArguments(args);
         return fragment;
     }
@@ -51,16 +37,64 @@ public class CreateLeagueFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_create_league, container, false);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        DatePickerFragment startDatePicker = new DatePickerFragment("startDate", 0);
+
+        DatePickerFragment endDatePicker = new DatePickerFragment("endDate", 30);
+
+        TextView startDateEditText = binding.startDateEditText;
+        TextView endDateEditText = binding.endDateEditText;
+
+        // Init UI elements
+        startDateEditText.setText(startDatePicker.getFormattedDate());
+        endDateEditText.setText(endDatePicker.getFormattedDate());
+
+        // Listeners
+        startDateEditText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startDatePicker.show(getParentFragmentManager(), "startDate");
+            }
+        });
+
+        endDateEditText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                endDatePicker.show(getParentFragmentManager(), "endDate");
+            }
+        });
+
+        getParentFragmentManager().setFragmentResultListener("startDate", this, (requestKey, bundle) -> {
+            String dateResult = bundle.getString("selectedDate");
+            if (dateResult != null) {
+                startDateEditText.setText(dateResult);
+            }
+        });
+
+        getParentFragmentManager().setFragmentResultListener("endDate", this, (requestKey, bundle) -> {
+            String dateResult = bundle.getString("selectedDate");
+            if (dateResult != null) {
+                endDateEditText.setText(dateResult);
+            }
+        });
+
     }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentCreateLeagueBinding.inflate(inflater, container, false);
+        return binding.getRoot();
+    }
+
+    private String getFormattedDate (int offset) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DAY_OF_YEAR, offset);
+        SimpleDateFormat sdf = new SimpleDateFormat("MMMM, dd yyyy", Locale.ENGLISH);
+        return sdf.format(calendar.getTime());
+    }
+
 }

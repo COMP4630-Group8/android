@@ -37,6 +37,7 @@
                     android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
                 <TextView
+                    android:id="@+id/leagueCountTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
