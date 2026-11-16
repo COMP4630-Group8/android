@@ -20,5 +20,9 @@
     <style name="WhiteDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
         <item name="android:textColor">#FFFFFF</item>
     </style>
+    <style name="MainToolbarTheme" parent="">
+        <item name="actionMenuTextColor">@color/brand_primary_emerald</item>
+        <item name="android:actionMenuTextColor">@color/brand_primary_emerald</item>
+    </style>
     <style name="Theme.TaskTracker" parent="Base.Theme.TaskTracker" />
 </resources>
