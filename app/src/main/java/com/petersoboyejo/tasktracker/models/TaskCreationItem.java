@@ -8,7 +8,7 @@ public class TaskCreationItem {
     public TaskCreationItem() {
         this.title = "";
         this.description = "";
-        this.points = 0;
+        this.points = 50;
         this.acceptsImage = false;
     }
 
@@ -37,7 +37,9 @@ public class TaskCreationItem {
     }
 
     public void setPoints(int points) {
-        this.points = points;
+        if (points >= 50) {
+            this.points = points;
+        }
     }
 
     public void setAcceptsImage(boolean acceptsImage) {

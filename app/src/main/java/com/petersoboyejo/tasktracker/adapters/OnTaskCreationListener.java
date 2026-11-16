@@ -4,7 +4,8 @@ package com.petersoboyejo.tasktracker.adapters;
 public interface OnTaskCreationListener {
     void onTaskTitleChanged(int position, String title);
     void onTaskDescriptionChanged(int position, String description);
-    void onTaskPointsChanged(int position, int points);
+    void onTaskPointsIncreased(int position);
+    void onTaskPointsDecreased(int position);
     void onTaskImagePermsChanged(int position, boolean imagePerms);
     void onTaskRemoved(int position);
 }

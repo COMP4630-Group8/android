@@ -3,6 +3,7 @@ package com.petersoboyejo.tasktracker.adapters;
 import android.annotation.SuppressLint;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,12 +15,9 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.navigation.NavDirections;
-import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.petersoboyejo.tasktracker.R;
-import com.petersoboyejo.tasktracker.fragments.LeaguesFragmentDirections;
 import com.petersoboyejo.tasktracker.models.TaskCreationItem;
 
 import java.util.List;
@@ -45,11 +43,11 @@ public class TaskCreationAdapter extends RecyclerView.Adapter<TaskCreationAdapte
     @Override
     public void onBindViewHolder(@NonNull TaskCreationHolder holder, int position) {
         TaskCreationItem task = tasks.get(position);
-        // TODO: Configure Seekbar
         holder.title.setText(task.getTitle());
         holder.description.setText(task.getDescription());
         holder.imagePerms.setChecked(task.isAcceptsImage());
         holder.taskCount.setText(String.format("Task %d", position + 1));
+        holder.newTaskPoints.setText(String.format("%dpts", task.getPoints()));
         if (tasks.size() == 1) {
             holder.removeNewTaskButton.setVisibility(View.INVISIBLE);
         } else {
@@ -63,10 +61,9 @@ public class TaskCreationAdapter extends RecyclerView.Adapter<TaskCreationAdapte
     }
 
     static class TaskCreationHolder extends RecyclerView.ViewHolder {
-        TextView taskCount;
+        TextView taskCount, newTaskPoints;
         EditText title, description;
-        Button removeNewTaskButton;
-        SeekBar points;
+        Button removeNewTaskButton, subtractPointsButton, increasePointsButton;
         CheckBox imagePerms;
         public TaskCreationHolder(@NonNull View itemView, OnTaskCreationListener listener) {
 
@@ -75,12 +72,35 @@ public class TaskCreationAdapter extends RecyclerView.Adapter<TaskCreationAdapte
             // View definitions
             title = itemView.findViewById(R.id.newTaskTitle);
             description = itemView.findViewById(R.id.newTaskDescription);
-            points = itemView.findViewById(R.id.newTaskPointValue);
             imagePerms = itemView.findViewById(R.id.newTaskUploadPerms);
             taskCount = itemView.findViewById(R.id.taskCount);
             removeNewTaskButton = itemView.findViewById(R.id.removeNewTaskButton);
 
-            // Listeners
+            newTaskPoints = itemView.findViewById(R.id.newTaskPoints);
+            subtractPointsButton = itemView.findViewById(R.id.subtractPointsButton);
+            increasePointsButton = itemView.findViewById(R.id.increasePointsButton);
+
+            // Button Listeners
+            increasePointsButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    int currentPosition = getBindingAdapterPosition();
+                    if (currentPosition != RecyclerView.NO_POSITION && listener != null) {
+                        listener.onTaskPointsIncreased(currentPosition);
+                    }
+                }
+            });
+
+            subtractPointsButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    int currentPosition = getBindingAdapterPosition();
+                    if (currentPosition != RecyclerView.NO_POSITION && listener != null) {
+                        listener.onTaskPointsDecreased(currentPosition);
+                    }
+                }
+            });
+
             removeNewTaskButton.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

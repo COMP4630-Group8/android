@@ -4,10 +4,13 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SimpleItemAnimator;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,17 +22,15 @@ import com.petersoboyejo.tasktracker.adapters.TaskCreationAdapter;
 import com.petersoboyejo.tasktracker.databinding.FragmentCreateLeagueBinding;
 import com.petersoboyejo.tasktracker.models.TaskCreationItem;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
 
 public class CreateLeagueFragment extends Fragment {
 
     private FragmentCreateLeagueBinding binding;
 
     private TaskCreationAdapter adapter;
+    private NestedScrollView scrollView;
 
     private TextView startDateEditText, endDateEditText, newTaskCount;
     private RecyclerView recyclerView;
@@ -60,6 +61,7 @@ public class CreateLeagueFragment extends Fragment {
         newTaskCount = binding.newTasksCount;
         recyclerView = binding.rvTaskCreationItems;
         addTaskButton = binding.addTaskButton;
+        scrollView = binding.createLeagueScrollView;
 
         startDatePicker = new DatePickerFragment("startDate", 0);
         endDatePicker = new DatePickerFragment("endDate", 30);
@@ -69,9 +71,14 @@ public class CreateLeagueFragment extends Fragment {
         endDateEditText.setText(endDatePicker.getFormattedDate());
 
         // RecyclerView and Adapter
-        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         newTasks = new ArrayList<>();
         newTasks.add(new TaskCreationItem()); // Add 1 default task card
+        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+
+        if (recyclerView.getItemAnimator() instanceof SimpleItemAnimator) {
+            ((SimpleItemAnimator) recyclerView.getItemAnimator()).setSupportsChangeAnimations(false);
+        }
+
         adapter = new TaskCreationAdapter(newTasks, new OnTaskCreationListener() {
             @Override
             public void onTaskTitleChanged(int position, String title) {
@@ -82,8 +89,16 @@ public class CreateLeagueFragment extends Fragment {
                 newTasks.get(position).setDescription(description);
             }
             @Override
-            public void onTaskPointsChanged(int position, int points) {
-                // TODO
+            public void onTaskPointsDecreased(int position) {
+                int currentPoints = newTasks.get(position).getPoints();
+                newTasks.get(position).setPoints(currentPoints - 50);
+                adapter.notifyItemChanged(position);
+            }
+            @Override
+            public void onTaskPointsIncreased(int position) {
+                int currentPoints = newTasks.get(position).getPoints();
+                newTasks.get(position).setPoints(currentPoints + 50);
+                adapter.notifyItemChanged(position);
             }
             @Override
             public void onTaskImagePermsChanged(int position, boolean imagePerms) {
@@ -106,7 +121,9 @@ public class CreateLeagueFragment extends Fragment {
                 newTasks.add(insertPosition, new TaskCreationItem());
                 adapter.notifyItemInserted(insertPosition);
                 updateUI();
-                // TODO: Scroll if possible after adding a task
+                scrollView.post(() -> {
+                    scrollView.fullScroll(View.FOCUS_DOWN);
+                });
             }
         });
 
