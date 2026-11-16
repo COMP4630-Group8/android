@@ -5,25 +5,38 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.DatePicker;
+import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
+import com.petersoboyejo.tasktracker.adapters.OnTaskCreationListener;
+import com.petersoboyejo.tasktracker.adapters.TaskCreationAdapter;
 import com.petersoboyejo.tasktracker.databinding.FragmentCreateLeagueBinding;
+import com.petersoboyejo.tasktracker.models.TaskCreationItem;
 
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Locale;
 
 public class CreateLeagueFragment extends Fragment {
 
-    FragmentCreateLeagueBinding binding;
+    private FragmentCreateLeagueBinding binding;
+
+    private TaskCreationAdapter adapter;
+
+    private TextView startDateEditText, endDateEditText, newTaskCount;
+    private RecyclerView recyclerView;
+    private Button addTaskButton;
+
+    private DatePickerFragment startDatePicker, endDatePicker;
+    private List<TaskCreationItem> newTasks;
 
     public CreateLeagueFragment() {}
 
@@ -42,18 +55,61 @@ public class CreateLeagueFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
 
-        DatePickerFragment startDatePicker = new DatePickerFragment("startDate", 0);
+        startDateEditText = binding.startDateEditText;
+        endDateEditText = binding.endDateEditText;
+        newTaskCount = binding.newTasksCount;
+        recyclerView = binding.rvTaskCreationItems;
+        addTaskButton = binding.addTaskButton;
 
-        DatePickerFragment endDatePicker = new DatePickerFragment("endDate", 30);
-
-        TextView startDateEditText = binding.startDateEditText;
-        TextView endDateEditText = binding.endDateEditText;
+        startDatePicker = new DatePickerFragment("startDate", 0);
+        endDatePicker = new DatePickerFragment("endDate", 30);
 
         // Init UI elements
         startDateEditText.setText(startDatePicker.getFormattedDate());
         endDateEditText.setText(endDatePicker.getFormattedDate());
 
+        // RecyclerView and Adapter
+        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        newTasks = new ArrayList<>();
+        newTasks.add(new TaskCreationItem()); // Add 1 default task card
+        adapter = new TaskCreationAdapter(newTasks, new OnTaskCreationListener() {
+            @Override
+            public void onTaskTitleChanged(int position, String title) {
+                newTasks.get(position).setTitle(title);
+            }
+            @Override
+            public void onTaskDescriptionChanged(int position, String description) {
+                newTasks.get(position).setDescription(description);
+            }
+            @Override
+            public void onTaskPointsChanged(int position, int points) {
+                // TODO
+            }
+            @Override
+            public void onTaskImagePermsChanged(int position, boolean imagePerms) {
+                newTasks.get(position).setAcceptsImage(imagePerms);
+            }
+            @Override
+            public void onTaskRemoved(int position) {
+                newTasks.remove(position);
+                adapter.notifyItemRemoved(position);
+                updateUI();
+            }
+        });
+        recyclerView.setAdapter(adapter);
+
         // Listeners
+        addTaskButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                int insertPosition = newTasks.size();
+                newTasks.add(insertPosition, new TaskCreationItem());
+                adapter.notifyItemInserted(insertPosition);
+                updateUI();
+                // TODO: Scroll if possible after adding a task
+            }
+        });
+
         startDateEditText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -82,6 +138,8 @@ public class CreateLeagueFragment extends Fragment {
             }
         });
 
+        updateUI();
+
     }
 
     @Override
@@ -90,11 +148,10 @@ public class CreateLeagueFragment extends Fragment {
         return binding.getRoot();
     }
 
-    private String getFormattedDate (int offset) {
-        Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DAY_OF_YEAR, offset);
-        SimpleDateFormat sdf = new SimpleDateFormat("MMMM, dd yyyy", Locale.ENGLISH);
-        return sdf.format(calendar.getTime());
+    private void updateUI() {
+        // Refresh everything in the Recycler View starting from position 0
+        adapter.notifyItemRangeChanged(0, newTasks.size());
+        newTaskCount.setText(String.format("Tasks (%d)", newTasks.size()));
     }
 
 }

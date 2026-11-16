@@ -12,5 +12,7 @@
     <color name="md_theme_dark_onSurface">#E3E2E6</color>
     <color name="md_theme_dark_onSurfaceVariant">#94969C</color>
     <color name="md_theme_dark_outlineVariant">#2E3136</color>
+    <color name="md_red_800">#C62828</color>
+    <color name="md_red_800_translucent">#4d3133</color>
     <color name="amber_400">#FBBF24</color>
 </resources>
