@@ -91,21 +91,26 @@
                 android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
         </LinearLayout>
+
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            app:cardCornerRadius="12dp"
             app:cardBackgroundColor="@color/md_theme_dark_surfaceContainerLowest"
+            app:cardCornerRadius="12dp"
             app:strokeWidth="0dp">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@drawable/bg_action_card"
                 android:orientation="vertical"
-                android:padding="12dp">
+                android:padding="20dp">
+
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="5dp">
 
                     <TextView
                         android:id="@+id/progressTV"
@@ -125,16 +130,17 @@
                         android:textColor="@color/brand_primary_emerald"
                         android:textStyle="bold" />
                 </RelativeLayout>
+
                 <com.google.android.material.progressindicator.LinearProgressIndicator
                     android:id="@+id/progressTasks"
                     android:layout_width="match_parent"
                     android:layout_height="6dp"
                     android:layout_marginTop="8dp"
                     android:progress="17"
-                    app:trackCornerRadius="3dp"
-                    app:trackStopIndicatorSize="0dp"
                     app:indicatorColor="@color/brand_primary_emerald"
-                    app:trackColor="@color/md_theme_dark_surfaceContainerHighest" />
+                    app:trackColor="@color/md_theme_dark_surfaceContainerHighest"
+                    app:trackCornerRadius="3dp"
+                    app:trackStopIndicatorSize="0dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <RelativeLayout
@@ -143,6 +149,7 @@
             android:layout_marginTop="12dp">
 
             <Button
+                android:id="@+id/viewLeagueButton"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

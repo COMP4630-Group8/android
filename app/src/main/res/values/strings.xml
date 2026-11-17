@@ -50,7 +50,7 @@
     </plurals>
     <string name="card_progress">Your progress (%2$s/%2$s)</string>
     <string name="card_percent_progress">%2$s\%</string>
-    <string name="card_view_event_button">View Event</string>
+    <string name="card_view_event_button">View League</string>
 
     <!-- Settings -->
 

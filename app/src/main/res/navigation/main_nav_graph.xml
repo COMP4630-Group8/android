@@ -12,6 +12,9 @@
         <action
             android:id="@+id/action_leaguesFragment_to_createLeagueFragment"
             app:destination="@id/createLeagueFragment" />
+        <action
+            android:id="@+id/action_leaguesFragment_to_leagueDetailsFragment"
+            app:destination="@id/leagueDetailsFragment" />
     </fragment>
     <fragment
         android:id="@+id/feedFragment"
@@ -27,5 +30,18 @@
         android:id="@+id/createLeagueFragment"
         android:name="com.petersoboyejo.tasktracker.fragments.CreateLeagueFragment"
         android:label="Create League"
-        tools:layout="@layout/fragment_create_league" />
+        tools:layout="@layout/fragment_create_league" >
+        <action
+            android:id="@+id/action_createLeagueFragment_to_leagueDetailsFragment"
+            app:destination="@id/leagueDetailsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/leagueDetailsFragment"
+        android:name="com.petersoboyejo.tasktracker.fragments.LeagueDetailsFragment"
+        android:label="League Details"
+        tools:layout="@layout/fragment_league_details" >
+        <argument
+            android:name="id"
+            app:argType="string" />
+    </fragment>
 </navigation>

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -13,20 +14,23 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.petersoboyejo.tasktracker.R;
 import com.petersoboyejo.tasktracker.api.models.League;
 
+import java.util.Collections;
 import java.util.List;
 
 public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEventsHolder> {
 
-    private final List<League> eventsList;
-    public LeaguesAdapter(List<League> eventsList) {
+    private static List<League> eventsList = Collections.emptyList();
+    private final OnLeaguesListener listener;
+    public LeaguesAdapter(List<League> eventsList, OnLeaguesListener listener) {
         this.eventsList = eventsList;
+        this.listener = listener;
     }
 
     @NonNull
     @Override
     public ActiveEventsHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_league_card, parent, false);
-        return new ActiveEventsHolder(view);
+        return new ActiveEventsHolder(view, listener);
     }
 
     @SuppressLint("SetTextI18n")
@@ -52,7 +56,8 @@ public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEv
         TextView eventTitle, hostName, timeStarted, timeEnds, participants;
         TextView progressTV, progressPercentageTV;
         LinearProgressIndicator progressIndicator;
-        public ActiveEventsHolder(@NonNull View itemView) {
+        Button viewLeagueButton;
+        public ActiveEventsHolder(@NonNull View itemView, OnLeaguesListener listener) {
             super(itemView);
             eventTitle = itemView.findViewById(R.id.tvEventTitle);
             hostName = itemView.findViewById(R.id.tvEventHost);
@@ -62,6 +67,18 @@ public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEv
             progressIndicator = itemView.findViewById(R.id.progressTasks);
             progressTV = itemView.findViewById(R.id.progressTV);
             progressPercentageTV = itemView.findViewById(R.id.progressPercentTV);
+            viewLeagueButton = itemView.findViewById(R.id.viewLeagueButton);
+
+            // Button Listeners
+            viewLeagueButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    int currentPosition = getBindingAdapterPosition();
+                    if (currentPosition != RecyclerView.NO_POSITION && listener != null) {
+                        listener.onViewEventClicked(currentPosition);
+                    }
+                }
+            });
 
         }
     }
