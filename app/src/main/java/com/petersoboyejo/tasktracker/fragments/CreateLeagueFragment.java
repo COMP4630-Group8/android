@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SimpleItemAnimator;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -20,16 +21,22 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import com.petersoboyejo.tasktracker.R;
 import com.petersoboyejo.tasktracker.adapters.OnTaskCreationListener;
 import com.petersoboyejo.tasktracker.adapters.TaskCreationAdapter;
+import com.petersoboyejo.tasktracker.api.Utils;
+import com.petersoboyejo.tasktracker.api.models.CreateLeagueRequest;
 import com.petersoboyejo.tasktracker.databinding.FragmentCreateLeagueBinding;
 import com.petersoboyejo.tasktracker.dialogs.LoadingDialog;
 import com.petersoboyejo.tasktracker.api.models.TaskCreationItem;
 
+import org.json.JSONException;
+
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 public class CreateLeagueFragment extends Fragment {
@@ -39,6 +46,7 @@ public class CreateLeagueFragment extends Fragment {
     private TaskCreationAdapter adapter;
     private NestedScrollView scrollView;
 
+    private EditText newLeagueNameEditText;
     private TextView startDateEditText, endDateEditText, newTaskCount;
     private RecyclerView recyclerView;
     private Button addTaskButton;
@@ -77,13 +85,14 @@ public class CreateLeagueFragment extends Fragment {
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
                 if (menuItem.getItemId() == R.id.action_submit) {
-                    loadingDialog.show();
+                    submitForm();
                     return true;
                 }
                 return false;
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
+        newLeagueNameEditText = binding.newLeagueNameEditText;
         startDateEditText = binding.startDateEditText;
         endDateEditText = binding.endDateEditText;
         newTaskCount = binding.newTasksCount;
@@ -197,6 +206,16 @@ public class CreateLeagueFragment extends Fragment {
         // Refresh everything in the Recycler View starting from position 0
         adapter.notifyItemRangeChanged(0, newTasks.size());
         newTaskCount.setText(String.format("Tasks (%d)", newTasks.size()));
+    }
+
+    private void submitForm() {
+        CreateLeagueRequest request = new CreateLeagueRequest(
+                newLeagueNameEditText.getText().toString(),
+                startDatePicker.getDate(),
+                endDatePicker.getDate(),
+                newTasks
+        );
+        loadingDialog.show();
     }
 
 }

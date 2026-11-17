@@ -16,10 +16,9 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.petersoboyejo.tasktracker.adapters.LeaguesAdapter;
 import com.petersoboyejo.tasktracker.api.Client;
-import com.petersoboyejo.tasktracker.api.models.LeagueListItem;
+import com.petersoboyejo.tasktracker.api.models.League;
 import com.petersoboyejo.tasktracker.databinding.FragmentLeaguesBinding;
 
 import org.json.JSONException;
@@ -71,7 +70,7 @@ public class LeaguesFragment extends Fragment {
         });
 
         try {
-            List<LeagueListItem> events = api.getEvents();
+            List<League> events = api.getEvents();
             LeaguesAdapter adapter = new LeaguesAdapter(events);
             recyclerView.setAdapter(adapter);
             leagueCountTV.setText(String.format("%d in progress", events.size()));

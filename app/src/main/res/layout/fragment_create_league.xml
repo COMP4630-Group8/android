@@ -37,7 +37,7 @@
                     android:textStyle="bold" />
 
                 <EditText
-                    android:id="@+id/editTextText"
+                    android:id="@+id/newLeagueNameEditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/rounded_edittext"

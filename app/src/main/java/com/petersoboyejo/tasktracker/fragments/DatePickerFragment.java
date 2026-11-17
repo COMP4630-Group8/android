@@ -5,11 +5,7 @@ package com.petersoboyejo.tasktracker.fragments;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
 import android.widget.DatePicker;
-
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.DialogFragment;
 
 import com.petersoboyejo.tasktracker.R;
