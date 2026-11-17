@@ -2,48 +2,64 @@ package com.petersoboyejo.tasktracker.fragments;
 
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.view.MenuHost;
+import androidx.core.view.MenuProvider;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Lifecycle;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SimpleItemAnimator;
 
+import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 
 import com.petersoboyejo.tasktracker.R;
+import com.petersoboyejo.tasktracker.adapters.OnTaskCreationListener;
+import com.petersoboyejo.tasktracker.adapters.TaskCreationAdapter;
+import com.petersoboyejo.tasktracker.api.Utils;
+import com.petersoboyejo.tasktracker.api.models.CreateLeagueRequest;
+import com.petersoboyejo.tasktracker.databinding.FragmentCreateLeagueBinding;
+import com.petersoboyejo.tasktracker.dialogs.LoadingDialog;
+import com.petersoboyejo.tasktracker.api.models.TaskCreationItem;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link CreateLeagueFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import org.json.JSONException;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+
 public class CreateLeagueFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private FragmentCreateLeagueBinding binding;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private TaskCreationAdapter adapter;
+    private NestedScrollView scrollView;
 
-    public CreateLeagueFragment() {
-        // Required empty public constructor
-    }
+    private EditText newLeagueNameEditText;
+    private TextView startDateEditText, endDateEditText, newTaskCount;
+    private RecyclerView recyclerView;
+    private Button addTaskButton;
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment CreateLeagueFragment.
-     */
-    // TODO: Rename and change types and number of parameters
+    private DatePickerFragment startDatePicker, endDatePicker;
+    private List<TaskCreationItem> newTasks;
+    private LoadingDialog loadingDialog;
+
+    public CreateLeagueFragment() {}
+
     public static CreateLeagueFragment newInstance(String param1, String param2) {
         CreateLeagueFragment fragment = new CreateLeagueFragment();
         Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
         fragment.setArguments(args);
         return fragment;
     }
@@ -51,16 +67,155 @@ public class CreateLeagueFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_create_league, container, false);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+        // Alert Dialog Init
+        loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
+        // Toolbar Config
+        MenuHost menuHost = requireActivity();
+        menuHost.addMenuProvider(new MenuProvider() {
+            @Override
+            public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
+                menuInflater.inflate(R.menu.menu_create_league, menu);
+            }
+            @Override
+            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                if (menuItem.getItemId() == R.id.action_submit) {
+                    submitForm();
+                    return true;
+                }
+                return false;
+            }
+        }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
+
+        newLeagueNameEditText = binding.newLeagueNameEditText;
+        startDateEditText = binding.startDateEditText;
+        endDateEditText = binding.endDateEditText;
+        newTaskCount = binding.newTasksCount;
+        recyclerView = binding.rvTaskCreationItems;
+        addTaskButton = binding.addTaskButton;
+        scrollView = binding.createLeagueScrollView;
+
+        startDatePicker = new DatePickerFragment("startDate", 0);
+        endDatePicker = new DatePickerFragment("endDate", 30);
+
+        // Init UI elements
+        startDateEditText.setText(startDatePicker.getFormattedDate());
+        endDateEditText.setText(endDatePicker.getFormattedDate());
+
+        // RecyclerView and Adapter
+        newTasks = new ArrayList<>();
+        newTasks.add(new TaskCreationItem()); // Add 1 default task card
+        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+
+        if (recyclerView.getItemAnimator() instanceof SimpleItemAnimator) {
+            ((SimpleItemAnimator) recyclerView.getItemAnimator()).setSupportsChangeAnimations(false);
+        }
+
+        adapter = new TaskCreationAdapter(newTasks, new OnTaskCreationListener() {
+            @Override
+            public void onTaskTitleChanged(int position, String title) {
+                newTasks.get(position).setTitle(title);
+            }
+            @Override
+            public void onTaskDescriptionChanged(int position, String description) {
+                newTasks.get(position).setDescription(description);
+            }
+            @Override
+            public void onTaskPointsDecreased(int position) {
+                int currentPoints = newTasks.get(position).getPoints();
+                newTasks.get(position).setPoints(currentPoints - 50);
+                adapter.notifyItemChanged(position);
+            }
+            @Override
+            public void onTaskPointsIncreased(int position) {
+                int currentPoints = newTasks.get(position).getPoints();
+                newTasks.get(position).setPoints(currentPoints + 50);
+                adapter.notifyItemChanged(position);
+            }
+            @Override
+            public void onTaskImagePermsChanged(int position, boolean imagePerms) {
+                newTasks.get(position).setAcceptsImage(imagePerms);
+            }
+            @Override
+            public void onTaskRemoved(int position) {
+                newTasks.remove(position);
+                adapter.notifyItemRemoved(position);
+                updateUI();
+            }
+        });
+        recyclerView.setAdapter(adapter);
+
+        // Listeners
+        addTaskButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                int insertPosition = newTasks.size();
+                newTasks.add(insertPosition, new TaskCreationItem());
+                adapter.notifyItemInserted(insertPosition);
+                updateUI();
+                scrollView.post(() -> {
+                    scrollView.fullScroll(View.FOCUS_DOWN);
+                });
+            }
+        });
+
+        startDateEditText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startDatePicker.show(getParentFragmentManager(), "startDate");
+            }
+        });
+
+        endDateEditText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                endDatePicker.show(getParentFragmentManager(), "endDate");
+            }
+        });
+
+        getParentFragmentManager().setFragmentResultListener("startDate", this, (requestKey, bundle) -> {
+            String dateResult = bundle.getString("selectedDate");
+            if (dateResult != null) {
+                startDateEditText.setText(dateResult);
+            }
+        });
+
+        getParentFragmentManager().setFragmentResultListener("endDate", this, (requestKey, bundle) -> {
+            String dateResult = bundle.getString("selectedDate");
+            if (dateResult != null) {
+                endDateEditText.setText(dateResult);
+            }
+        });
+
+        updateUI();
+
     }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentCreateLeagueBinding.inflate(inflater, container, false);
+        return binding.getRoot();
+    }
+
+    private void updateUI() {
+        // Refresh everything in the Recycler View starting from position 0
+        adapter.notifyItemRangeChanged(0, newTasks.size());
+        newTaskCount.setText(String.format("Tasks (%d)", newTasks.size()));
+    }
+
+    private void submitForm() {
+        CreateLeagueRequest request = new CreateLeagueRequest(
+                newLeagueNameEditText.getText().toString(),
+                startDatePicker.getDate(),
+                endDatePicker.getDate(),
+                newTasks
+        );
+        loadingDialog.show();
+    }
+
 }

@@ -2,10 +2,12 @@ package com.petersoboyejo.tasktracker.api;
 
 import android.content.Context;
 
-import com.petersoboyejo.tasktracker.api.models.LeagueListItem;
+import com.petersoboyejo.tasktracker.api.models.CreateLeagueRequest;
+import com.petersoboyejo.tasktracker.api.models.League;
 
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,24 +15,53 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
+
 public class Client {
     private static final String BASE_URL = "http://127.0.0.1:8080";
+    private final OkHttpClient client;
     private final Context context;
     public Client(Context context) {
         this.context = context;
+        this.client = new OkHttpClient();
     }
 
-    public List<LeagueListItem> getEvents() throws JSONException {
-        List<LeagueListItem> events = new ArrayList<>();
+    public List<League> getEvents() throws JSONException {
+        List<League> events = new ArrayList<>();
         String responseExample = loadJSONFromAsset(context, "events.json");
         JSONArray jsonArray = new JSONArray(responseExample);
         for (int i = 0; i < jsonArray.length(); i++) {
-            LeagueListItem event = new LeagueListItem(jsonArray.get(i).toString());
+            League event = new League(jsonArray.get(i).toString());
             events.add(event);
         }
         return events;
     }
+    
+    public League createLeague(CreateLeagueRequest req) throws JSONException {
+        JSONObject data;
+        String payload = req.toJSON().toString();
+        RequestBody body = RequestBody.create(payload, MediaType.get("application/json; charset=utf-8"));
+        Request request = new Request.Builder().url(BASE_URL + "/leagues/create").post(body).build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                throw new IOException("Error: Failed to complete request.");
+            }
+            data = new JSONObject(response.body().string()).optJSONObject("data");
+            if (data == null) {
+                throw new IOException("Failed to parse response");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return new League(data.toString());
+    }
 
+    // Used from testing and debugging
     private String loadJSONFromAsset(Context context, String fileName) {
         String json = null;
         try {

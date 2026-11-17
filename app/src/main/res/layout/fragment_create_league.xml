@@ -8,6 +8,7 @@
     tools:context=".fragments.CreateLeagueFragment">
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/createLeagueScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
@@ -36,7 +37,7 @@
                     android:textStyle="bold" />
 
                 <EditText
-                    android:id="@+id/editTextText"
+                    android:id="@+id/newLeagueNameEditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/rounded_edittext"
@@ -64,13 +65,16 @@
                     android:textStyle="bold" />
 
                 <EditText
+                    android:id="@+id/startDateEditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/rounded_edittext"
-                    android:drawableEnd="@drawable/ic_calendar_today"
-                    android:drawableTint="@color/md_theme_dark_onSurfaceVariant"
+                    android:clickable="true"
+                    android:cursorVisible="false"
                     android:ems="10"
+                    android:focusable="false"
                     android:inputType="date"
+                    android:longClickable="false"
                     android:padding="15dp"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
@@ -92,14 +96,16 @@
                     android:textStyle="bold" />
 
                 <EditText
-                    android:id="@+id/editTextDate4"
+                    android:id="@+id/endDateEditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/rounded_edittext"
-                    android:drawableEnd="@drawable/ic_calendar_today"
-                    android:drawableTint="@color/md_theme_dark_onSurfaceVariant"
+                    android:clickable="true"
+                    android:cursorVisible="false"
                     android:ems="10"
+                    android:focusable="false"
                     android:inputType="date"
+                    android:longClickable="false"
                     android:padding="15dp"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
@@ -108,7 +114,6 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="15dp"
                 android:orientation="vertical">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -117,7 +122,7 @@
                     android:layout_marginBottom="15dp">
 
                     <Button
-                        android:id="@+id/button"
+                        android:id="@+id/addTaskButton"
                         android:layout_width="wrap_content"
                         android:layout_height="45dp"
                         android:backgroundTint="@color/brand_primary_emerald_translucent"
@@ -131,108 +136,28 @@
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
+                        android:id="@+id/newTasksCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Tasks (1)"
                         android:textColor="@color/white"
-                        android:textSize="16sp"
+                        android:textSize="20sp"
                         android:textStyle="bold"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="20dp"
-                    app:cardBackgroundColor="@color/md_theme_dark_surfaceContainerLow"
-                    app:cardCornerRadius="10dp"
-                    app:strokeColor="@color/md_theme_dark_outlineVariant"
-                    app:strokeWidth="2dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:padding="16dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginBottom="8dp"
-                                android:text="@string/create_league_task_title"
-                                android:textColor="@color/md_theme_dark_onSurfaceVariant"
-                                android:textStyle="bold" />
-
-                            <EditText
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginBottom="16dp"
-                                android:background="@drawable/rounded_edittext"
-                                android:ems="10"
-                                android:hint="@string/create_league_task_title_hint"
-                                android:inputType="text"
-                                android:padding="15dp"
-                                android:textColor="@color/white"
-                                android:textColorHint="@color/md_theme_dark_surfaceContainerHighest"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:id="@+id/textView3"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginBottom="8dp"
-                                android:text="@string/create_league_task_description"
-                                android:textColor="@color/md_theme_dark_onSurfaceVariant"
-                                android:textStyle="bold" />
-
-                            <EditText
-                                android:id="@+id/editTextTextMultiLine"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginBottom="12dp"
-                                android:background="@drawable/rounded_edittext"
-                                android:ems="10"
-                                android:gravity="start|top"
-                                android:hint="@string/create_league_task_description_hint"
-                                android:inputType="textMultiLine"
-                                android:lines="10"
-                                android:padding="15dp"
-                                android:textColorHint="@color/md_theme_dark_surfaceContainerHighest"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="@string/create_league_task_point_value"
-                                android:textColor="@color/md_theme_dark_onSurfaceVariant"
-                                android:textStyle="bold" />
-
-                            <SeekBar
-                                android:id="@+id/seekBar"
-                                android:layout_width="match_parent"
-                                android:layout_height="30dp"
-                                android:layout_marginTop="20dp"
-                                android:layout_marginBottom="10dp"
-                                android:progressTint="@color/brand_primary_emerald" />
-
-                            <CheckBox
-                                android:id="@+id/checkBox"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="@string/create_league_task_image_upload_checkbox"
-                                android:textColor="@color/md_theme_dark_onSurfaceVariant" />
-                        </LinearLayout>
-                    </RelativeLayout>
-
-                </androidx.cardview.widget.CardView>
-
             </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvTaskCreationItems"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:nestedScrollingEnabled="false"
+                tools:itemCount="1"
+                tools:listitem="@layout/task_creation_card" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

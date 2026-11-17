@@ -1,5 +1,7 @@
 package com.petersoboyejo.tasktracker.api.models;
 
+import android.os.Build;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -16,7 +18,9 @@ public class User {
         this.id = obj.optString("id");
         this.displayName = obj.optString("display_name");
         this.pointsEarned = obj.optInt("points_earned");
-        this.dateCreated = Instant.parse(obj.optString("date_created")).atZone(ZoneId.systemDefault()).toLocalDate();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            this.dateCreated = Instant.parse(obj.optString("date_created")).atZone(ZoneId.systemDefault()).toLocalDate();
+        }
     }
 
     public LocalDate getDateCreated() {

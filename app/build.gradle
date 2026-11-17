@@ -1,6 +1,7 @@
 buildscript {
     repositories {
         google()
+        mavenCentral()
     }
     dependencies {
         classpath(
@@ -52,12 +53,14 @@ dependencies {
     implementation("androidx.navigation:navigation-ui:2.10.2")
     implementation("androidx.navigation:navigation-fragment-ktx:2.10.2")
     implementation("androidx.navigation:navigation-ui-ktx:2.10.2")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
 
     implementation libs.activity.ktx
     implementation libs.appcompat
     implementation libs.cardview
     implementation libs.constraintlayout
     implementation libs.material
+    implementation libs.recyclerview
 
     testImplementation libs.junit
     androidTestImplementation libs.espresso.core

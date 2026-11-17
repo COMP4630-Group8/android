@@ -11,14 +11,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.petersoboyejo.tasktracker.R;
-import com.petersoboyejo.tasktracker.api.models.LeagueListItem;
+import com.petersoboyejo.tasktracker.api.models.League;
 
 import java.util.List;
 
 public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEventsHolder> {
 
-    private final List<LeagueListItem> eventsList;
-    public LeaguesAdapter(List<LeagueListItem> eventsList) {
+    private final List<League> eventsList;
+    public LeaguesAdapter(List<League> eventsList) {
         this.eventsList = eventsList;
     }
 
@@ -32,7 +32,7 @@ public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEv
     @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull ActiveEventsHolder holder, int position) {
-        LeagueListItem event = eventsList.get(position);
+        League event = eventsList.get(position);
         holder.eventTitle.setText(event.getTitle());
         holder.hostName.setText("Hosted by " + event.getHost().getDisplayName());
         holder.participants.setText(event.getParticipantCount() + " Participants");

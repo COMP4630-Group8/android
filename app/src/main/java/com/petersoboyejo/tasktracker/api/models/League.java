@@ -9,12 +9,12 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
-public class LeagueListItem {
+public class League {
     LocalDate dateCreated, startDate, endDate;
     String id, title, inviteCode;
     User host;
     int participantCount, progress, totalTasks, tasksCompleted;
-    public LeagueListItem(String json) throws JSONException {
+    public League(String json) throws JSONException {
         JSONObject obj = new JSONObject(json);
         this.id = obj.optString("id");
         this.title = obj.optString("title");
