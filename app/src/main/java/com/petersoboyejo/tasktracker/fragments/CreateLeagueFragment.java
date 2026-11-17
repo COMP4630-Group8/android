@@ -1,5 +1,7 @@
 package com.petersoboyejo.tasktracker.fragments;
 
+import static java.util.concurrent.Executors.newSingleThreadExecutor;
+
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -23,18 +25,22 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.petersoboyejo.tasktracker.R;
 import com.petersoboyejo.tasktracker.adapters.OnTaskCreationListener;
 import com.petersoboyejo.tasktracker.adapters.TaskCreationAdapter;
+import com.petersoboyejo.tasktracker.api.Client;
 import com.petersoboyejo.tasktracker.api.Utils;
 import com.petersoboyejo.tasktracker.api.models.CreateLeagueRequest;
+import com.petersoboyejo.tasktracker.api.models.League;
 import com.petersoboyejo.tasktracker.databinding.FragmentCreateLeagueBinding;
 import com.petersoboyejo.tasktracker.dialogs.LoadingDialog;
 import com.petersoboyejo.tasktracker.api.models.TaskCreationItem;
 
 import org.json.JSONException;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -209,6 +215,7 @@ public class CreateLeagueFragment extends Fragment {
     }
 
     private void submitForm() {
+        Client api = new Client(getContext());
         CreateLeagueRequest request = new CreateLeagueRequest(
                 newLeagueNameEditText.getText().toString(),
                 startDatePicker.getDate(),
@@ -216,6 +223,22 @@ public class CreateLeagueFragment extends Fragment {
                 newTasks
         );
         loadingDialog.show();
+        newSingleThreadExecutor().execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    League createdLeague = api.createLeague(request);
+                    new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
+                        @Override
+                        public void run() {
+                            // TODO: pass response id to next fragment
+                        }
+                    });
+                } catch (JSONException e) {
+                    Toast.makeText(getContext(), "An error occured while trying to complete your request.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 
 }
