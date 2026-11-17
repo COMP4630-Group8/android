@@ -31,7 +31,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Event Name"
+                    android:text="@string/create_league_event_name"
                     android:textColor="@color/md_theme_dark_onSurfaceVariant"
                     android:textStyle="bold" />
 
@@ -41,7 +41,7 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/rounded_edittext"
                     android:ems="10"
-                    android:hint="Enter your event name here"
+                    android:hint="@string/create_league_event_name_hint"
                     android:inputType="text"
                     android:padding="15dp"
                     android:textColor="@color/white"
@@ -59,7 +59,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Start Date"
+                    android:text="@string/create_league_start_date"
                     android:textColor="@color/md_theme_dark_onSurfaceVariant"
                     android:textStyle="bold" />
 
@@ -87,7 +87,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="End Date"
+                    android:text="@string/create_league_end_date"
                     android:textColor="@color/md_theme_dark_onSurfaceVariant"
                     android:textStyle="bold" />
 
@@ -123,7 +123,7 @@
                         android:backgroundTint="@color/brand_primary_emerald_translucent"
                         android:drawableLeft="@drawable/ic_add"
                         android:drawableTint="@color/brand_primary_emerald"
-                        android:text="Add Task"
+                        android:text="@string/create_league_add_task_button"
                         android:textColor="@color/brand_primary_emerald"
                         app:iconPadding="4dp"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -165,7 +165,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginBottom="8dp"
-                                android:text="Task Title"
+                                android:text="@string/create_league_task_title"
                                 android:textColor="@color/md_theme_dark_onSurfaceVariant"
                                 android:textStyle="bold" />
 
@@ -175,7 +175,7 @@
                                 android:layout_marginBottom="16dp"
                                 android:background="@drawable/rounded_edittext"
                                 android:ems="10"
-                                android:hint="Enter your task title here"
+                                android:hint="@string/create_league_task_title_hint"
                                 android:inputType="text"
                                 android:padding="15dp"
                                 android:textColor="@color/white"
@@ -187,7 +187,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginBottom="8dp"
-                                android:text="Task Description"
+                                android:text="@string/create_league_task_description"
                                 android:textColor="@color/md_theme_dark_onSurfaceVariant"
                                 android:textStyle="bold" />
 
@@ -199,7 +199,7 @@
                                 android:background="@drawable/rounded_edittext"
                                 android:ems="10"
                                 android:gravity="start|top"
-                                android:hint="Write a short description of what participants should do"
+                                android:hint="@string/create_league_task_description_hint"
                                 android:inputType="textMultiLine"
                                 android:lines="10"
                                 android:padding="15dp"
@@ -209,7 +209,7 @@
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="Point Value"
+                                android:text="@string/create_league_task_point_value"
                                 android:textColor="@color/md_theme_dark_onSurfaceVariant"
                                 android:textStyle="bold" />
 
@@ -225,7 +225,7 @@
                                 android:id="@+id/checkBox"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="Image Upload Required for Submission"
+                                android:text="@string/create_league_task_image_upload_checkbox"
                                 android:textColor="@color/md_theme_dark_onSurfaceVariant" />
                         </LinearLayout>
                     </RelativeLayout>

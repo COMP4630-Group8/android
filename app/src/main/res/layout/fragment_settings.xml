@@ -4,4 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/md_theme_dark_surface"
-    tools:context=".fragments.SettingsFragment" />
+    tools:context=".fragments.SettingsFragment" >
+
+    <!-- TEMP TextView, remove later -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="Settings"
+        android:textColor="@color/md_theme_dark_onSurfaceVariant" />
+
+</FrameLayout>

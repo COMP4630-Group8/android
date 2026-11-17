@@ -1,4 +1,57 @@
 <resources>
     <string name="app_name">TaskTracker</string>
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- === ActivitySetup === -->
+    <!-- Welcome -->
+
+    <!-- Secret Key -->
+
+    <!-- Enter Secret Key -->
+
+
+    <!-- === ActivityMain === -->
+    <!-- Feed -->
+
+    <!-- Leagues -->
+    <string name="leagues_active_leagues">Active Leagues</string>
+    <string name="leagues_in_progress">%2$s in progress</string>
+    <string name="leagues_create_league_button">Create League</string>
+
+    <!-- Create League -->
+    <string name="create_league_event_name">Event Name</string>
+    <string name="create_league_event_name_hint">Enter your event name here</string>
+    <string name="create_league_start_date">Start Date</string>
+    <string name="create_league_end_date">End Date</string>
+    <string name="create_league_tasks">Tasks (%2$s)</string>
+    <string name="create_league_add_task_button">Add Task</string>
+    <string name="create_league_task_title">Task Title</string>
+    <string name="create_league_task_title_hint">Enter your task title here</string>
+    <string name="create_league_task_description">Task Description</string>
+    <string name="create_league_task_description_hint">Write a short description of what participants should do</string>
+    <string name="create_league_task_point_value">Point Value</string>
+    <string name="create_league_task_image_upload_checkbox">Image Upload Required for Submission</string>
+
+    <!-- League Details -->
+
+    <!-- League Participants -->
+
+    <!-- League Tasks -->
+
+    <!-- Submit Task -->
+
+    <!-- League Card -->
+    <string name="card_event_name">%1$s</string>
+    <string name="card_event_host">Hosted by %1$s</string>
+    <string name="card_num_days_active">Started %2$sd ago</string>
+    <string name="card_num_days_left">Ends in %2$sd</string>
+    <plurals name="card_num_participants">
+        <item quantity="one">%2$s Participant</item>
+        <item quantity="other">%2$s Participants</item>
+    </plurals>
+    <string name="card_progress">Your progress (%2$s/%2$s)</string>
+    <string name="card_percent_progress">%2$s\%</string>
+    <string name="card_view_event_button">View Event</string>
+
+    <!-- Settings -->
+
 </resources>
