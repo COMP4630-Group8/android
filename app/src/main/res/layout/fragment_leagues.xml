@@ -32,9 +32,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.05"
-                    android:text="ACTIVE LEAGUES"
+                    android:text="@string/leagues_active_leagues"
                     android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                    android:textColor="@color/md_theme_dark_onSurfaceVariant" />
+                    android:textColor="@color/md_theme_dark_onSurfaceVariant"
+                    android:textAllCaps="true" />
 
                 <TextView
                     android:id="@+id/leagueCountTV"
@@ -64,7 +65,7 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="40dp"
         android:backgroundTint="@color/brand_primary_emerald"
-        android:text="Create League"
+        android:text="@string/leagues_create_league_button"
         android:textColor="@color/black"
         app:cornerRadius="15dp"
         app:elevation="4dp"

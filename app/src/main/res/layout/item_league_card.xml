@@ -141,12 +141,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp">
+
             <Button
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
-                android:text="View Event"
+                android:text="@string/card_view_event_button"
                 android:textColor="@color/brand_primary_emerald"
                 app:icon="@drawable/ic_arrow_forward"
                 app:iconGravity="textEnd"
