@@ -39,7 +39,7 @@ public class LeagueSubmissionsAdapter extends RecyclerView.Adapter<LeagueSubmiss
         Submission submission = submissions.get(position);
         holder.submissionPosterTV.setText(submission.getUser().getDisplayName());
         holder.submissionTaskTitleTV.setText(submission.getTask().getTitle());
-        holder.submissionTimeTV.setText(" • 1hr ago");
+        holder.submissionTimeTV.setText("Submitted 1hr ago");
         holder.submissionText.setText(submission.getSummary());
         holder.submissionReward.setText("+ " + submission.getTask().getPoints() + "pts");
     }

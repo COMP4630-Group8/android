@@ -43,5 +43,43 @@
         <argument
             android:name="id"
             app:argType="string" />
+        <action
+            android:id="@+id/action_leagueDetailsFragment_to_taskFragment"
+            app:destination="@id/taskFragment" />
+        <action
+            android:id="@+id/action_leagueDetailsFragment_to_tasksFragment"
+            app:destination="@id/tasksFragment" />
+        <action
+            android:id="@+id/action_leagueDetailsFragment_to_leagueParticipantsFragment"
+            app:destination="@id/leagueParticipantsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/taskFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.TaskFragment"
+        android:label="fragment_task"
+        tools:layout="@layout/fragment_task" >
+        <argument android:name="taskID" />
+    </fragment>
+    <fragment
+        android:id="@+id/tasksFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.TasksFragment"
+        android:label="fragment_tasks"
+        tools:layout="@layout/fragment_tasks" >
+        <action
+            android:id="@+id/action_tasksFragment_to_taskFragment"
+            app:destination="@id/taskFragment" />
+        <argument android:name="leagueID" />
+    </fragment>
+    <fragment
+        android:id="@+id/agendaFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.AgendaFragment"
+        android:label="Agenda"
+        tools:layout="@layout/fragment_agenda" />
+    <fragment
+        android:id="@+id/leagueParticipantsFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.LeagueParticipantsFragment"
+        android:label="fragment_league_participants"
+        tools:layout="@layout/fragment_league_participants" >
+        <argument android:name="leagueID" />
     </fragment>
 </navigation>

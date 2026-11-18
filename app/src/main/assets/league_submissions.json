@@ -15,5 +15,73 @@
       "points_earned": 200,
       "date_created": "2025-08-15T09:00:00Z"
     }
+  },
+  {
+    "id": "124",
+    "date_created": "2026-11-18T11:45:02.110Z",
+    "summary": "Finished rebuilding the front coilovers before dark. Alignment is definitely off now so I need to get it on the rack tomorrow.",
+    "task": {
+      "id": "845",
+      "title": "Suspension Overhaul",
+      "points": 350,
+      "description": "Swap out blown struts and set ride height"
+    },
+    "created_by": {
+      "id": "401",
+      "display_name": "sam",
+      "points_earned": 620,
+      "date_created": "2025-09-02T14:22:10Z"
+    }
+  },
+  {
+    "id": "125",
+    "date_created": "2026-11-18T14:12:44.892Z",
+    "summary": "Knocked out a quick 5k around the river before class. Pace felt slow at first but ended up beating my time from last week.",
+    "task": {
+      "id": "849",
+      "title": "Morning 5K Run",
+      "points": 150,
+      "description": "Run 3.1 miles under 26 minutes"
+    },
+    "created_by": {
+      "id": "408",
+      "display_name": "tay",
+      "points_earned": 450,
+      "date_created": "2025-09-10T18:05:33Z"
+    }
+  },
+  {
+    "id": "126",
+    "date_created": "2026-11-18T16:30:19.004Z",
+    "summary": "Finally cleared out the entire storage unit and dropped off two trunk loads at Goodwill. Found a bunch of old textbooks I forgot I even owned.",
+    "task": {
+      "id": "851",
+      "title": "Declutter & Donate",
+      "points": 100,
+      "description": "Clean out closet and donate unused gear"
+    },
+    "created_by": {
+      "id": "412",
+      "display_name": "jordan",
+      "points_earned": 300,
+      "date_created": "2025-10-01T11:15:00Z"
+    }
+  },
+  {
+    "id": "127",
+    "date_created": "2026-11-18T19:05:51.430Z",
+    "summary": "Prepped lunches for the rest of the week so I stop spending money on takeout between labs. Chicken came out way better than last Sunday.",
+    "task": {
+      "id": "855",
+      "title": "Weekly Meal Prep",
+      "points": 125,
+      "description": "Cook 4 days of lunches at home"
+    },
+    "created_by": {
+      "id": "394",
+      "display_name": "peter",
+      "points_earned": 325,
+      "date_created": "2025-08-15T09:00:00Z"
+    }
   }
 ]

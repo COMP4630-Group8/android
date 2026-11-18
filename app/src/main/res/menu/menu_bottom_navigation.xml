@@ -9,6 +9,10 @@
         android:icon="@drawable/ic_trophy"
         android:title="Leagues" />
     <item
+        android:id="@+id/agendaFragment"
+        android:icon="@drawable/checklist_rtl"
+        android:title="Agenda" />
+    <item
         android:id="@+id/settingsFragment"
         android:icon="@drawable/ic_settings"
         android:title="Settings" />

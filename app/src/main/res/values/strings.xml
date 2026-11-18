@@ -64,6 +64,8 @@
     <string name="card_progress">Your progress (%2$s/%2$s)</string>
     <string name="card_percent_progress">%2$s\%</string>
     <string name="card_view_event_button">View League</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!-- Settings -->
 

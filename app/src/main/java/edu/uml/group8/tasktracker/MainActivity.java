@@ -65,6 +65,7 @@ public class MainActivity extends AppCompatActivity {
                 Set<Integer> topLevelDestinations = new HashSet<>();
                 topLevelDestinations.add(R.id.feedFragment);
                 topLevelDestinations.add(R.id.leaguesFragment);
+                topLevelDestinations.add(R.id.agendaFragment);
                 topLevelDestinations.add(R.id.settingsFragment);
                 // Config and Controller
                 AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(topLevelDestinations).build();
