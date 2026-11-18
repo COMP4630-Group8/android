@@ -2,7 +2,7 @@
   {
     "id": "evt_7f8a9b2c",
     "title": "Fall/Winter UML Study Group",
-    "inviteCode": "...",
+    "inviteCode": "UML-STUDY-26",
     "participant_count": 6,
     "progress": 17,
     "total_tasks": 12,
@@ -20,7 +20,7 @@
   {
     "id": "evt_3d4e5f6a",
     "title": "Vermont Powder Dusters",
-    "inviteCode": "...",
+    "inviteCode": "VT-SNOW-88",
     "participant_count": 5,
     "progress": 40,
     "total_tasks": 10,
@@ -38,7 +38,7 @@
   {
     "id": "evt_9b8a7c6d",
     "title": "White Mountains Weekend Off-Grid Camping",
-    "inviteCode": "...",
+    "inviteCode": "WHITE-MTN-01",
     "participant_count": 4,
     "progress": 65,
     "total_tasks": 20,
@@ -49,14 +49,14 @@
     "host": {
       "id": "usr_sam_42",
       "display_name": "sam_outdoors",
-      "points_earned": 310,
+      "points_earned": 620,
       "date_created": "2025-06-10T15:30:00Z"
     }
   },
   {
     "id": "evt_1a2b3c4d",
     "title": "Midnight Taco Crawl Challenge",
-    "inviteCode": "...",
+    "inviteCode": "TACO-NIGHT-99",
     "participant_count": 8,
     "progress": 90,
     "total_tasks": 10,

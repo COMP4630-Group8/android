@@ -1,91 +1,156 @@
 [
   {
-    "id": "123",
+    "id": "sub_01",
     "date_created": "2026-11-18T07:19:18.598Z",
-    "league": "...",
+    "league": "evt_9b8a7c6d",
     "summary": "Me and buddy Joe finally made it to the White Mountains, the drive was a bit rough I do not think I will take my car here again to be honest.",
     "task": {
-      "id": "842",
+      "id": "task_101",
       "title": "Hiking at the White Mountains",
       "points": 200,
-      "description": "idk"
+      "description": "Complete a 6-mile trail loop in the White Mountains range.",
+      "accepts_image": true,
+      "league_id": "evt_9b8a7c6d",
+      "status": {
+        "completed": true,
+        "completed_by": [
+          {
+            "id": "usr_peter_01",
+            "display_name": "peter",
+            "points_earned": 200,
+            "date_created": "2025-08-15T09:00:00Z"
+          }
+        ]
+      }
     },
     "created_by": {
-      "id": "394",
+      "id": "usr_peter_01",
       "display_name": "peter",
       "points_earned": 200,
       "date_created": "2025-08-15T09:00:00Z"
     }
   },
   {
-    "id": "124",
+    "id": "sub_02",
     "date_created": "2026-11-18T11:45:02.110Z",
-    "league": "...",
+    "league": "evt_3d4e5f6a",
     "summary": "Finished rebuilding the front coilovers before dark. Alignment is definitely off now so I need to get it on the rack tomorrow.",
     "task": {
-      "id": "845",
+      "id": "task_102",
       "title": "Suspension Overhaul",
       "points": 350,
-      "description": "Swap out blown struts and set ride height"
+      "description": "Swap out blown struts and set ride height",
+      "accepts_image": true,
+      "league_id": "evt_3d4e5f6a",
+      "status": {
+        "completed": true,
+        "completed_by": [
+          {
+            "id": "usr_sam_42",
+            "display_name": "sam_outdoors",
+            "points_earned": 620,
+            "date_created": "2025-06-10T15:30:00Z"
+          }
+        ]
+      }
     },
     "created_by": {
-      "id": "401",
-      "display_name": "sam",
+      "id": "usr_sam_42",
+      "display_name": "sam_outdoors",
       "points_earned": 620,
-      "date_created": "2025-09-02T14:22:10Z"
+      "date_created": "2025-06-10T15:30:00Z"
     }
   },
   {
-    "id": "125",
+    "id": "sub_03",
     "date_created": "2026-11-18T14:12:44.892Z",
-    "league": "...",
+    "league": "evt_3d4e5f6a",
     "summary": "Knocked out a quick 5k around the river before class. Pace felt slow at first but ended up beating my time from last week.",
     "task": {
-      "id": "849",
+      "id": "task_103",
       "title": "Morning 5K Run",
       "points": 150,
-      "description": "Run 3.1 miles under 26 minutes"
+      "description": "Run 3.1 miles under 26 minutes",
+      "accepts_image": false,
+      "league_id": "evt_3d4e5f6a",
+      "status": {
+        "completed": true,
+        "completed_by": [
+          {
+            "id": "usr_tay_99",
+            "display_name": "tay",
+            "points_earned": 410,
+            "date_created": "2025-09-01T12:00:00Z"
+          }
+        ]
+      }
     },
     "created_by": {
-      "id": "408",
+      "id": "usr_tay_99",
       "display_name": "tay",
-      "points_earned": 450,
-      "date_created": "2025-09-10T18:05:33Z"
+      "points_earned": 410,
+      "date_created": "2025-09-01T12:00:00Z"
     }
   },
   {
-    "id": "126",
+    "id": "sub_04",
     "date_created": "2026-11-18T16:30:19.004Z",
-    "league": "...",
+    "league": "evt_1a2b3c4d",
     "summary": "Finally cleared out the entire storage unit and dropped off two trunk loads at Goodwill. Found a bunch of old textbooks I forgot I even owned.",
     "task": {
-      "id": "851",
+      "id": "task_104",
       "title": "Declutter & Donate",
       "points": 100,
-      "description": "Clean out closet and donate unused gear"
+      "description": "Clean out closet and donate unused gear",
+      "accepts_image": false,
+      "league_id": "evt_1a2b3c4d",
+      "status": {
+        "completed": true,
+        "completed_by": [
+          {
+            "id": "usr_jordan_17",
+            "display_name": "jordan",
+            "points_earned": 185,
+            "date_created": "2026-01-05T10:20:00Z"
+          }
+        ]
+      }
     },
     "created_by": {
-      "id": "412",
+      "id": "usr_jordan_17",
       "display_name": "jordan",
-      "points_earned": 300,
-      "date_created": "2025-10-01T11:15:00Z"
+      "points_earned": 185,
+      "date_created": "2026-01-05T10:20:00Z"
     }
   },
   {
-    "id": "127",
+    "id": "sub_05",
     "date_created": "2026-11-18T19:05:51.430Z",
-    "league": "...",
+    "league": "evt_7f8a9b2c",
     "summary": "Prepped lunches for the rest of the week so I stop spending money on takeout between labs. Chicken came out way better than last Sunday.",
     "task": {
-      "id": "855",
+      "id": "task_105",
       "title": "Weekly Meal Prep",
       "points": 125,
-      "description": "Cook 4 days of lunches at home"
+      "description": "Cook 4 days of lunches at home",
+      "accepts_image": false,
+      "league_id": "evt_7f8a9b2c",
+      "status": {
+        "completed": true,
+        "completed_by": [
+          {
+            "id": "usr_peter_01",
+            "display_name": "peter",
+            "points_earned": 200,
+            "date_created": "2025-08-15T09:00:00Z"
+          }
+        ]
+      }
     },
     "created_by": {
-      "id": "394",
+      "id": "usr_peter_01",
       "display_name": "peter",
-      "points_earned": 325,
+      "points_earned": 200,
       "date_created": "2025-08-15T09:00:00Z"
     }
   }

@@ -1,0 +1,121 @@
+[
+  {
+    "id": "task_101",
+    "title": "Hiking at the White Mountains",
+    "points": 200,
+    "description": "Complete a 6-mile trail loop in the White Mountains range.",
+    "accepts_image": true,
+    "league_id": "evt_9b8a7c6d",
+    "status": {
+      "completed": true,
+      "completed_by": [
+        {
+          "id": "usr_peter_01",
+          "display_name": "peter",
+          "points_earned": 200,
+          "date_created": "2025-08-15T09:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "task_102",
+    "title": "Suspension Overhaul",
+    "points": 350,
+    "description": "Swap out blown struts and set ride height",
+    "accepts_image": true,
+    "league_id": "evt_3d4e5f6a",
+    "status": {
+      "completed": true,
+      "completed_by": [
+        {
+          "id": "usr_sam_42",
+          "display_name": "sam_outdoors",
+          "points_earned": 620,
+          "date_created": "2025-06-10T15:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "task_103",
+    "title": "Morning 5K Run",
+    "points": 150,
+    "description": "Run 3.1 miles under 26 minutes",
+    "accepts_image": false,
+    "league_id": "evt_3d4e5f6a",
+    "status": {
+      "completed": true,
+      "completed_by": [
+        {
+          "id": "usr_tay_99",
+          "display_name": "tay",
+          "points_earned": 410,
+          "date_created": "2025-09-01T12:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "task_104",
+    "title": "Declutter & Donate",
+    "points": 100,
+    "description": "Clean out closet and donate unused gear",
+    "accepts_image": false,
+    "league_id": "evt_1a2b3c4d",
+    "status": {
+      "completed": true,
+      "completed_by": [
+        {
+          "id": "usr_jordan_17",
+          "display_name": "jordan",
+          "points_earned": 185,
+          "date_created": "2026-01-05T10:20:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "task_105",
+    "title": "Weekly Meal Prep",
+    "points": 125,
+    "description": "Cook 4 days of lunches at home",
+    "accepts_image": false,
+    "league_id": "evt_7f8a9b2c",
+    "status": {
+      "completed": true,
+      "completed_by": [
+        {
+          "id": "usr_peter_01",
+          "display_name": "peter",
+          "points_earned": 200,
+          "date_created": "2025-08-15T09:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "task_201",
+    "title": "Data Structures Problem Set 4",
+    "points": 175,
+    "description": "Solve graph traversal algorithms and dynamic programming questions.",
+    "accepts_image": false,
+    "league_id": "evt_7f8a9b2c",
+    "status": {
+      "completed": false,
+      "completed_by": []
+    }
+  },
+  {
+    "id": "task_202",
+    "title": "Full ECU Tune Check & Log Review",
+    "points": 300,
+    "description": "Flash updated ignition map and review WBO2 AFR logs under load.",
+    "accepts_image": true,
+    "league_id": "evt_3d4e5f6a",
+    "status": {
+      "completed": false,
+      "completed_by": []
+    }
+  }
+]

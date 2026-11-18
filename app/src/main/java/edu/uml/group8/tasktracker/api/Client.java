@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import edu.uml.group8.tasktracker.api.models.Submission;
+import edu.uml.group8.tasktracker.api.models.Task;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -53,6 +54,19 @@ public class Client {
             }
         }
         throw new IOException("Could not find a league with the ID provided");
+    }
+
+    public Task getTask(String id) throws JSONException, IOException {
+        String responseExample = loadJSONFromAsset(context, "tasks.json");
+        JSONArray jsonArray = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject obj = (JSONObject) jsonArray.get(i);
+            String taskID = obj.optString("id");
+            if (taskID.equals(id))   {
+                return new Task(obj.toString());
+            }
+        }
+        throw new IOException("Could not find a task with the ID provided");
     }
 
     public List<Submission> getLeagueSubmissions(String id) throws JSONException, IOException {

@@ -1,5 +1,6 @@
 package edu.uml.group8.tasktracker.fragments;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -24,6 +25,7 @@ import edu.uml.group8.tasktracker.api.Client;
 import edu.uml.group8.tasktracker.api.Utils;
 import edu.uml.group8.tasktracker.api.models.League;
 import edu.uml.group8.tasktracker.api.models.Submission;
+import edu.uml.group8.tasktracker.api.models.Task;
 import edu.uml.group8.tasktracker.databinding.FragmentLeagueDetailsBinding;
 import edu.uml.group8.tasktracker.ui.NavigationButton;
 
@@ -36,27 +38,19 @@ import java.util.List;
 public class LeagueDetailsFragment extends Fragment {
 
     // UI elements
+    private FragmentLeagueDetailsBinding binding;
     private NavigationButton viewTasksButton, viewMembersButton;
     private TextView titleTV, hostTV, startTV, endTV, progressTV, progressPercentTV;
     private Button shareButton;
     private LinearProgressIndicator progressBar;
     private RecyclerView recyclerView;
 
-    private FragmentLeagueDetailsBinding binding;
-    private String leagueID;
-
     // Loaded and fetched via API
+    private String leagueID;
     private League league;
     private List<Submission> submissions;
 
     public LeagueDetailsFragment() {}
-
-    public static LeaguesFragment newInstance(String param1, String param2) {
-        LeaguesFragment fragment = new LeaguesFragment();
-        Bundle args = new Bundle();
-        fragment.setArguments(args);
-        return fragment;
-    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -100,7 +94,7 @@ public class LeagueDetailsFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 NavDirections action =
-                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTasksFragment("...");
+                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTasksFragment(league.getId());
                 Navigation.findNavController(v).navigate(action);
             }
         });
@@ -109,7 +103,7 @@ public class LeagueDetailsFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 NavDirections action =
-                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToLeagueParticipantsFragment("...");
+                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToLeagueParticipantsFragment(league.getId());
                 Navigation.findNavController(v).navigate(action);
             }
         });
@@ -118,7 +112,7 @@ public class LeagueDetailsFragment extends Fragment {
         if (leagueID != null) {
             try {
                 league = api.getLeague(leagueID); // Fetch League Data
-                submissions = api.getLeagueSubmissions("..."); // Fetch all submissions
+                submissions = api.getLeagueSubmissions(leagueID); // Fetch all submissions
                 updateUI();
             } catch (JSONException | IOException e) {
                 // TODO: Have a toast display error and display failed to fetch or something like that
@@ -127,20 +121,26 @@ public class LeagueDetailsFragment extends Fragment {
         }
     }
 
+    @SuppressLint({"SetTextI18n", "DefaultLocale"})
     private void updateUI() {
         titleTV.setText(league.getTitle());
         hostTV.setText("Hosted by " + league.getHost().getDisplayName());
         startTV.setText("Started " + Utils.getDaysAgo(league.getStartDate()) + "days ago");
-        endTV.setText("Ends in " + Utils.getDaysAgo(league.getEndDate()) + "days");
+        endTV.setText("Ends in " + Utils.getDaysAgo(league.getEndDate()) + " days");
         progressTV.setText(String.format("Your progress (%d/%d)", league.getTasksCompleted(), league.getTotalTasks()));
         progressPercentTV.setText(league.getProgress() + "%");
+
+        viewTasksButton.setSubtitle(league.getTotalTasks() + " Tasks");
+        viewMembersButton.setSubtitle(league.getParticipantCount() + " Members");
+
         progressBar.setProgress(league.getProgress());
         LeagueSubmissionsAdapter adapter = new LeagueSubmissionsAdapter(submissions, new OnLeagueSubmissionsListener() {
             @Override
             public void onViewTaskClicked(int position) {
                 if (getView() != null) {
+                    Task task = submissions.get(position).getTask();
                     NavDirections action =
-                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment("...");
+                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId());
                     Navigation.findNavController(getView()).navigate(action);
                 }
             }
@@ -150,7 +150,7 @@ public class LeagueDetailsFragment extends Fragment {
 
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentLeagueDetailsBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
