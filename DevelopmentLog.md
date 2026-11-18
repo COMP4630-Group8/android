@@ -6,13 +6,7 @@ A chronological record of changes, pull requests, and individual contributions.
 
 ## Week 1 — [Nov 16 – Nov 22, 2026]
 
-### Overall Output
-* **Key Milestone:** Functional user authorization and league creation. The work for this week primarily involves proper integration for networking and UI development.
-* **System State:** Completed Fragments for the `LeaguesFragment` and `CreateLeagueFragment`
-* **Blockers / Next Steps:**
-  * Web server needs to be complete, there still hasn't been any work done or performed for the `SetupActivity` and user authorization.
-  * View Model will likely be needed for the `MainActivity` lifecycle to avoid redudant HTTP requests. Saving the response state as the user moves between different fragments within the Navigation Fragment Holder. 
-  * Rename projects package to `edu.uml.group8.tasktracker`
+### Contributions and Changes
 
 #### Peter Soboyejo
 * **Focus Area:** Android and Web Server Develpment
