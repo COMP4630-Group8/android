@@ -16,6 +16,13 @@ A chronological record of changes, pull requests, and individual contributions.
     * Rough mockup of the `LeagueDetailsFragment`
     * Navigation Directions for `LeagueDetailsFragment` which takes in the league id as an argument which will be needed for fetching league data from the web server.
     * Creation of a custom button type called `NavigationButton` which houses an icon drawable, title, and subtext. This is primarily used in the `LeagueDetailsFragment` as seen in the `res/layouts/navigation_button.xml`, `res/values/attrs.xml` and `ui/NavigationButton.java` file
+  * **[#4](https://github.com/COMP4630-Group8/android/pull/4) — DetailedLeaguesFragment additions and changes** *(Merged)*:
+    * Refactored the entire codebase with a new name space (`uml.edu.group8.tasktracker`)
+    * Created Custom Card View for Post Submissions that will be used within the `FeedFragment` and `LeagueDetailsFragment`
+    * Creation of `LeagueSubmissionAdapter` which houses the Submission Card responsible for displaying group submissions. In addition to that an Interface class (`OnLeagueSubmissionsListener`) has been added to expose button click events for navigation to the host fragment (`LeagueDetailsFragment` in this case)
+    * New API models added (`Submission` and `Task`) which represents the `Submission` Schema that is to be returned via the Web API
+    * Changes made to the `Client.java` class with placeholder output JSON mimicking an HTTP GET Request for fetching submissions for a group. The method is denoted as `getLeagueSubmissions(String id) -> List<Submission>`. A sample output has been provided in the assets folder for the time-being as the web server is still under completion. Web server development has been halted for the time being until Android UI/UX is mostly complete to account for schema design which is purely based off of the Android app itself to avoid redundancy. 
+    * Minor UI adjustments to the Task Creation Card
 
 #### Taylor McDermott
 * **Focus Area:** User Interface
