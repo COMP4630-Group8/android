@@ -3,10 +3,23 @@
 
     <!-- === ActivitySetup === -->
     <!-- Welcome -->
+    <string name="welcome_title">Welcome!</string>
+    <string name="welcome_body">TaskTracker allows you and your friends to compete in friendly competitions with each other. Create or join a League, and earn points by doing various activities!</string>
+    <string name="welcome_set_name">What would you like to be called?</string>
+    <string name="welcome_set_name_hint">Enter a name here</string>
+    <string name="welcome_button">Get Started</string>
+    <string name="welcome_has_an_account_button">Already have an account?</string>
 
     <!-- Secret Key -->
+    <string name="secret_key_title">Secret Key</string>
+    <string name="secret_key_body">This is your secret key that you will use to log in. Don\'t lose it!</string>
+    <string name="secret_key_copy_to_clipboard_button">Copy to Clipboard</string>
+    <string name="secret_key_enter_app_button">Enter App</string>
 
     <!-- Enter Secret Key -->
+    <string name="enter_secret_key_title">Enter your secret key</string>
+    <string name="enter_secret_key_hint">Enter here</string>
+    <string name="enter_secret_key_submit_button">Submit</string>
 
 
     <!-- === ActivityMain === -->
