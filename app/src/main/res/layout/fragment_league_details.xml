@@ -157,7 +157,7 @@
                         android:layout_height="60dp"
                         android:layout_marginTop="10dp">
 
-                        <com.petersoboyejo.tasktracker.ui.NavigationButton
+                        <edu.uml.group8.tasktracker.ui.NavigationButton
                             android:id="@+id/tasksButton"
                             android:layout_width="0dp"
                             android:layout_height="0dp"
@@ -179,7 +179,7 @@
                             android:orientation="vertical"
                             app:layout_constraintGuide_percent="0.50144094" />
 
-                        <com.petersoboyejo.tasktracker.ui.NavigationButton
+                        <edu.uml.group8.tasktracker.ui.NavigationButton
                             android:id="@+id/viewMembersButton"
                             android:layout_width="0dp"
                             android:layout_height="0dp"

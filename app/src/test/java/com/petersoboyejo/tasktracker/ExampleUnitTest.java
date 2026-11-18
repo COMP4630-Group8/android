@@ -1,4 +1,4 @@
-package com.petersoboyejo.tasktracker;
+package edu.uml.group8.tasktracker;
 
 import org.junit.Test;
 
