@@ -17,37 +17,30 @@ A chronological record of changes, pull requests, and individual contributions.
 #### Peter Soboyejo
 * **Focus Area:** Android and Web Server Develpment
 * **Pull Requests:**
-  * **[#??](https://github.com/org/repo/pull/14) — [PR Title]** *(Not Merged)*:
+  * **[#3](https://github.com/COMP4630-Group8/android/pull/3) — League Creation and Details Fragment Changes** *(Merged)*:
     * Network request handlers within Android codebase for new league creation fragment
     * Rough mockup of the `LeagueDetailsFragment`
     * Navigation Directions for `LeagueDetailsFragment` which takes in the league id as an argument which will be needed for fetching league data from the web server.
     * Creation of a custom button type called `NavigationButton` which houses an icon drawable, title, and subtext. This is primarily used in the `LeagueDetailsFragment` as seen in the `res/layouts/navigation_button.xml`, `res/values/attrs.xml` and `ui/NavigationButton.java` file
-* Additional Notes
-
-  Usage of the `NavigationButton` type
-  ```xml
-  <com.petersoboyejo.tasktracker.ui.NavigationButton
-      android:id="@+id/navBtn"
-      app:title="Tasks"
-      app:subtitle="20 Tasks"
-      app:icon="@drawable/groups"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content" />
-  ```
-
-#### Alex Bircsak
-* **Focus Area:** TODO
-* **Pull Requests:**
-  * **[#??](https://github.com/org/repo/pull/15) — [PR Title]** *(Not Merged)*: Brief description of the changes made and how they connect to the overall output.
 
 #### Taylor McDermott
-* **Focus Area:** TODO
+* **Focus Area:** User Interface
 * **Pull Requests:**
-  * **[#??](https://github.com/org/repo/pull/16) — [PR Title]** *(Not Merged)*: Brief description of tests added, CI/CD updates, or infrastructure work.
+  * **[#1](https://github.com/COMP4630-Group8/android/pull/1) — Layout changes** *(Merged)*:
+    * Added XML and Java files for all fragments we plan to implement
+    * Added string resources for all currently implemented fragments
+    * Replaced some hardcoded strings with string resource equivalents in `create_league`, `leagues`, and `item_league_card`
+  * **[#2](https://github.com/COMP4630-Group8/android/pull/2) — ActivitySetup Fragments XML** *(Merged)*:
+    * Implemented XML for `fragment_welcome`, `fragment_enter_secret_key`, and `fragment_secret_key`; no Java implementation yet.
+
+#### Alex Bircsak
+* **Focus Area:** TBD
+* **Pull Requests:**
+  * None at this moment
 
 #### Yuuki Akira
-* **Focus Area:** TODO
+* **Focus Area:** TBD
 * **Pull Requests:**
-  * **[#??](https://github.com/org/repo/pull/16) — [PR Title]** *(Not Merged)*: Brief description
+  * None at this moment
 
 ---
