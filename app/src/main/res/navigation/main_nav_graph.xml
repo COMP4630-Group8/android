@@ -56,15 +56,15 @@
     <fragment
         android:id="@+id/taskFragment"
         android:name="edu.uml.group8.tasktracker.fragments.TaskFragment"
-        android:label="fragment_task"
-        tools:layout="@layout/fragment_task" >
+        android:label="Task Details"
+        tools:layout="@layout/fragment_task">
         <argument android:name="taskID" />
     </fragment>
     <fragment
         android:id="@+id/tasksFragment"
         android:name="edu.uml.group8.tasktracker.fragments.TasksFragment"
-        android:label="fragment_tasks"
-        tools:layout="@layout/fragment_tasks" >
+        android:label="Tasks"
+        tools:layout="@layout/fragment_tasks">
         <action
             android:id="@+id/action_tasksFragment_to_taskFragment"
             app:destination="@id/taskFragment" />
@@ -78,8 +78,8 @@
     <fragment
         android:id="@+id/leagueParticipantsFragment"
         android:name="edu.uml.group8.tasktracker.fragments.LeagueParticipantsFragment"
-        android:label="fragment_league_participants"
-        tools:layout="@layout/fragment_league_participants" >
+        android:label="Participants"
+        tools:layout="@layout/fragment_league_participants">
         <argument android:name="leagueID" />
     </fragment>
 </navigation>

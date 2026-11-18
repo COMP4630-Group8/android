@@ -21,6 +21,7 @@ import edu.uml.group8.tasktracker.adapters.OnLeaguesListener;
 import edu.uml.group8.tasktracker.api.Client;
 import edu.uml.group8.tasktracker.api.models.League;
 import edu.uml.group8.tasktracker.databinding.FragmentLeaguesBinding;
+import edu.uml.group8.tasktracker.ui.NavigationButton;
 
 import org.json.JSONException;
 
@@ -58,6 +59,7 @@ public class LeaguesFragment extends Fragment {
         TextView leagueCountTV = binding.leagueCountTV;
         RecyclerView recyclerView = binding.rvActiveEvents;
         ExtendedFloatingActionButton createLeagueButton = binding.fabCreateLeague;
+
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         Client api = new Client(getContext()); // API for HTTP requests
 
