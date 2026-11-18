@@ -99,6 +99,7 @@
                     app:chipMinHeight="25dp"
                     app:chipStartPadding="2dp"
                     app:chipStrokeColor="@color/md_theme_dark_onSurfaceVariant"
+                    app:chipStrokeWidth="0dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
