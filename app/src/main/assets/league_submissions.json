@@ -1,0 +1,19 @@
+[
+  {
+    "id": "123",
+    "date_created": "2026-11-18T07:19:18.598Z",
+    "summary": "Me and buddy Joe finally made it to the White Mountains, the drive was a bit rough I do not think I will take my car here again to be honest.",
+    "task": {
+      "id": "842",
+      "title": "Hiking at the White Mountains",
+      "points": 200,
+      "description": "idk"
+    },
+    "created_by": {
+      "id": "394",
+      "display_name": "peter",
+      "points_earned": 200,
+      "date_created": "2025-08-15T09:00:00Z"
+    }
+  }
+]

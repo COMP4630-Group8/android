@@ -103,7 +103,6 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:drawableStart="@drawable/ic_star_yellow_circle"
                 android:drawablePadding="8dp"
                 android:gravity="center_vertical"
                 android:text="Task Points"
@@ -127,8 +126,11 @@
                         android:id="@+id/textView4"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/ic_star_yellow_circle"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
                         android:text="REWARD"
-                        android:textColor="@color/md_theme_dark_onSurfaceVariant"
+                        android:textColor="@color/md_amber_400"
                         android:textStyle="bold" />
 
                     <TextView
@@ -151,6 +153,7 @@
                         android:id="@+id/subtractPointsButton"
                         android:layout_width="45dp"
                         android:layout_height="45dp"
+                        android:layout_gravity="center_vertical"
                         android:layout_marginRight="15dp"
                         android:insetLeft="0dp"
                         android:insetTop="0dp"
@@ -167,6 +170,7 @@
                         android:id="@+id/increasePointsButton"
                         android:layout_width="45dp"
                         android:layout_height="45dp"
+                        android:layout_gravity="center_vertical"
                         android:insetLeft="0dp"
                         android:insetTop="0dp"
                         android:insetRight="0dp"
