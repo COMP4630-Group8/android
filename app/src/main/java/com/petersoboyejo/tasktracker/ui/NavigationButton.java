@@ -24,10 +24,13 @@ public class NavigationButton extends LinearLayout {
 
     private void init(Context context, @Nullable AttributeSet attrs) {
         setBackgroundResource(R.drawable.bg_action_card);
+        setPadding(12, 12, 12, 12);
         LayoutInflater.from(context).inflate(R.layout.navigation_button, this, true);
+
         titleTV = findViewById(R.id.navigationButtonTitle);
         subtitleTV = findViewById(R.id.navigationButtonSubtitle);
         iconIV = findViewById(R.id.navigationButtonIcon);
+
         // Handle XML attributes
         if (attrs != null) {
             TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.NavigationButton);
@@ -40,13 +43,14 @@ public class NavigationButton extends LinearLayout {
                 // Title Attribute
                 String subtitleAttr = a.getString(R.styleable.NavigationButton_subtitle);
                 if (subtitleAttr != null) {
-                    subtitleTV.setText(titleAttr);
+                    subtitleTV.setText(subtitleAttr);
                 }
                 // Icon Attribute
                 int iconResId = a.getResourceId(R.styleable.NavigationButton_icon, 0);
                 if (iconResId != 0) {
                     iconIV.setImageResource(iconResId);
                 }
+                // TODO: iconTint Attribute
             } finally {
                 a.recycle();
             }
