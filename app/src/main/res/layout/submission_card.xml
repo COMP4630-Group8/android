@@ -39,7 +39,7 @@
                         android:layout_height="match_parent">
 
                         <TextView
-                            android:id="@+id/submissionPoster"
+                            android:id="@+id/leagueDetailsTitleTV"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentStart="true"
@@ -68,7 +68,7 @@
                             android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
                         <TextView
-                            android:id="@+id/submissionTaskTitle"
+                            android:id="@+id/leagueDetailsHostTV"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"

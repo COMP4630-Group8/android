@@ -21,7 +21,6 @@ import edu.uml.group8.tasktracker.adapters.OnLeaguesListener;
 import edu.uml.group8.tasktracker.api.Client;
 import edu.uml.group8.tasktracker.api.models.League;
 import edu.uml.group8.tasktracker.databinding.FragmentLeaguesBinding;
-import edu.uml.group8.tasktracker.ui.NavigationButton;
 
 import org.json.JSONException;
 
@@ -73,12 +72,12 @@ public class LeaguesFragment extends Fragment {
         });
 
         try {
-            List<League> events = api.getEvents();
-            LeaguesAdapter adapter = new LeaguesAdapter(events, new OnLeaguesListener() {
+            List<League> leagues = api.getLeagues();
+            LeaguesAdapter adapter = new LeaguesAdapter(leagues, new OnLeaguesListener() {
                 @Override
                 public void onViewEventClicked(int position) {
                     if (getView() != null) {
-                        String leagueID = events.get(position).getId();
+                        String leagueID = leagues.get(position).getId();
                         NavDirections action =
                                 LeaguesFragmentDirections.actionLeaguesFragmentToLeagueDetailsFragment(leagueID);
                         Navigation.findNavController(getView()).navigate(action);
@@ -86,7 +85,7 @@ public class LeaguesFragment extends Fragment {
                 }
             });
             recyclerView.setAdapter(adapter);
-            leagueCountTV.setText(String.format("%d in progress", events.size()));
+            leagueCountTV.setText(String.format("%d in progress", leagues.size()));
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }

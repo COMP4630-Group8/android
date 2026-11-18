@@ -2,6 +2,7 @@
   {
     "id": "123",
     "date_created": "2026-11-18T07:19:18.598Z",
+    "league": "...",
     "summary": "Me and buddy Joe finally made it to the White Mountains, the drive was a bit rough I do not think I will take my car here again to be honest.",
     "task": {
       "id": "842",
@@ -19,6 +20,7 @@
   {
     "id": "124",
     "date_created": "2026-11-18T11:45:02.110Z",
+    "league": "...",
     "summary": "Finished rebuilding the front coilovers before dark. Alignment is definitely off now so I need to get it on the rack tomorrow.",
     "task": {
       "id": "845",
@@ -36,6 +38,7 @@
   {
     "id": "125",
     "date_created": "2026-11-18T14:12:44.892Z",
+    "league": "...",
     "summary": "Knocked out a quick 5k around the river before class. Pace felt slow at first but ended up beating my time from last week.",
     "task": {
       "id": "849",
@@ -53,6 +56,7 @@
   {
     "id": "126",
     "date_created": "2026-11-18T16:30:19.004Z",
+    "league": "...",
     "summary": "Finally cleared out the entire storage unit and dropped off two trunk loads at Goodwill. Found a bunch of old textbooks I forgot I even owned.",
     "task": {
       "id": "851",
@@ -70,6 +74,7 @@
   {
     "id": "127",
     "date_created": "2026-11-18T19:05:51.430Z",
+    "league": "...",
     "summary": "Prepped lunches for the rest of the week so I stop spending money on takeout between labs. Chicken came out way better than last Sunday.",
     "task": {
       "id": "855",

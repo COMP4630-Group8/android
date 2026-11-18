@@ -13,10 +13,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
+
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import edu.uml.group8.tasktracker.adapters.LeagueSubmissionsAdapter;
 import edu.uml.group8.tasktracker.adapters.OnLeagueSubmissionsListener;
 import edu.uml.group8.tasktracker.api.Client;
+import edu.uml.group8.tasktracker.api.Utils;
+import edu.uml.group8.tasktracker.api.models.League;
 import edu.uml.group8.tasktracker.api.models.Submission;
 import edu.uml.group8.tasktracker.databinding.FragmentLeagueDetailsBinding;
 import edu.uml.group8.tasktracker.ui.NavigationButton;
@@ -29,7 +35,19 @@ import java.util.List;
 
 public class LeagueDetailsFragment extends Fragment {
 
-    FragmentLeagueDetailsBinding binding;
+    // UI elements
+    private NavigationButton viewTasksButton, viewMembersButton;
+    private TextView titleTV, hostTV, startTV, endTV, progressTV, progressPercentTV;
+    private Button shareButton;
+    private LinearProgressIndicator progressBar;
+    private RecyclerView recyclerView;
+
+    private FragmentLeagueDetailsBinding binding;
+    private String leagueID;
+
+    // Loaded and fetched via API
+    private League league;
+    private List<Submission> submissions;
 
     public LeagueDetailsFragment() {}
 
@@ -54,10 +72,25 @@ public class LeagueDetailsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
 
-        NavigationButton viewTasksButton = binding.viewTasksButton;
-        NavigationButton viewMembersButton = binding.viewMembersButton;
+        // Load ID passed from previous fragment
+        if (getArguments() != null) {
+            LeagueDetailsFragmentArgs args = LeagueDetailsFragmentArgs.fromBundle(getArguments());
+            leagueID = args.getId();
+        }
 
-        RecyclerView recyclerView = binding.rvGroupSubmissions;
+        // View Bindings
+        viewTasksButton = binding.viewTasksButton;
+        viewMembersButton = binding.viewMembersButton;
+        shareButton = binding.shareLeagueButton;
+        titleTV = binding.leagueDetailsTitleTV;
+        hostTV = binding.leagueDetailsHostTV;
+        startTV = binding.leagueDetailsStartDateTV;
+        endTV = binding.leagueDetailsEndDateTV;
+        progressTV = binding.leagueDetailsProgressTV;
+        progressPercentTV = binding.leagueDetailsProgressPercentTV;
+        progressBar = binding.leagueDetailsProgressBar;
+
+        recyclerView = binding.rvGroupSubmissions;
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         Client api = new Client(getContext()); // API for HTTP requests
 
@@ -82,24 +115,39 @@ public class LeagueDetailsFragment extends Fragment {
         });
 
         // Fetch
-        try {
-            List<Submission> submissions = api.getLeagueSubmissions("...");
-            LeagueSubmissionsAdapter adapter = new LeagueSubmissionsAdapter(submissions, new OnLeagueSubmissionsListener() {
-                @Override
-                public void onViewTaskClicked(int position) {
-                    if (getView() != null) {
-                        NavDirections action =
-                                LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment("...");
-                        Navigation.findNavController(getView()).navigate(action);
-                    }
-                }
-            });
-            recyclerView.setAdapter(adapter);
-        } catch (JSONException | IOException e) {
-            // TODO: Have a toast display error and display failed to fetch or something like that
-            throw new RuntimeException(e);
+        if (leagueID != null) {
+            try {
+                league = api.getLeague(leagueID); // Fetch League Data
+                submissions = api.getLeagueSubmissions("..."); // Fetch all submissions
+                updateUI();
+            } catch (JSONException | IOException e) {
+                // TODO: Have a toast display error and display failed to fetch or something like that
+                throw new RuntimeException(e);
+            }
         }
     }
+
+    private void updateUI() {
+        titleTV.setText(league.getTitle());
+        hostTV.setText("Hosted by " + league.getHost().getDisplayName());
+        startTV.setText("Started " + Utils.getDaysAgo(league.getStartDate()) + "days ago");
+        endTV.setText("Ends in " + Utils.getDaysAgo(league.getEndDate()) + "days");
+        progressTV.setText(String.format("Your progress (%d/%d)", league.getTasksCompleted(), league.getTotalTasks()));
+        progressPercentTV.setText(league.getProgress() + "%");
+        progressBar.setProgress(league.getProgress());
+        LeagueSubmissionsAdapter adapter = new LeagueSubmissionsAdapter(submissions, new OnLeagueSubmissionsListener() {
+            @Override
+            public void onViewTaskClicked(int position) {
+                if (getView() != null) {
+                    NavDirections action =
+                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment("...");
+                    Navigation.findNavController(getView()).navigate(action);
+                }
+            }
+        });
+        recyclerView.setAdapter(adapter);
+    }
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {

@@ -55,8 +55,8 @@ public class LeagueSubmissionsAdapter extends RecyclerView.Adapter<LeagueSubmiss
         Button viewTaskButton;
         public LeagueSubmissionsHolder(@NonNull View itemView, OnLeagueSubmissionsListener listener) {
             super(itemView);
-            submissionPosterTV = itemView.findViewById(R.id.submissionPoster);
-            submissionTaskTitleTV = itemView.findViewById(R.id.submissionTaskTitle);
+            submissionPosterTV = itemView.findViewById(R.id.leagueDetailsTitleTV);
+            submissionTaskTitleTV = itemView.findViewById(R.id.leagueDetailsHostTV);
             submissionTimeTV = itemView.findViewById(R.id.submissionTime);
             submissionText = itemView.findViewById(R.id.submissionText);
             submissionReward = itemView.findViewById(R.id.submissionReward);

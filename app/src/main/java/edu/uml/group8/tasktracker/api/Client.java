@@ -31,15 +31,28 @@ public class Client {
         this.client = new OkHttpClient();
     }
 
-    public List<League> getEvents() throws JSONException {
+    public List<League> getLeagues() throws JSONException {
         List<League> events = new ArrayList<>();
-        String responseExample = loadJSONFromAsset(context, "events.json");
+        String responseExample = loadJSONFromAsset(context, "leagues.json");
         JSONArray jsonArray = new JSONArray(responseExample);
         for (int i = 0; i < jsonArray.length(); i++) {
             League event = new League(jsonArray.get(i).toString());
             events.add(event);
         }
         return events;
+    }
+
+    public League getLeague(String id) throws JSONException, IOException {
+        String responseExample = loadJSONFromAsset(context, "leagues.json");
+        JSONArray jsonArray = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject obj = (JSONObject) jsonArray.get(i);
+            String leagueID = obj.optString("id");
+            if (leagueID.equals(id))   {
+                return new League(obj.toString());
+            }
+        }
+        throw new IOException("Could not find a league with the ID provided");
     }
 
     public List<Submission> getLeagueSubmissions(String id) throws JSONException, IOException {

@@ -59,14 +59,14 @@ public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEv
         Button viewLeagueButton;
         public ActiveEventsHolder(@NonNull View itemView, OnLeaguesListener listener) {
             super(itemView);
-            eventTitle = itemView.findViewById(R.id.submissionPoster);
-            hostName = itemView.findViewById(R.id.submissionTaskTitle);
-            timeStarted = itemView.findViewById(R.id.tvStarted);
-            timeEnds = itemView.findViewById(R.id.tvEndsIn);
+            eventTitle = itemView.findViewById(R.id.leagueDetailsTitleTV);
+            hostName = itemView.findViewById(R.id.leagueDetailsHostTV);
+            timeStarted = itemView.findViewById(R.id.leagueDetailsStartDateTV);
+            timeEnds = itemView.findViewById(R.id.leagueDetailsEndDateTV);
             participants = itemView.findViewById(R.id.tvParticipants);
-            progressIndicator = itemView.findViewById(R.id.progressTasks);
-            progressTV = itemView.findViewById(R.id.progressTV);
-            progressPercentageTV = itemView.findViewById(R.id.progressPercentTV);
+            progressIndicator = itemView.findViewById(R.id.leagueDetailsProgressBar);
+            progressTV = itemView.findViewById(R.id.leagueDetailsProgressTV);
+            progressPercentageTV = itemView.findViewById(R.id.leagueDetailsProgressPercentTV);
             viewLeagueButton = itemView.findViewById(R.id.viewLeagueButton);
 
             // Button Listeners
