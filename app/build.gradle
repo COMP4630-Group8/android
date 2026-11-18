@@ -17,13 +17,13 @@ plugins {
 apply plugin: "androidx.navigation.safeargs"
 
 android {
-    namespace 'com.petersoboyejo.tasktracker'
+    namespace 'edu.uml.group8.tasktracker'
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId "com.petersoboyejo.tasktracker"
+        applicationId "edu.uml.group8.tasktracker"
         minSdk 24
         targetSdk 37
         versionCode 1
