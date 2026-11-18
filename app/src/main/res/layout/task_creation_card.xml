@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="20dp"
+    android:background="@drawable/bg_action_card"
     android:padding="20dp"
     app:cardBackgroundColor="@color/md_theme_dark_surfaceContainerLow"
     app:cardCornerRadius="10dp"

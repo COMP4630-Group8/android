@@ -11,11 +11,11 @@ import androidx.core.view.MenuProvider;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SimpleItemAnimator;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -31,7 +31,6 @@ import com.petersoboyejo.tasktracker.R;
 import com.petersoboyejo.tasktracker.adapters.OnTaskCreationListener;
 import com.petersoboyejo.tasktracker.adapters.TaskCreationAdapter;
 import com.petersoboyejo.tasktracker.api.Client;
-import com.petersoboyejo.tasktracker.api.Utils;
 import com.petersoboyejo.tasktracker.api.models.CreateLeagueRequest;
 import com.petersoboyejo.tasktracker.api.models.League;
 import com.petersoboyejo.tasktracker.databinding.FragmentCreateLeagueBinding;
@@ -40,9 +39,7 @@ import com.petersoboyejo.tasktracker.api.models.TaskCreationItem;
 
 import org.json.JSONException;
 
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
 public class CreateLeagueFragment extends Fragment {
@@ -91,7 +88,13 @@ public class CreateLeagueFragment extends Fragment {
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
                 if (menuItem.getItemId() == R.id.action_submit) {
-                    submitForm();
+                    CreateLeagueRequest request = new CreateLeagueRequest(
+                            newLeagueNameEditText.getText().toString(),
+                            startDatePicker.getDate(),
+                            endDatePicker.getDate(),
+                            newTasks
+                    );
+                    submitForm(request);
                     return true;
                 }
                 return false;
@@ -214,14 +217,8 @@ public class CreateLeagueFragment extends Fragment {
         newTaskCount.setText(String.format("Tasks (%d)", newTasks.size()));
     }
 
-    private void submitForm() {
+    private void submitForm(CreateLeagueRequest request) {
         Client api = new Client(getContext());
-        CreateLeagueRequest request = new CreateLeagueRequest(
-                newLeagueNameEditText.getText().toString(),
-                startDatePicker.getDate(),
-                endDatePicker.getDate(),
-                newTasks
-        );
         loadingDialog.show();
         newSingleThreadExecutor().execute(new Runnable() {
             @Override
@@ -231,11 +228,22 @@ public class CreateLeagueFragment extends Fragment {
                     new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
                         @Override
                         public void run() {
-                            // TODO: pass response id to next fragment
+                            CreateLeagueFragmentDirections.ActionCreateLeagueFragmentToLeagueDetailsFragment action =
+                                    CreateLeagueFragmentDirections.actionCreateLeagueFragmentToLeagueDetailsFragment(createdLeague.getId());
+                            loadingDialog.dismiss();
+                            if (isAdded() && getView() != null) {
+                                Navigation.findNavController(getView()).navigate(action);
+                            }
                         }
                     });
-                } catch (JSONException e) {
-                    Toast.makeText(getContext(), "An error occured while trying to complete your request.", Toast.LENGTH_SHORT).show();
+                } catch (JSONException | RuntimeException e) {
+                    new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
+                        @Override
+                        public void run() {
+                            loadingDialog.dismiss();
+                            Toast.makeText(getContext(), "An error occured while trying to complete your request.", Toast.LENGTH_SHORT).show();
+                        }
+                    });
                 }
             }
         });
