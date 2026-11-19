@@ -106,6 +106,10 @@ public class TaskCard extends MaterialCardView {
         rewardChip.setText("+ " + pts + "pts");
     }
 
+    public void hideLeagueName() {
+        leagueName.setVisibility(View.GONE);
+    }
+
     public void setAcceptsImage(boolean val) {
         if (val) {
             taskCardPhotoRequirementCL.setVisibility(View.VISIBLE);

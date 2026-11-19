@@ -1,66 +1,73 @@
 package edu.uml.group8.tasktracker.fragments;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import edu.uml.group8.tasktracker.R;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link TasksFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import org.json.JSONException;
+
+import java.io.IOException;
+import java.util.List;
+
+import edu.uml.group8.tasktracker.R;
+import edu.uml.group8.tasktracker.adapters.LeagueSubmissionsAdapter;
+import edu.uml.group8.tasktracker.adapters.OnLeagueSubmissionsListener;
+import edu.uml.group8.tasktracker.adapters.TasksAdapter;
+import edu.uml.group8.tasktracker.api.Client;
+import edu.uml.group8.tasktracker.api.models.Task;
+import edu.uml.group8.tasktracker.databinding.FragmentTaskBinding;
+import edu.uml.group8.tasktracker.databinding.FragmentTasksBinding;
+
 public class TasksFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private String leagueID;
+    private List<Task> tasks;
+    private FragmentTasksBinding binding;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    // UI elements
+    private RecyclerView rvTasks;
 
-    public TasksFragment() {
-        // Required empty public constructor
-    }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment TasksFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static TasksFragment newInstance(String param1, String param2) {
-        TasksFragment fragment = new TasksFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentTasksBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle  savedInstanceState) {
+        rvTasks = binding.rvTasks;
+        rvTasks.setLayoutManager(new LinearLayoutManager(getContext()));
         if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+            Client api = new Client(getContext());
+            TasksFragmentArgs args = TasksFragmentArgs.fromBundle(getArguments());
+            leagueID = args.getLeagueID();
+            try {
+                tasks = api.getTasks(leagueID);
+                updateUI();
+            } catch (JSONException | IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_tasks, container, false);
+    private void updateUI() {
+        if (tasks != null && leagueID != null) {
+            TasksAdapter adapter = new TasksAdapter(tasks, null, new TasksAdapter.OnTasksListener() {
+                @Override
+                public void onPostSubmissionClicked(int position) {
+                    // TODO: Move to appropriate fragment
+                }
+            });
+            rvTasks.setAdapter(adapter);
+        }
     }
+
 }
