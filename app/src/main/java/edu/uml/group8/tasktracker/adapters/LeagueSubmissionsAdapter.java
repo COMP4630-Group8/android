@@ -5,9 +5,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.chip.Chip;
@@ -19,11 +21,20 @@ import java.util.List;
 
 public class LeagueSubmissionsAdapter extends RecyclerView.Adapter<LeagueSubmissionsAdapter.LeagueSubmissionsHolder> {
 
+    // Enum is used to determine what to display depending on where the Adapter is being used
+    public enum Mode {
+        Feed, LeaguesDetails, TaskDetails
+    }
+
     private static List<Submission> submissions = Collections.emptyList();
     private final OnLeagueSubmissionsListener listener;
-    public LeagueSubmissionsAdapter(List<Submission> submissions, OnLeagueSubmissionsListener listener) {
+    private Mode mode;
+
+
+    public LeagueSubmissionsAdapter(List<Submission> submissions, Mode mode, @Nullable OnLeagueSubmissionsListener listener) {
         this.submissions = submissions;
         this.listener = listener;
+        this.mode = mode;
     }
 
     @NonNull
@@ -42,6 +53,13 @@ public class LeagueSubmissionsAdapter extends RecyclerView.Adapter<LeagueSubmiss
         holder.submissionTimeTV.setText("Submitted 1hr ago");
         holder.submissionText.setText(submission.getSummary());
         holder.submissionReward.setText("+ " + submission.getTask().getPoints() + "pts");
+
+        if (mode == Mode.TaskDetails) {
+            holder.submissionReward.setVisibility(View.GONE);
+            holder.viewTaskButton.setVisibility(View.GONE);
+            holder.completedLL.setVisibility(View.GONE);
+        }
+
     }
 
     @Override
@@ -50,27 +68,33 @@ public class LeagueSubmissionsAdapter extends RecyclerView.Adapter<LeagueSubmiss
     }
 
     static class LeagueSubmissionsHolder extends RecyclerView.ViewHolder {
+
+        LinearLayout completedLL;
         TextView submissionPosterTV, submissionTaskTitleTV, submissionTimeTV, submissionText;
         Chip submissionReward;
         Button viewTaskButton;
+
         public LeagueSubmissionsHolder(@NonNull View itemView, OnLeagueSubmissionsListener listener) {
             super(itemView);
-            submissionPosterTV = itemView.findViewById(R.id.leagueDetailsTitleTV);
+            submissionPosterTV = itemView.findViewById(R.id.taskCardTitle);
             submissionTaskTitleTV = itemView.findViewById(R.id.leagueDetailsHostTV);
             submissionTimeTV = itemView.findViewById(R.id.submissionTime);
-            submissionText = itemView.findViewById(R.id.submissionText);
-            submissionReward = itemView.findViewById(R.id.submissionReward);
+            submissionText = itemView.findViewById(R.id.taskCardDescription);
+            submissionReward = itemView.findViewById(R.id.taskCardRewardChip);
             viewTaskButton = itemView.findViewById(R.id.viewTaskDetailsButton);
+            completedLL = itemView.findViewById(R.id.completedLL);
             // Button Listeners
-            viewTaskButton.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    int currentPosition = getBindingAdapterPosition();
-                    if (currentPosition != RecyclerView.NO_POSITION && listener != null) {
-                        listener.onViewTaskClicked(currentPosition);
+            if (listener != null) {
+                viewTaskButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        int currentPosition = getBindingAdapterPosition();
+                        if (currentPosition != RecyclerView.NO_POSITION && listener != null) {
+                            listener.onViewTaskClicked(currentPosition);
+                        }
                     }
-                }
-            });
+                });
+            }
         }
 
     }

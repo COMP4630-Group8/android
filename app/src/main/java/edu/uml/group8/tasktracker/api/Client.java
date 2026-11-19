@@ -2,6 +2,8 @@ package edu.uml.group8.tasktracker.api;
 
 import android.content.Context;
 
+import androidx.annotation.Nullable;
+
 import edu.uml.group8.tasktracker.api.models.CreateLeagueRequest;
 import edu.uml.group8.tasktracker.api.models.League;
 
@@ -69,7 +71,18 @@ public class Client {
         throw new IOException("Could not find a task with the ID provided");
     }
 
-    public List<Submission> getLeagueSubmissions(String id) throws JSONException, IOException {
+    public List<Submission> getLeagueSubmissions(String leagueID) throws JSONException, IOException {
+        List<Submission> submissions = new ArrayList<>();
+        String responseExample = loadJSONFromAsset(context, "league_submissions.json");
+        JSONArray jsonArray = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            Submission submission = new Submission(jsonArray.get(i).toString());
+            submissions.add(submission);
+        }
+        return submissions;
+    }
+
+    public List<Submission> getLeagueSubmissions(String leagueID, String taskID) throws JSONException, IOException {
         List<Submission> submissions = new ArrayList<>();
         String responseExample = loadJSONFromAsset(context, "league_submissions.json");
         JSONArray jsonArray = new JSONArray(responseExample);

@@ -6,4 +6,11 @@
         <attr name="icon" format="reference" />
         <attr name="iconTint" format="color" />
     </declare-styleable>
+    <declare-styleable name="TaskCard">
+        <attr name="taskTitle" format="string" />
+        <attr name="taskDescription" format="string" />
+        <attr name="taskPoints" format="integer" />
+        <attr name="leagueName" format="string" />
+        <attr name="acceptsImage" format="boolean" />
+    </declare-styleable>
 </resources>

@@ -5,6 +5,7 @@
     "points": 200,
     "description": "Complete a 6-mile trail loop in the White Mountains range.",
     "accepts_image": true,
+    "completed": true,
     "league_id": "evt_9b8a7c6d",
     "status": {
       "completed": true,
@@ -24,6 +25,7 @@
     "points": 350,
     "description": "Swap out blown struts and set ride height",
     "accepts_image": true,
+    "completed": true,
     "league_id": "evt_3d4e5f6a",
     "status": {
       "completed": true,
@@ -43,6 +45,7 @@
     "points": 150,
     "description": "Run 3.1 miles under 26 minutes",
     "accepts_image": false,
+    "completed": true,
     "league_id": "evt_3d4e5f6a",
     "status": {
       "completed": true,
@@ -62,6 +65,7 @@
     "points": 100,
     "description": "Clean out closet and donate unused gear",
     "accepts_image": false,
+    "completed": true,
     "league_id": "evt_1a2b3c4d",
     "status": {
       "completed": true,
@@ -81,6 +85,7 @@
     "points": 125,
     "description": "Cook 4 days of lunches at home",
     "accepts_image": false,
+    "completed": true,
     "league_id": "evt_7f8a9b2c",
     "status": {
       "completed": true,
@@ -100,6 +105,7 @@
     "points": 175,
     "description": "Solve graph traversal algorithms and dynamic programming questions.",
     "accepts_image": false,
+    "completed": false,
     "league_id": "evt_7f8a9b2c",
     "status": {
       "completed": false,
@@ -112,6 +118,7 @@
     "points": 300,
     "description": "Flash updated ignition map and review WBO2 AFR logs under load.",
     "accepts_image": true,
+    "completed": false,
     "league_id": "evt_3d4e5f6a",
     "status": {
       "completed": false,

@@ -134,13 +134,15 @@ public class LeagueDetailsFragment extends Fragment {
         viewMembersButton.setSubtitle(league.getParticipantCount() + " Members");
 
         progressBar.setProgress(league.getProgress());
-        LeagueSubmissionsAdapter adapter = new LeagueSubmissionsAdapter(submissions, new OnLeagueSubmissionsListener() {
+        LeagueSubmissionsAdapter adapter = new LeagueSubmissionsAdapter(
+                submissions,
+                LeagueSubmissionsAdapter.Mode.LeaguesDetails, new OnLeagueSubmissionsListener() {
             @Override
             public void onViewTaskClicked(int position) {
                 if (getView() != null) {
                     Task task = submissions.get(position).getTask();
                     NavDirections action =
-                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId());
+                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId(), league.getTitle());
                     Navigation.findNavController(getView()).navigate(action);
                 }
             }

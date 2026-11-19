@@ -59,6 +59,7 @@
         android:label="Task Details"
         tools:layout="@layout/fragment_task">
         <argument android:name="taskID" />
+        <argument android:name="leagueName" />
     </fragment>
     <fragment
         android:id="@+id/tasksFragment"

@@ -17,9 +17,16 @@ plugins {
 apply plugin: "androidx.navigation.safeargs"
 
 android {
+
     namespace 'edu.uml.group8.tasktracker'
     compileSdk {
         version = release(37)
+    }
+
+    packaging {
+        resources {
+            pickFirsts += "META-INF/androidx.cardview_cardview.version"
+        }
     }
 
     defaultConfig {
@@ -58,6 +65,7 @@ dependencies {
     implementation libs.activity.ktx
     implementation libs.appcompat
     implementation libs.cardview
+    implementation libs.cardview.v7
     implementation libs.constraintlayout
     implementation libs.material
     implementation libs.recyclerview
