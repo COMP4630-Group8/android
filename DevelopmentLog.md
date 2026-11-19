@@ -23,6 +23,15 @@ A chronological record of changes, pull requests, and individual contributions.
     * New API models added (`Submission` and `Task`) which represents the `Submission` Schema that is to be returned via the Web API
     * Changes made to the `Client.java` class with placeholder output JSON mimicking an HTTP GET Request for fetching submissions for a group. The method is denoted as `getLeagueSubmissions(String id) -> List<Submission>`. A sample output has been provided in the assets folder for the time-being as the web server is still under completion. Web server development has been halted for the time being until Android UI/UX is mostly complete to account for schema design which is purely based off of the Android app itself to avoid redundancy. 
     * Minor UI adjustments to the Task Creation Card
+  * **[#5](https://github.com/COMP4630-Group8/android/pull/5) — Nov 18-19, 2026 Changes and Updates** *(Merged)*:
+    * New Fragments Created/Started for `AgendaFragment`, `TaskFragment`, `TasksFragment`, and `ParticipantsFragment`
+    * `LeagueDetailsFragment` changes made for dynamic fetching for UI views for data passed.
+    * Added sample file (`tasks.json`) file which mimicks an API response.
+    * Updates to the `Task` model, including a new field called `completed` to the JSON Object payload alongside with the class definition which includes a getter value for it, which is used to determine if a user has completed the task being viewed or not.
+    * Added a sub-model called `TaskStatus` use to provide additional informative in relation to a specific `Task`.
+    * `getTask()` method added to `Client.java` file which is responsible for handling HTTP requests.
+    * Changes to the `LeagueSubmissionsAdapter` which powers the submission cards seen on the `FeedFragment`, `TaskFragment`, and `LeagueDetailsFragment`. Added an additional parameter that takes in an Enum called `Mode` and made the listener an `@Nullable` parameter as it is not needed for every use case. The mode parameter determines what will be displayed in the `CardView` as on certain fragments it is not ideal to display every detail as redundancy and overlap is prone to happen. This was the most viable option as this class acts as a dynamic layout that can be reused throughout the codebase opposed to having to make a different adapter for every use case.
+    * Created a custom UI element called `TaskCard` which houses `ask details as this UI elements is to be used among different fragments such as the `TaskFragment` and `TasksFragment` alongside with the `AgendaFragment` which is to be used in the future. A custom listener was added in addition, for when the submit button is clicked which can be handled within the parent class posing a very useful feature.
 
 #### Taylor McDermott
 * **Focus Area:** User Interface
