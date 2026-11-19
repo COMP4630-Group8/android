@@ -41,7 +41,7 @@ public class TaskCard extends MaterialCardView {
         LayoutInflater.from(context).inflate(R.layout.task_card, this, true);
 
         // Set Colors
-        setBackgroundColor(ContextCompat.getColor(context, R.color.md_theme_dark_surfaceContainerLow));
+        setCardBackgroundColor(ContextCompat.getColor(context, R.color.md_theme_dark_surfaceContainerLow));
         setStrokeColor(ContextCompat.getColor(context, R.color.md_theme_dark_outlineVariant));
         // Set Corner Radius to 16dp
         setRadius(TypedValue.applyDimension(
@@ -116,7 +116,7 @@ public class TaskCard extends MaterialCardView {
 
     private void setupAttributes(Context context, @Nullable AttributeSet attrs) {
         if (attrs != null) {
-            TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.NavigationButton);
+            TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.TaskCard);
             try {
 
                 // taskTitle (string)
