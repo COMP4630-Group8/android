@@ -67,6 +67,8 @@ dependencies {
     implementation libs.cardview
     implementation libs.cardview.v7
     implementation libs.constraintlayout
+    implementation libs.coordinatorlayout
+    implementation libs.legacy.support.v4
     implementation libs.material
     implementation libs.recyclerview
 

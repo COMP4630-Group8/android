@@ -1,14 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/md_theme_dark_surface"
     tools:context=".fragments.TasksFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="100dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-</FrameLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/taskChipGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="10dp">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/allTasksChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="All"
+                    android:textColor="@color/md_grey_900"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:chipBackgroundColor="@color/md_theme_dark_onSurfaceVariant"
+                    app:chipCornerRadius="999dp"
+                    app:chipIcon="@drawable/list"
+                    app:chipIconTint="@color/md_grey_900"
+                    app:chipStrokeColor="@color/md_theme_dark_onSurfaceVariant" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/incompleteTasksChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Incomplete"
+                    android:textColor="@color/md_theme_dark_onSurfaceVariant"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:chipBackgroundColor="@color/md_grey_900"
+                    app:chipCornerRadius="999dp"
+                    app:chipIcon="@drawable/rule"
+                    app:chipIconTint="@color/md_theme_dark_onSurfaceVariant"
+                    app:chipStrokeColor="@color/md_theme_dark_onSurfaceVariant" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/completeTasksChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Complete"
+                    android:textColor="@color/md_theme_dark_onSurfaceVariant"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:chipBackgroundColor="@color/md_grey_900"
+                    app:chipCornerRadius="999dp"
+                    app:chipIcon="@drawable/done_all"
+                    app:chipIconTint="@color/md_theme_dark_onSurfaceVariant"
+                    app:chipStrokeColor="@color/md_theme_dark_onSurfaceVariant" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvTasks"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:nestedScrollingEnabled="false"
+                tools:itemCount="1"
+                tools:listitem="@layout/submission_card" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
