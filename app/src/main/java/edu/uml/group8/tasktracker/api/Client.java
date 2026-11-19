@@ -2,6 +2,8 @@ package edu.uml.group8.tasktracker.api;
 
 import android.content.Context;
 
+import androidx.annotation.Nullable;
+
 import edu.uml.group8.tasktracker.api.models.CreateLeagueRequest;
 import edu.uml.group8.tasktracker.api.models.League;
 
@@ -16,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import edu.uml.group8.tasktracker.api.models.Submission;
+import edu.uml.group8.tasktracker.api.models.Task;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -31,9 +34,9 @@ public class Client {
         this.client = new OkHttpClient();
     }
 
-    public List<League> getEvents() throws JSONException {
+    public List<League> getLeagues() throws JSONException {
         List<League> events = new ArrayList<>();
-        String responseExample = loadJSONFromAsset(context, "events.json");
+        String responseExample = loadJSONFromAsset(context, "leagues.json");
         JSONArray jsonArray = new JSONArray(responseExample);
         for (int i = 0; i < jsonArray.length(); i++) {
             League event = new League(jsonArray.get(i).toString());
@@ -42,7 +45,44 @@ public class Client {
         return events;
     }
 
-    public List<Submission> getLeagueSubmissions(String id) throws JSONException, IOException {
+    public League getLeague(String id) throws JSONException, IOException {
+        String responseExample = loadJSONFromAsset(context, "leagues.json");
+        JSONArray jsonArray = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject obj = (JSONObject) jsonArray.get(i);
+            String leagueID = obj.optString("id");
+            if (leagueID.equals(id))   {
+                return new League(obj.toString());
+            }
+        }
+        throw new IOException("Could not find a league with the ID provided");
+    }
+
+    public Task getTask(String id) throws JSONException, IOException {
+        String responseExample = loadJSONFromAsset(context, "tasks.json");
+        JSONArray jsonArray = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject obj = (JSONObject) jsonArray.get(i);
+            String taskID = obj.optString("id");
+            if (taskID.equals(id))   {
+                return new Task(obj.toString());
+            }
+        }
+        throw new IOException("Could not find a task with the ID provided");
+    }
+
+    public List<Submission> getLeagueSubmissions(String leagueID) throws JSONException, IOException {
+        List<Submission> submissions = new ArrayList<>();
+        String responseExample = loadJSONFromAsset(context, "league_submissions.json");
+        JSONArray jsonArray = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            Submission submission = new Submission(jsonArray.get(i).toString());
+            submissions.add(submission);
+        }
+        return submissions;
+    }
+
+    public List<Submission> getLeagueSubmissions(String leagueID, String taskID) throws JSONException, IOException {
         List<Submission> submissions = new ArrayList<>();
         String responseExample = loadJSONFromAsset(context, "league_submissions.json");
         JSONArray jsonArray = new JSONArray(responseExample);

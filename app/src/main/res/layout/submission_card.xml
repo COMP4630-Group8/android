@@ -20,74 +20,81 @@
             android:layout_height="wrap_content">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentEnd="true"
-                android:layout_marginStart="0dp"
-                android:layout_marginEnd="0dp"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <TextView
-                        android:id="@+id/submissionPoster"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_marginStart="0dp"
-                        android:text="Peter S"
-                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                        android:textColor="@color/md_theme_dark_onSurface"
-                        android:textStyle="bold" />
-
-                </RelativeLayout>
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:layout_marginStart="0dp"
+                    android:layout_marginEnd="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/tvEventHost2"
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <TextView
+                            android:id="@+id/taskCardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_marginStart="0dp"
+                            android:text="Peter S"
+                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                            android:textColor="@color/md_theme_dark_onSurface"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/completedLL"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:layout_marginRight="3dp"
-                        android:layout_weight="1"
-                        android:text="Completed"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                        android:textColor="@color/md_theme_dark_onSurfaceVariant" />
+                        android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/submissionTaskTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Hiking at Mt. Wachusett"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                        android:textColor="@color/md_theme_dark_onSurface"
-                        android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/taskCardLeagueName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginRight="3dp"
+                            android:layout_weight="1"
+                            android:text="Completed"
+                            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                            android:textColor="@color/md_theme_dark_onSurfaceVariant" />
+
+                        <TextView
+                            android:id="@+id/leagueDetailsHostTV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Hiking at Mt. Wachusett"
+                            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                            android:textColor="@color/md_theme_dark_onSurface"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
 
                     <TextView
                         android:id="@+id/submissionTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="3dp"
                         android:layout_marginTop="2dp"
                         android:layout_marginRight="3dp"
                         android:layout_weight="1"
-                        android:text="• 1hr ago"
+                        android:text="Submitted 1hr ago"
                         android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                         android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
                 </LinearLayout>
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/submissionReward"
+                    android:id="@+id/taskCardRewardChip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:backgroundTint="@color/md_amber_400"
@@ -103,13 +110,12 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
-
             </LinearLayout>
 
         </RelativeLayout>
 
         <TextView
-            android:id="@+id/submissionText"
+            android:id="@+id/taskCardDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/random_paragraph"

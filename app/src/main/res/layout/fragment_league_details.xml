@@ -49,7 +49,7 @@
                             android:orientation="horizontal">
 
                             <TextView
-                                android:id="@+id/submissionPoster"
+                                android:id="@+id/leagueDetailsTitleTV"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Summer 2027"
@@ -60,7 +60,7 @@
                     </RelativeLayout>
 
                     <TextView
-                        android:id="@+id/submissionTaskTitle"
+                        android:id="@+id/leagueDetailsHostTV"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -75,7 +75,7 @@
                         android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/tvStarted"
+                            android:id="@+id/leagueDetailsStartDateTV"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:drawableStart="@drawable/ic_schedule"
@@ -87,7 +87,7 @@
                             android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
                         <TextView
-                            android:id="@+id/tvEndsIn"
+                            android:id="@+id/leagueDetailsEndDateTV"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="16dp"
@@ -121,7 +121,7 @@
                                 android:layout_marginBottom="5dp">
 
                                 <TextView
-                                    android:id="@+id/progressTV"
+                                    android:id="@+id/leagueDetailsProgressTV"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="Your progress (2/12)"
@@ -129,7 +129,7 @@
                                     android:textColor="@color/md_theme_dark_onSurface" />
 
                                 <TextView
-                                    android:id="@+id/progressPercentTV"
+                                    android:id="@+id/leagueDetailsProgressPercentTV"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_alignParentEnd="true"
@@ -140,7 +140,7 @@
                             </RelativeLayout>
 
                             <com.google.android.material.progressindicator.LinearProgressIndicator
-                                android:id="@+id/progressTasks"
+                                android:id="@+id/leagueDetailsProgressBar"
                                 android:layout_width="match_parent"
                                 android:layout_height="6dp"
                                 android:layout_marginTop="8dp"
@@ -158,7 +158,7 @@
                         android:layout_marginTop="10dp">
 
                         <edu.uml.group8.tasktracker.ui.NavigationButton
-                            android:id="@+id/tasksButton"
+                            android:id="@+id/viewTasksButton"
                             android:layout_width="0dp"
                             android:layout_height="0dp"
                             android:layout_marginEnd="8dp"
@@ -197,6 +197,7 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <Button
+                        android:id="@+id/shareLeagueButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
