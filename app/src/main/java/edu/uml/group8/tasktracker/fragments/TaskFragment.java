@@ -33,7 +33,7 @@ public class TaskFragment extends Fragment {
 
     // Data Values
     private FragmentTaskBinding binding;
-    private String taskID, leagueName;
+    private String taskID;
     private Task task;
     private List<Submission> submissions;
 
@@ -64,7 +64,6 @@ public class TaskFragment extends Fragment {
             Client api = new Client(getContext());
             TaskFragmentArgs args = TaskFragmentArgs.fromBundle(getArguments());
             taskID = args.getTaskID();
-            leagueName = args.getLeagueName();
             try {
                 task = api.getTask(taskID);
                 submissions = api.getLeagueSubmissions(task.getLeagueID(), task.getId());
@@ -78,7 +77,7 @@ public class TaskFragment extends Fragment {
 
     private void updateUI() {
         if (task != null && submissions != null) {
-            taskCard.setup(task, leagueName);
+            taskCard.setup(task);
             SubmissionsAdapter adapter = new SubmissionsAdapter(
                     submissions,
                     SubmissionsAdapter.Mode.TaskDetails, new OnSubmissionsListener() {

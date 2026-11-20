@@ -82,10 +82,10 @@ public class TaskCard extends MaterialCardView {
         this.listener = listener;
     }
 
-    public void setup(Task task, String leagueName) {
+    public void setup(Task task) {
         setTaskTitle(task.getTitle());
         setTaskDescription(task.getDescription());
-        setLeagueName(leagueName);
+        setLeagueName(task.getLeagueTitle());
         setPoints(task.getPoints());
         setAcceptsImage(task.isAcceptsImage());
     }
