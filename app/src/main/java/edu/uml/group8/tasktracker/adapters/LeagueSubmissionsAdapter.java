@@ -28,7 +28,7 @@ public class LeagueSubmissionsAdapter extends RecyclerView.Adapter<LeagueSubmiss
 
     private static List<Submission> submissions = Collections.emptyList();
     private final OnLeagueSubmissionsListener listener;
-    private Mode mode;
+    private final Mode mode;
 
 
     public LeagueSubmissionsAdapter(List<Submission> submissions, Mode mode, @Nullable OnLeagueSubmissionsListener listener) {
