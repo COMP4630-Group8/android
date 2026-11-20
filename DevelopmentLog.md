@@ -32,6 +32,10 @@ A chronological record of changes, pull requests, and individual contributions.
     * `getTask()` method added to `Client.java` file which is responsible for handling HTTP requests.
     * Changes to the `LeagueSubmissionsAdapter` which powers the submission cards seen on the `FeedFragment`, `TaskFragment`, and `LeagueDetailsFragment`. Added an additional parameter that takes in an Enum called `Mode` and made the listener an `@Nullable` parameter as it is not needed for every use case. The mode parameter determines what will be displayed in the `CardView` as on certain fragments it is not ideal to display every detail as redundancy and overlap is prone to happen. This was the most viable option as this class acts as a dynamic layout that can be reused throughout the codebase opposed to having to make a different adapter for every use case.
     * Created a custom UI element called `TaskCard` which houses `ask details as this UI elements is to be used among different fragments such as the `TaskFragment` and `TasksFragment` alongside with the `AgendaFragment` which is to be used in the future. A custom listener was added in addition, for when the submit button is clicked which can be handled within the parent class posing a very useful feature.
+  * **[#6](https://github.com/COMP4630-Group8/android/pull/6) — Completed TasksFragment** *(Merged)*:
+    * Added a chip group which is to be used for filtering tasks between completed, incomplete, and all tasks pertaining tasks in a league.
+    * Added a `task_card_item.xml`, simple resource file that allows the TaskCard to be used in a RecyclerView
+    * Made changes to the `TaskCard` class to contain a function for hiding the league name from the task card if needed. In this case it was needed for the use in the `TasksCardFragment` class.
 
 #### Taylor McDermott
 * **Focus Area:** User Interface
