@@ -36,6 +36,12 @@ A chronological record of changes, pull requests, and individual contributions.
     * Added a chip group which is to be used for filtering tasks between completed, incomplete, and all tasks pertaining tasks in a league.
     * Added a `task_card_item.xml`, simple resource file that allows the TaskCard to be used in a RecyclerView
     * Made changes to the `TaskCard` class to contain a function for hiding the league name from the task card if needed. In this case it was needed for the use in the `TasksCardFragment` class.
+  * **[#7](https://github.com/COMP4630-Group8/android/pull/7) — LeagueParticipantsFragment changes** *(Merged)*:
+    * New model type created called `Participant`
+    * Asset file created named `participants.json` which is an example response of participants request.
+    * Custom card item created to `RecyclerView` in `LeagueParticipantsFragment`.
+    * Added `getParticipants(String leagueID)` method to the `Client.java` file which houses the fetch logic with the HTTP server.
+    * Added an additional argument to `LeagueParticipantsFragment` in the navigation graph called `taskCount` which passes the total number of tasks in a league to the fragment as this is used for the progress calculation in the adapter that houses the Recycler View in the `LeagueParticipantsFragment`.
 
 #### Taylor McDermott
 * **Focus Area:** User Interface
