@@ -122,7 +122,7 @@ public class TasksFragment extends Fragment {
 
     private void updateUI() {
         if (tasks != null && leagueID != null) {
-            TasksAdapter adapter = new TasksAdapter(filterTasks(currentFilter), null, new TasksAdapter.OnTasksListener() {
+            TasksAdapter adapter = new TasksAdapter(filterTasks(currentFilter), false, new TasksAdapter.OnTasksListener() {
                 @Override
                 public void onPostSubmissionClicked(int position) {
                     // TODO: Move to appropriate fragment

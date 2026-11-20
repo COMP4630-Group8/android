@@ -23,11 +23,11 @@ public class TasksAdapter extends RecyclerView.Adapter<TasksAdapter.TasksHolder>
 
     private static List<Task> tasks = Collections.emptyList();
     private final OnTasksListener listener;
-    private final String leagueName;
-    public TasksAdapter(List<Task> tasks, String leagueName, OnTasksListener listener) {
-        this.leagueName = leagueName;
+    private final boolean showLeagueName;
+    public TasksAdapter(List<Task> tasks, boolean showLeagueName, OnTasksListener listener) {
         this.tasks = tasks;
         this.listener = listener;
+        this.showLeagueName = showLeagueName;
     }
 
     @NonNull
@@ -42,9 +42,7 @@ public class TasksAdapter extends RecyclerView.Adapter<TasksAdapter.TasksHolder>
     public void onBindViewHolder(@NonNull TasksHolder holder, int position) {
         Task task = tasks.get(position);
         holder.tc.setup(task);
-        if (leagueName == null) {
-            holder.tc.hideLeagueName();
-        }
+        if (!showLeagueName) holder.tc.hideLeagueName();
         if (task.isCompleted()) {
             holder.tc.hideSubmitButton();
         }
