@@ -13,4 +13,13 @@
         <attr name="leagueName" format="string" />
         <attr name="acceptsImage" format="boolean" />
     </declare-styleable>
+    <declare-styleable name="SubmissionCard">
+        <attr name="submissionDisplayName" format="string" />
+        <attr name="submissionTaskName" format="string" />
+        <attr name="submissionLeagueName" format="string" />
+        <attr name="submissionSummary" format="string" />
+        <attr name="submissionTime" format="string" />
+        <attr name="submissionReward" format="integer" />
+        <attr name="showLeagueName" format="boolean" />
+    </declare-styleable>
 </resources>

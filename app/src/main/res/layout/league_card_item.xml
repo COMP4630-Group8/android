@@ -23,7 +23,7 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
                 <TextView
-                    android:id="@+id/taskCardTitle"
+                    android:id="@+id/submissionUserNameTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Summer 2027"
@@ -33,7 +33,7 @@
             </LinearLayout>
         </RelativeLayout>
         <TextView
-            android:id="@+id/leagueDetailsHostTV"
+            android:id="@+id/submissionTaskNameTV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"

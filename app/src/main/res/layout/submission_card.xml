@@ -39,7 +39,7 @@
                         android:layout_height="match_parent">
 
                         <TextView
-                            android:id="@+id/taskCardTitle"
+                            android:id="@+id/submissionUserNameTV"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentStart="true"
@@ -69,7 +69,7 @@
                             android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
                         <TextView
-                            android:id="@+id/leagueDetailsHostTV"
+                            android:id="@+id/submissionTaskNameTV"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -81,7 +81,7 @@
                     </LinearLayout>
 
                     <TextView
-                        android:id="@+id/submissionTime"
+                        android:id="@+id/submissionTimeTV"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -91,10 +91,25 @@
                         android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                         android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
+                    <TextView
+                        android:id="@+id/submissionLeagueNameTV"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginRight="3dp"
+                        android:layout_weight="1"
+                        android:drawableStart="@drawable/ic_trophy"
+                        android:drawablePadding="5dp"
+                        android:drawableTint="@color/brand_primary_emerald"
+                        android:gravity="center_vertical"
+                        android:text="League Name"
+                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                        android:textColor="@color/brand_primary_emerald" />
+
                 </LinearLayout>
 
                 <com.google.android.material.chip.Chip
-                    android:id="@+id/taskCardRewardChip"
+                    android:id="@+id/submissionRewardChip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:backgroundTint="@color/md_amber_400"
@@ -115,7 +130,7 @@
         </RelativeLayout>
 
         <TextView
-            android:id="@+id/taskCardDescription"
+            android:id="@+id/submissionSummaryTV"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/random_paragraph"
@@ -127,7 +142,7 @@
             android:layout_height="match_parent">
 
             <Button
-                android:id="@+id/viewTaskDetailsButton"
+                android:id="@+id/submissionViewTaskButton"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

@@ -60,7 +60,7 @@
                     </RelativeLayout>
 
                     <TextView
-                        android:id="@+id/leagueDetailsHostTV"
+                        android:id="@+id/submissionTaskNameTV"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
@@ -239,19 +239,4 @@
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fabCreateLeague"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="40dp"
-        android:backgroundTint="@color/brand_primary_emerald"
-        android:text="Submit"
-        android:textColor="@color/black"
-        app:cornerRadius="15dp"
-        app:elevation="4dp"
-        app:icon="@drawable/send"
-        app:iconTint="@color/black" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

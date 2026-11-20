@@ -26,7 +26,7 @@ public class TaskCard extends MaterialCardView {
         void onSubmitButtonClicked(TaskCard card);
     }
 
-    private OnTaskCardActionListener listner;
+    private OnTaskCardActionListener listener;
     private final TextView taskTitle;
     private final TextView leagueName;
     private final TextView taskDescription;
@@ -57,18 +57,18 @@ public class TaskCard extends MaterialCardView {
         ));
 
         // Define Internal Views
-        taskTitle = findViewById(R.id.taskCardTitle);
+        taskTitle = findViewById(R.id.submissionUserNameTV);
         leagueName = findViewById(R.id.taskCardLeagueName);
-        taskDescription = findViewById(R.id.taskCardDescription);
+        taskDescription = findViewById(R.id.submissionSummaryTV);
         submitButton = findViewById(R.id.taskCardSubmitButton);
         taskCardPhotoRequirementCL = findViewById(R.id.taskCardPhotoRequirementCL);
-        rewardChip = findViewById(R.id.taskCardRewardChip);
+        rewardChip = findViewById(R.id.submissionRewardChip);
 
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (listner != null) {
-                    listner.onSubmitButtonClicked(TaskCard.this);
+                if (listener != null) {
+                    listener.onSubmitButtonClicked(TaskCard.this);
                 }
             }
         });
@@ -79,7 +79,7 @@ public class TaskCard extends MaterialCardView {
     }
 
     public void setOnTaskCardActionListener(@Nullable OnTaskCardActionListener listener) {
-        this.listner = listener;
+        this.listener = listener;
     }
 
     public void setup(Task task, String leagueName) {
