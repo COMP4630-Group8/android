@@ -19,8 +19,8 @@ import android.widget.TextView;
 
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
-import edu.uml.group8.tasktracker.adapters.LeagueSubmissionsAdapter;
-import edu.uml.group8.tasktracker.adapters.OnLeagueSubmissionsListener;
+import edu.uml.group8.tasktracker.adapters.SubmissionsAdapter;
+import edu.uml.group8.tasktracker.adapters.OnSubmissionsListener;
 import edu.uml.group8.tasktracker.api.Client;
 import edu.uml.group8.tasktracker.api.Utils;
 import edu.uml.group8.tasktracker.api.models.League;
@@ -134,9 +134,9 @@ public class LeagueDetailsFragment extends Fragment {
         viewMembersButton.setSubtitle(league.getParticipantCount() + " Members");
 
         progressBar.setProgress(league.getProgress());
-        LeagueSubmissionsAdapter adapter = new LeagueSubmissionsAdapter(
+        SubmissionsAdapter adapter = new SubmissionsAdapter(
                 submissions,
-                LeagueSubmissionsAdapter.Mode.LeaguesDetails, new OnLeagueSubmissionsListener() {
+                SubmissionsAdapter.Mode.LeaguesDetails, new OnSubmissionsListener() {
             @Override
             public void onViewTaskClicked(int position) {
                 if (getView() != null) {

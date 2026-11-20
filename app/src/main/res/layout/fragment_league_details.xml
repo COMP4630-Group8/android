@@ -60,7 +60,7 @@
                     </RelativeLayout>
 
                     <TextView
-                        android:id="@+id/submissionTaskNameTV"
+                        android:id="@+id/leagueDetailsHostTV"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"

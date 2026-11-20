@@ -77,7 +77,7 @@ public class SubmissionCard extends MaterialCardView {
         this.listener = listener;
     }
 
-    void setup(Submission s) {
+    public void setup(Submission s) {
         setDisplayName(s.getUser().getDisplayName());
         setTaskName(s.getTask().getTitle());
         setSummary(s.getSummary());
@@ -85,33 +85,50 @@ public class SubmissionCard extends MaterialCardView {
         setReward(s.getTask().getPoints());
     }
 
-    void setDisplayName(String displayName) {
+    public void setDisplayName(String displayName) {
         displayNameTV.setText(displayName);
     }
 
-    void setTaskName(String taskName) {
+    public void setTaskName(String taskName) {
         taskNameTV.setText(taskName);
     }
 
-    void setSummary(String summary) {
+    public void setSummary(String summary) {
         summaryTV.setText(summary);
     }
 
-    void setTime(String time) {
+    public void setTime(String time) {
         timeTV.setText(String.format("Submitted %s ago", time));
     }
 
-    void setReward(int points) {
+    public void setReward(int points) {
         rewardChip.setText(String.format("+ %dpts", points));
     }
 
-    void showLeagueName(boolean show) {
+    public void showLeagueName(boolean show) {
         if (show) {
             leagueNameTV.setVisibility(View.VISIBLE);
         } else {
             leagueNameTV.setVisibility(View.GONE);
         }
     }
+
+    public void showReward(boolean show) {
+        if (show) {
+            rewardChip.setVisibility(View.VISIBLE);
+        } else {
+            rewardChip.setVisibility(View.GONE);
+        }
+    }
+
+    public void showTaskDetailsButton(boolean show) {
+        if (show) {
+            viewTaskButton.setVisibility(View.VISIBLE);
+        } else {
+            viewTaskButton.setVisibility(View.GONE);
+        }
+    }
+
 
     private void setupAttributes(Context context, @Nullable AttributeSet attrs) {
         if (attrs != null) {
@@ -145,11 +162,11 @@ public class SubmissionCard extends MaterialCardView {
                 // submissionTime (String)
                 String timeAttr = a.getString(R.styleable.SubmissionCard_submissionTime);
                 if (timeAttr != null) {
-                    timeTV.setText(timeAttr);
+                    timeTV.setText(String.format("Submitted %s ago", timeAttr));
                 }
 
                 // submissionReward (int)
-                int rewardAttr = a.getInt(R.styleable.SubmissionCard_submissionReward, 0);
+                int rewardAttr = a.getInt(R.styleable.SubmissionCard_submissionReward, -1);
                 if (rewardAttr != -1) {
                     timeTV.setText(rewardAttr);
                 }
@@ -157,6 +174,8 @@ public class SubmissionCard extends MaterialCardView {
                 // showLeagueName (boolean)
                 boolean showLeagueNameAttr = a.getBoolean(R.styleable.SubmissionCard_showLeagueName, false);
                 if (showLeagueNameAttr) {
+                    leagueNameTV.setVisibility(View.VISIBLE);
+                } else {
                     leagueNameTV.setVisibility(View.GONE);
                 }
 
