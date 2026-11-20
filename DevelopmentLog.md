@@ -16,6 +16,7 @@ A chronological record of changes, pull requests, and individual contributions.
     * Rough mockup of the `LeagueDetailsFragment`
     * Navigation Directions for `LeagueDetailsFragment` which takes in the league id as an argument which will be needed for fetching league data from the web server.
     * Creation of a custom button type called `NavigationButton` which houses an icon drawable, title, and subtext. This is primarily used in the `LeagueDetailsFragment` as seen in the `res/layouts/navigation_button.xml`, `res/values/attrs.xml` and `ui/NavigationButton.java` file
+
   * **[#4](https://github.com/COMP4630-Group8/android/pull/4) — DetailedLeaguesFragment additions and changes** *(Merged)*:
     * Refactored the entire codebase with a new name space (`uml.edu.group8.tasktracker`)
     * Created Custom Card View for Post Submissions that will be used within the `FeedFragment` and `LeagueDetailsFragment`
@@ -23,6 +24,7 @@ A chronological record of changes, pull requests, and individual contributions.
     * New API models added (`Submission` and `Task`) which represents the `Submission` Schema that is to be returned via the Web API
     * Changes made to the `Client.java` class with placeholder output JSON mimicking an HTTP GET Request for fetching submissions for a group. The method is denoted as `getLeagueSubmissions(String id) -> List<Submission>`. A sample output has been provided in the assets folder for the time-being as the web server is still under completion. Web server development has been halted for the time being until Android UI/UX is mostly complete to account for schema design which is purely based off of the Android app itself to avoid redundancy. 
     * Minor UI adjustments to the Task Creation Card
+
   * **[#5](https://github.com/COMP4630-Group8/android/pull/5) — Nov 18-19, 2026 Changes and Updates** *(Merged)*:
     * New Fragments Created/Started for `AgendaFragment`, `TaskFragment`, `TasksFragment`, and `ParticipantsFragment`
     * `LeagueDetailsFragment` changes made for dynamic fetching for UI views for data passed.
@@ -32,16 +34,24 @@ A chronological record of changes, pull requests, and individual contributions.
     * `getTask()` method added to `Client.java` file which is responsible for handling HTTP requests.
     * Changes to the `LeagueSubmissionsAdapter` which powers the submission cards seen on the `FeedFragment`, `TaskFragment`, and `LeagueDetailsFragment`. Added an additional parameter that takes in an Enum called `Mode` and made the listener an `@Nullable` parameter as it is not needed for every use case. The mode parameter determines what will be displayed in the `CardView` as on certain fragments it is not ideal to display every detail as redundancy and overlap is prone to happen. This was the most viable option as this class acts as a dynamic layout that can be reused throughout the codebase opposed to having to make a different adapter for every use case.
     * Created a custom UI element called `TaskCard` which houses `ask details as this UI elements is to be used among different fragments such as the `TaskFragment` and `TasksFragment` alongside with the `AgendaFragment` which is to be used in the future. A custom listener was added in addition, for when the submit button is clicked which can be handled within the parent class posing a very useful feature.
+
   * **[#6](https://github.com/COMP4630-Group8/android/pull/6) — Completed TasksFragment** *(Merged)*:
     * Added a chip group which is to be used for filtering tasks between completed, incomplete, and all tasks pertaining tasks in a league.
     * Added a `task_card_item.xml`, simple resource file that allows the TaskCard to be used in a RecyclerView
     * Made changes to the `TaskCard` class to contain a function for hiding the league name from the task card if needed. In this case it was needed for the use in the `TasksCardFragment` class.
+
   * **[#7](https://github.com/COMP4630-Group8/android/pull/7) — LeagueParticipantsFragment changes** *(Merged)*:
     * New model type created called `Participant`
     * Asset file created named `participants.json` which is an example response of participants request.
     * Custom card item created to `RecyclerView` in `LeagueParticipantsFragment`.
     * Added `getParticipants(String leagueID)` method to the `Client.java` file which houses the fetch logic with the HTTP server.
     * Added an additional argument to `LeagueParticipantsFragment` in the navigation graph called `taskCount` which passes the total number of tasks in a league to the fragment as this is used for the progress calculation in the adapter that houses the Recycler View in the `LeagueParticipantsFragment`.
+    
+  * **[#8](https://github.com/COMP4630-Group8/android/pull/8) — FeedFragment Updates** *(Merged)*:
+    * Added `submissionLeagueName` TextView to the Submission Card, in addition to that made `SubmissionCard` its own independent UI class.
+    * `SubmissionAdapter` which is used throughout 3 different fragments housing a `SubmissionCard` has been added and modified to accommodate for dynamic views.
+    * New method added to `Client.java` file for fetching collective submissions from all active feeds a user is currently in.
+    * Change to `Submission` schema and response to include the League Title. With that, the `TaskDetailsFragment` now just takes one argument instead of two.
 
 #### Taylor McDermott
 * **Focus Area:** User Interface
