@@ -41,9 +41,12 @@ public class TasksAdapter extends RecyclerView.Adapter<TasksAdapter.TasksHolder>
     @Override
     public void onBindViewHolder(@NonNull TasksHolder holder, int position) {
         Task task = tasks.get(position);
-        holder.tc.setup(task, leagueName);
+        holder.tc.setup(task, "leagueName");
         if (leagueName == null) {
             holder.tc.hideLeagueName();
+        }
+        if (task.isCompleted()) {
+            holder.tc.hideSubmitButton();
         }
     }
 

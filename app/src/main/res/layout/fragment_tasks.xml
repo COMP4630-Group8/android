@@ -26,26 +26,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
-                android:layout_marginBottom="10dp">
+                android:layout_marginBottom="10dp"
+                app:singleSelection="true">
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/allTasksChip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:checkable="true"
+                    android:checked="false"
                     android:text="All"
-                    android:textColor="@color/md_grey_900"
+                    android:textColor="@color/md_theme_dark_onSurfaceVariant"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    app:chipBackgroundColor="@color/md_theme_dark_onSurfaceVariant"
+                    app:chipBackgroundColor="@color/md_grey_900"
                     app:chipCornerRadius="999dp"
                     app:chipIcon="@drawable/list"
-                    app:chipIconTint="@color/md_grey_900"
+                    app:chipIconTint="@color/md_theme_dark_onSurfaceVariant"
                     app:chipStrokeColor="@color/md_theme_dark_onSurfaceVariant" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/incompleteTasksChip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:checkable="true"
                     android:text="Incomplete"
                     android:textColor="@color/md_theme_dark_onSurfaceVariant"
                     android:textSize="12sp"
@@ -60,6 +64,7 @@
                     android:id="@+id/completeTasksChip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:checkable="true"
                     android:text="Complete"
                     android:textColor="@color/md_theme_dark_onSurfaceVariant"
                     android:textSize="12sp"

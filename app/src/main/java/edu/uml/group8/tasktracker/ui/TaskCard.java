@@ -110,6 +110,18 @@ public class TaskCard extends MaterialCardView {
         leagueName.setVisibility(View.GONE);
     }
 
+    public void showLeagueName() {
+        leagueName.setVisibility(View.VISIBLE);
+    }
+
+    public void hideSubmitButton() {
+        submitButton.setVisibility(View.GONE);
+    }
+
+    public void showSubmitButton() {
+        submitButton.setVisibility(View.VISIBLE);
+    }
+
     public void setAcceptsImage(boolean val) {
         if (val) {
             taskCardPhotoRequirementCL.setVisibility(View.VISIBLE);
