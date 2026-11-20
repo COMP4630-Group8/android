@@ -71,6 +71,17 @@ public class Client {
         throw new IOException("Could not find a task with the ID provided");
     }
 
+    public List<Task> getTasks(String leagueID) throws JSONException, IOException {
+        List<Task> tasks = new ArrayList<Task>();
+        String responseExample = loadJSONFromAsset(context, "tasks.json");
+        JSONArray jsonArr = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArr.length(); i++) {
+            JSONObject obj = (JSONObject) jsonArr.get(i);
+            tasks.add(new Task(obj.toString()));
+        }
+        return tasks;
+    }
+
     public List<Submission> getLeagueSubmissions(String leagueID) throws JSONException, IOException {
         List<Submission> submissions = new ArrayList<>();
         String responseExample = loadJSONFromAsset(context, "league_submissions.json");

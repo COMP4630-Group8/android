@@ -125,7 +125,7 @@ public class LeagueDetailsFragment extends Fragment {
     private void updateUI() {
         titleTV.setText(league.getTitle());
         hostTV.setText("Hosted by " + league.getHost().getDisplayName());
-        startTV.setText("Started " + Utils.getDaysAgo(league.getStartDate()) + "days ago");
+        startTV.setText("Started " + Utils.getDaysAgo(league.getStartDate()) + " days ago");
         endTV.setText("Ends in " + Utils.getDaysAgo(league.getEndDate()) + " days");
         progressTV.setText(String.format("Your progress (%d/%d)", league.getTasksCompleted(), league.getTotalTasks()));
         progressPercentTV.setText(league.getProgress() + "%");

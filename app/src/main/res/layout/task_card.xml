@@ -23,7 +23,6 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -36,23 +35,41 @@
                     android:gravity="center_vertical"
                     android:orientation="vertical">
 
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/taskCardTitle"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentStart="true"
-                            android:layout_marginStart="0dp"
-                            android:layout_marginBottom="4dp"
+                            android:layout_height="match_parent"
+                            android:foregroundGravity="center_vertical"
                             android:text="Task Title"
                             android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                             android:textColor="@color/md_theme_dark_onSurface"
                             android:textStyle="bold" />
 
-                    </RelativeLayout>
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/taskCardRewardChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginRight="10dp"
+                            android:backgroundTint="@color/md_amber_400"
+                            android:includeFontPadding="false"
+                            android:text="+ 200pts"
+                            android:textSize="10dp"
+                            android:textStyle="bold"
+                            app:chipCornerRadius="999dp"
+                            app:chipEndPadding="2dp"
+                            app:chipMinHeight="25dp"
+                            app:chipStartPadding="2dp"
+                            app:chipStrokeColor="@color/md_theme_dark_onSurfaceVariant"
+                            app:chipStrokeWidth="0dp"
+                            app:ensureMinTouchTargetSize="false" />
+
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="wrap_content"
@@ -79,23 +96,6 @@
 
                 </LinearLayout>
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/taskCardRewardChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:backgroundTint="@color/md_amber_400"
-                    android:text="+ 200pts"
-                    android:textSize="10dp"
-                    android:textStyle="bold"
-                    app:chipCornerRadius="999dp"
-                    app:chipEndPadding="2dp"
-                    app:chipMinHeight="25dp"
-                    app:chipStartPadding="2dp"
-                    app:chipStrokeColor="@color/md_theme_dark_onSurfaceVariant"
-                    app:chipStrokeWidth="0dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
             </LinearLayout>
 
         </RelativeLayout>
@@ -104,6 +104,7 @@
             android:id="@+id/taskCardDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:text="@string/random_paragraph"
             android:textColor="@color/md_theme_dark_onSurface"
             android:textSize="13sp" />
