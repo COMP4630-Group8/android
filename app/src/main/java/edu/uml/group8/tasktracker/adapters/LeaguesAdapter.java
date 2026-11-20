@@ -29,7 +29,7 @@ public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEv
     @NonNull
     @Override
     public ActiveEventsHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_league_card, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.league_card_item, parent, false);
         return new ActiveEventsHolder(view, listener);
     }
 

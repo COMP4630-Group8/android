@@ -17,6 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+import edu.uml.group8.tasktracker.api.models.Participant;
 import edu.uml.group8.tasktracker.api.models.Submission;
 import edu.uml.group8.tasktracker.api.models.Task;
 import okhttp3.MediaType;
@@ -122,6 +123,17 @@ public class Client {
             throw new RuntimeException(e);
         }
         return new League(data.toString());
+    }
+
+    public List<Participant> getParticipants(String leagueID) throws JSONException {
+        List<Participant> participants = new ArrayList<>();
+        String responseExample = loadJSONFromAsset(context, "participants.json");
+        JSONArray jsonArray = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            Participant p = new Participant(jsonArray.get(i).toString());
+            participants.add(p);
+        }
+        return participants;
     }
 
     // Used from testing and debugging

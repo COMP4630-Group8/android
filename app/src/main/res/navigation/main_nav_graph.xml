@@ -82,5 +82,8 @@
         android:label="Participants"
         tools:layout="@layout/fragment_league_participants">
         <argument android:name="leagueID" />
+        <argument
+            android:name="taskCount"
+            app:argType="integer" />
     </fragment>
 </navigation>

@@ -1,0 +1,62 @@
+[
+  {
+    "points": 210,
+    "tasks_completed": 12,
+    "user": {
+      "id": "usr_devon_53",
+      "display_name": "devon",
+      "points_earned": 1190,
+      "date_created": "2025-07-28T12:30:00Z"
+    }
+  },
+  {
+    "points": 140,
+    "tasks_completed": 12,
+    "user": {
+      "id": "usr_maya_04",
+      "display_name": "maya",
+      "points_earned": 620,
+      "date_created": "2025-11-12T08:45:00Z"
+    }
+  },
+  {
+    "points": 95,
+    "tasks_completed": 11,
+    "user": {
+      "id": "usr_liam_82",
+      "display_name": "liam",
+      "points_earned": 340,
+      "date_created": "2026-02-19T15:10:00Z"
+    }
+  },
+  {
+    "points": 60,
+    "tasks_completed": 9,
+    "user": {
+      "id": "usr_sara_91",
+      "display_name": "sara",
+      "points_earned": 480,
+      "date_created": "2026-04-14T17:55:00Z"
+    }
+  },
+  {
+    "points": 45,
+    "tasks_completed": 7,
+    "user": {
+      "id": "usr_chloe_29",
+      "display_name": "chloe",
+      "points_earned": 45,
+      "date_created": "2026-10-03T19:00:00Z"
+    }
+  },
+  {
+    "points": 0,
+    "tasks_completed": 10,
+    "user": {
+      "id": "usr_jordan_17",
+      "display_name": "jordan",
+      "points_earned": 185,
+      "date_created": "2026-01-05T10:20:00Z"
+    }
+  }
+]

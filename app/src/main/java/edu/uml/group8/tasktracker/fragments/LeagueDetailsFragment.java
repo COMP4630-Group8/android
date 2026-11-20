@@ -103,7 +103,7 @@ public class LeagueDetailsFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 NavDirections action =
-                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToLeagueParticipantsFragment(league.getId());
+                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToLeagueParticipantsFragment(league.getId(), league.getTotalTasks());
                 Navigation.findNavController(v).navigate(action);
             }
         });

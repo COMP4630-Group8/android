@@ -122,7 +122,6 @@ public class TasksFragment extends Fragment {
 
     private void updateUI() {
         if (tasks != null && leagueID != null) {
-            // Fetch
             TasksAdapter adapter = new TasksAdapter(filterTasks(currentFilter), null, new TasksAdapter.OnTasksListener() {
                 @Override
                 public void onPostSubmissionClicked(int position) {
