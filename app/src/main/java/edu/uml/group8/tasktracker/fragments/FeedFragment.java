@@ -1,66 +1,84 @@
 package edu.uml.group8.tasktracker.fragments;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import edu.uml.group8.tasktracker.R;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link FeedFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
+
+import org.json.JSONException;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import edu.uml.group8.tasktracker.R;
+import edu.uml.group8.tasktracker.adapters.OnSubmissionsListener;
+import edu.uml.group8.tasktracker.adapters.SubmissionsAdapter;
+import edu.uml.group8.tasktracker.adapters.TasksAdapter;
+import edu.uml.group8.tasktracker.api.Client;
+import edu.uml.group8.tasktracker.api.models.Submission;
+import edu.uml.group8.tasktracker.api.models.Task;
+import edu.uml.group8.tasktracker.databinding.FragmentFeedBinding;
+
 public class FeedFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private List<Submission> submissions;
+    private FragmentFeedBinding binding;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    // UI elements
+    private RecyclerView rvFeedSubmissions;
 
-    public FeedFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment FeedFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static FeedFragment newInstance(String param1, String param2) {
-        FeedFragment fragment = new FeedFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentFeedBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle  savedInstanceState) {
+
+        // Bindings and RV setup
+        rvFeedSubmissions = binding.rvFeedSubmissions;
+        rvFeedSubmissions.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        // Fetch
+        try {
+            Client api = new Client(getContext());
+            submissions = api.getSubmissionsFeed();
+            updateUI();
+        } catch (JSONException | IOException e) {
+            throw new RuntimeException(e);
         }
+
+        updateUI();
+
     }
 
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_feed, container, false);
+    private void updateUI() {
+        SubmissionsAdapter adapter = new SubmissionsAdapter(submissions, SubmissionsAdapter.Mode.Feed, new OnSubmissionsListener() {
+            @Override
+            public void onViewTaskClicked(int position) {
+                String taskID = submissions.get(position).getTask().getId();
+                edu.uml.group8.tasktracker.fragments.FeedFragmentDirections.ActionFeedFragmentToTaskFragment action =
+                        FeedFragmentDirections.actionFeedFragmentToTaskFragment(taskID);
+                if (isAdded() && getView() != null) {
+                    Navigation.findNavController(getView()).navigate(action);
+                }
+            }
+        });
+        rvFeedSubmissions.setAdapter(adapter);
     }
+
 }

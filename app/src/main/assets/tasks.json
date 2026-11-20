@@ -7,6 +7,7 @@
     "accepts_image": true,
     "completed": true,
     "league_id": "evt_9b8a7c6d",
+    "league_title": "White Mountains Weekend Off-Grid Camping",
     "status": {
       "completed": true,
       "completed_by": [
@@ -27,6 +28,7 @@
     "accepts_image": true,
     "completed": true,
     "league_id": "evt_3d4e5f6a",
+    "league_title": "Vermont Powder Dusters",
     "status": {
       "completed": true,
       "completed_by": [
@@ -47,6 +49,7 @@
     "accepts_image": false,
     "completed": true,
     "league_id": "evt_3d4e5f6a",
+    "league_title": "Vermont Powder Dusters",
     "status": {
       "completed": true,
       "completed_by": [
@@ -67,6 +70,7 @@
     "accepts_image": false,
     "completed": true,
     "league_id": "evt_1a2b3c4d",
+    "league_title": "Midnight Taco Crawl Challenge",
     "status": {
       "completed": true,
       "completed_by": [
@@ -87,6 +91,7 @@
     "accepts_image": false,
     "completed": true,
     "league_id": "evt_7f8a9b2c",
+    "league_title": "Fall/Winter UML Study Group",
     "status": {
       "completed": true,
       "completed_by": [
@@ -107,6 +112,7 @@
     "accepts_image": false,
     "completed": false,
     "league_id": "evt_7f8a9b2c",
+    "league_title": "Fall/Winter UML Study Group",
     "status": {
       "completed": false,
       "completed_by": []
@@ -120,6 +126,7 @@
     "accepts_image": true,
     "completed": false,
     "league_id": "evt_3d4e5f6a",
+    "league_title": "Vermont Powder Dusters",
     "status": {
       "completed": false,
       "completed_by": []

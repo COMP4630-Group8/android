@@ -104,6 +104,17 @@ public class Client {
         }
         return submissions;
     }
+
+    public List<Submission> getSubmissionsFeed() throws JSONException, IOException {
+        List<Submission> submissions = new ArrayList<>();
+        String responseExample = loadJSONFromAsset(context, "league_submissions.json");
+        JSONArray jsonArray = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            Submission submission = new Submission(jsonArray.get(i).toString());
+            submissions.add(submission);
+        }
+        return submissions;
+    }
     
     public League createLeague(CreateLeagueRequest req) throws JSONException {
         JSONObject data;

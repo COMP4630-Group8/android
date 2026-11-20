@@ -59,8 +59,8 @@ public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEv
         Button viewLeagueButton;
         public ActiveEventsHolder(@NonNull View itemView, OnLeaguesListener listener) {
             super(itemView);
-            eventTitle = itemView.findViewById(R.id.taskCardTitle);
-            hostName = itemView.findViewById(R.id.leagueDetailsHostTV);
+            eventTitle = itemView.findViewById(R.id.submissionUserNameTV);
+            hostName = itemView.findViewById(R.id.submissionTaskNameTV);
             timeStarted = itemView.findViewById(R.id.leagueDetailsStartDateTV);
             timeEnds = itemView.findViewById(R.id.leagueDetailsEndDateTV);
             participants = itemView.findViewById(R.id.tvParticipants);

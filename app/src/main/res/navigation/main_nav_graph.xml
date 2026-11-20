@@ -20,7 +20,11 @@
         android:id="@+id/feedFragment"
         android:name="edu.uml.group8.tasktracker.fragments.FeedFragment"
         android:label="Feed"
-        tools:layout="@layout/fragment_feed" />
+        tools:layout="@layout/fragment_feed" >
+        <action
+            android:id="@+id/action_feedFragment_to_taskFragment"
+            app:destination="@id/taskFragment" />
+    </fragment>
     <fragment
         android:id="@+id/settingsFragment"
         android:name="edu.uml.group8.tasktracker.fragments.SettingsFragment"
@@ -59,7 +63,6 @@
         android:label="Task Details"
         tools:layout="@layout/fragment_task">
         <argument android:name="taskID" />
-        <argument android:name="leagueName" />
     </fragment>
     <fragment
         android:id="@+id/tasksFragment"
