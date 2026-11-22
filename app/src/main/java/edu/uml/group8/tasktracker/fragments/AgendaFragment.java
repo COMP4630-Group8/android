@@ -50,7 +50,8 @@ public class AgendaFragment extends Fragment {
     }
 
     private void updateUI() {
-        TasksAdapter adapter = new TasksAdapter(tasks, true, new TasksAdapter.OnTasksListener() {
+        boolean showLeagueName = true;
+        TasksAdapter adapter = new TasksAdapter(tasks, showLeagueName, new TasksAdapter.OnTasksListener() {
             @Override
             public void onPostSubmissionClicked(int position) {
                 // TODO: Move to appropriate fragment for uploading

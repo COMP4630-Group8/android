@@ -1,6 +1,8 @@
+
 package edu.uml.group8.tasktracker;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -12,6 +14,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.navigation.NavBackStackEntry;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.fragment.NavHostFragment;
@@ -20,6 +23,7 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 import edu.uml.group8.tasktracker.databinding.ActivityMainBinding;
 
 import java.util.HashSet;
@@ -29,6 +33,9 @@ public class MainActivity extends AppCompatActivity {
 
     private MaterialToolbar toolbar;
     private ActivityMainBinding binding;
+
+    private BottomNavigationView bottomNav;
+    private NavController navController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,25 +62,103 @@ public class MainActivity extends AppCompatActivity {
             return WindowInsetsCompat.CONSUMED;
         });
 
-        // Use .post() to fix Toolbar title issue
+        // Setup Navigation
         rootView.post(() -> {
-            BottomNavigationView bottomNav = binding.bottomNavigation;
-            NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
-            if (navHostFragment != null) {
-                NavController navController = navHostFragment.getNavController();
-                // Top Level Fragments of the Bottom Bar
-                Set<Integer> topLevelDestinations = new HashSet<>();
-                topLevelDestinations.add(R.id.feedFragment);
-                topLevelDestinations.add(R.id.leaguesFragment);
-                topLevelDestinations.add(R.id.agendaFragment);
-                topLevelDestinations.add(R.id.settingsFragment);
-                // Config and Controller
-                AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(topLevelDestinations).build();
-                NavigationUI.setupWithNavController(toolbar, navController, appBarConfiguration);
-                NavigationUI.setupWithNavController(bottomNav, navController);
-            }
+
+            bottomNav = binding.bottomNavigation;
+            NavHostFragment navHostFragment =
+                    (NavHostFragment) getSupportFragmentManager()
+                            .findFragmentById(R.id.nav_host_fragment);
+
+            if (navHostFragment == null) return;
+
+            navController = navHostFragment.getNavController();
+
+            // Top-level destinations
+            Set<Integer> topLevelDestinations = new HashSet<>();
+            topLevelDestinations.add(R.id.feedFragment);
+            topLevelDestinations.add(R.id.leaguesFragment);
+            topLevelDestinations.add(R.id.agendaFragment);
+            topLevelDestinations.add(R.id.settingsFragment);
+
+            // Toolbar configuration
+            AppBarConfiguration appBarConfiguration =
+                    new AppBarConfiguration.Builder(topLevelDestinations)
+                            .build();
+
+            NavigationUI.setupWithNavController(toolbar, navController, appBarConfiguration);
+
+            // Bottom navigation selection handler
+            bottomNav.setOnItemSelectedListener(item -> {
+                int itemId = item.getItemId();
+                if (navController.getCurrentDestination() != null &&
+                        navController.getCurrentDestination().getId() == itemId) {
+                    return true;
+                }
+                return NavigationUI.onNavDestinationSelected(item, navController);
+            });
+
+            // Listen for destination changes
+            navController.addOnDestinationChangedListener(
+                    (controller, destination, arguments) -> {
+                int destinationId = destination.getId();
+                Log.d("MainActivityLog", String.format("destinationId=%s", getResources().getResourceEntryName(destinationId)));
+                int selectedTab = getSelectedTab(controller, destinationId);
+                if (selectedTab != -1) {
+                    MenuItem selectedItem = bottomNav.getMenu().findItem(selectedTab);
+                    if (selectedItem != null && !selectedItem.isChecked()) {
+                        selectedItem.setChecked(true);
+                    }
+                }
+            });
+
         });
     }
+
+    private int getSelectedTab(NavController controller, int destinationId) {
+
+        // Feed
+        if (destinationId == R.id.feedFragment) {
+            return R.id.feedFragment;
+        }
+
+        // Leagues
+        if (destinationId == R.id.leaguesFragment ||
+                destinationId == R.id.createLeagueFragment ||
+                destinationId == R.id.leagueDetailsFragment ||
+                destinationId == R.id.tasksFragment ||
+                destinationId == R.id.leagueParticipantsFragment) {
+            return R.id.leaguesFragment;
+        }
+
+        // Agenda
+        if (destinationId == R.id.agendaFragment) {
+            return R.id.agendaFragment;
+        }
+
+        // Settings
+        if (destinationId == R.id.settingsFragment) {
+            return R.id.settingsFragment;
+        }
+
+        // Task details
+        if (destinationId == R.id.taskFragment) {
+            NavBackStackEntry previousEntry = controller.getPreviousBackStackEntry();
+            if (previousEntry != null) {
+                int previousDestination = previousEntry.getDestination().getId();
+                if (previousDestination == R.id.leagueDetailsFragment || previousDestination == R.id.tasksFragment) {
+                    return R.id.leaguesFragment;
+                }
+                if (previousDestination == R.id.feedFragment) {
+                    return R.id.feedFragment;
+                }
+            }
+            return bottomNav.getSelectedItemId();
+        }
+
+        return -1;
+    }
+
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -82,7 +167,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment);
-        return NavigationUI.onNavDestinationSelected(item, navController) || super.onOptionsItemSelected(item);
+        NavController controller = Navigation.findNavController(this, R.id.nav_host_fragment);
+        return NavigationUI.onNavDestinationSelected(item, controller) || super.onOptionsItemSelected(item);
     }
 }
