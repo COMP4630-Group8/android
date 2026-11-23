@@ -56,14 +56,12 @@ public class AgendaFragment extends Fragment {
         TasksAdapter adapter = new TasksAdapter(tasks, showLeagueName, new TasksAdapter.OnTasksListener() {
             @Override
             public void onPostSubmissionClicked(int position) {
-//                CreateLeagueFragmentDirections.ActionCreateLeagueFragmentToLeagueDetailsFragment action =
-//                        CreateLeagueFragmentDirections.actionCreateLeagueFragmentToLeagueDetailsFragment(createdLeague.getId());
-//                loadingDialog.dismiss();
-//                if (isAdded() && getView() != null) {
-//                    Navigation.findNavController(getView()).navigate(action);
-//                }
-                AgendaFragmentDirections.ActionAgendaFragmentToSubmitFragment action =
-                        AgendaFragmentDirections.actionAgendaFragmentToSubmitFragment("taskID", R.id.agendaFragment);
+                Task task = tasks.get(position);
+                if (getView() != null) {
+                    AgendaFragmentDirections.ActionAgendaFragmentToSubmitFragment action =
+                            AgendaFragmentDirections.actionAgendaFragmentToSubmitFragment(task.getId(), R.id.agendaFragment);
+                    Navigation.findNavController(getView()).navigate(action);
+                }
             }
         });
         rvAgenda.setAdapter(adapter);

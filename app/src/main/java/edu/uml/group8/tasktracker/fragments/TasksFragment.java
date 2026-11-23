@@ -10,6 +10,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavDirections;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -42,6 +44,7 @@ public class TasksFragment extends Fragment {
     private RecyclerView rvTasks;
     private ChipGroup cg;
     private TaskFilter currentFilter;
+    private int originTab;
 
 
     @Override
@@ -52,6 +55,11 @@ public class TasksFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle  savedInstanceState) {
+
+        if (getArguments() != null) {
+            TasksFragmentArgs args = TasksFragmentArgs.fromBundle(getArguments());
+            originTab = args.getOriginTab();
+        }
 
         // Bindings
         rvTasks = binding.rvTasks;
@@ -128,7 +136,12 @@ public class TasksFragment extends Fragment {
                     showLeagueName, new TasksAdapter.OnTasksListener() {
                 @Override
                 public void onPostSubmissionClicked(int position) {
-                    // TODO: Move to appropriate fragment
+                    Task task = tasks.get(position);
+                    NavDirections action =
+                            TasksFragmentDirections.actionTasksFragmentToSubmitFragment(task.getId(), originTab);
+                    if (isAdded() && getView() != null) {
+                        Navigation.findNavController(getView()).navigate(action);
+                    }
                 }
             });
             rvTasks.setAdapter(adapter);

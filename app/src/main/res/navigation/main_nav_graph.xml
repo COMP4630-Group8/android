@@ -117,8 +117,8 @@
     <fragment
         android:id="@+id/submitFragment"
         android:name="edu.uml.group8.tasktracker.fragments.SubmitFragment"
-        android:label="fragment_submit"
-        tools:layout="@layout/fragment_submit" >
+        android:label="Submit Proof"
+        tools:layout="@layout/fragment_submit">
         <argument
             android:name="taskID"
             app:argType="string" />
