@@ -89,4 +89,9 @@
             android:name="taskCount"
             app:argType="integer" />
     </fragment>
+    <fragment
+        android:id="@+id/submitTaskFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.SubmitTaskFragment"
+        android:label="fragment_submit_task"
+        tools:layout="@layout/fragment_submit_task" />
 </navigation>

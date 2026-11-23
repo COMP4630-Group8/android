@@ -46,12 +46,16 @@ A chronological record of changes, pull requests, and individual contributions.
     * Custom card item created to `RecyclerView` in `LeagueParticipantsFragment`.
     * Added `getParticipants(String leagueID)` method to the `Client.java` file which houses the fetch logic with the HTTP server.
     * Added an additional argument to `LeagueParticipantsFragment` in the navigation graph called `taskCount` which passes the total number of tasks in a league to the fragment as this is used for the progress calculation in the adapter that houses the Recycler View in the `LeagueParticipantsFragment`.
-    
+
   * **[#8](https://github.com/COMP4630-Group8/android/pull/8) — FeedFragment Updates** *(Merged)*:
     * Added `submissionLeagueName` TextView to the Submission Card, in addition to that made `SubmissionCard` its own independent UI class.
     * `SubmissionAdapter` which is used throughout 3 different fragments housing a `SubmissionCard` has been added and modified to accommodate for dynamic views.
     * New method added to `Client.java` file for fetching collective submissions from all active feeds a user is currently in.
     * Change to `Submission` schema and response to include the League Title. With that, the `TaskDetailsFragment` now just takes one argument instead of two.
+  * **[#9](https://github.com/COMP4630-Group8/android/pull/9) — Agenda Fragment** *(Merged)*:
+    * Changed the constructor the `TaskAdapter` to contain a condition that determines whether or not to display the league name.
+    * Implementation of the `TaskAdapter` and `RecyclerView` on the `AgendaFragment` screen.
+    * Bug fix for displaying bottom bar active state by manually managing the active state in the `MainActivity` file.
 
 #### Taylor McDermott
 * **Focus Area:** User Interface
