@@ -83,6 +83,18 @@ public class Client {
         return tasks;
     }
 
+    public List<Task> getAgenda() throws JSONException, IOException {
+        List<Task> tasks = new ArrayList<Task>();
+        String responseExample = loadJSONFromAsset(context, "tasks.json");
+        JSONArray jsonArr = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArr.length(); i++) {
+            JSONObject obj = (JSONObject) jsonArr.get(i);
+            Task task = new Task(obj.toString());
+            if (!task.isCompleted()) tasks.add(task);
+        }
+        return tasks;
+    }
+
     public List<Submission> getLeagueSubmissions(String leagueID) throws JSONException, IOException {
         List<Submission> submissions = new ArrayList<>();
         String responseExample = loadJSONFromAsset(context, "league_submissions.json");
