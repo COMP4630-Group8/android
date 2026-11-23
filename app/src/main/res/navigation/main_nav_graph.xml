@@ -125,5 +125,11 @@
         <argument
             android:name="originTab"
             app:argType="integer" />
+        <argument
+            android:name="taskTitle"
+            app:argType="string" />
+        <argument
+            android:name="leagueName"
+            app:argType="string" />
     </fragment>
 </navigation>

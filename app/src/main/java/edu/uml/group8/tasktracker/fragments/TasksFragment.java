@@ -138,7 +138,12 @@ public class TasksFragment extends Fragment {
                 public void onPostSubmissionClicked(int position) {
                     Task task = tasks.get(position);
                     NavDirections action =
-                            TasksFragmentDirections.actionTasksFragmentToSubmitFragment(task.getId(), originTab);
+                            TasksFragmentDirections.actionTasksFragmentToSubmitFragment(
+                                    task.getId(),
+                                    originTab,
+                                    task.getTitle(),
+                                    task.getLeagueTitle()
+                            );
                     if (isAdded() && getView() != null) {
                         Navigation.findNavController(getView()).navigate(action);
                     }

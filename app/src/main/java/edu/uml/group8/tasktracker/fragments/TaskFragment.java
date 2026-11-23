@@ -64,7 +64,12 @@ public class TaskFragment extends Fragment {
             @Override
             public void onSubmitButtonClicked(TaskCard card) {
                 NavDirections action =
-                        TaskFragmentDirections.actionTaskFragmentToSubmitFragment(task.getId(), originTab);
+                        TaskFragmentDirections.actionTaskFragmentToSubmitFragment(
+                                task.getId(),
+                                originTab,
+                                task.getTitle(),
+                                task.getLeagueTitle()
+                        );
                 Navigation.findNavController(card).navigate(action);
             }
         });

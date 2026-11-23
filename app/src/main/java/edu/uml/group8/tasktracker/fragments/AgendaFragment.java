@@ -59,7 +59,12 @@ public class AgendaFragment extends Fragment {
                 Task task = tasks.get(position);
                 if (getView() != null) {
                     AgendaFragmentDirections.ActionAgendaFragmentToSubmitFragment action =
-                            AgendaFragmentDirections.actionAgendaFragmentToSubmitFragment(task.getId(), R.id.agendaFragment);
+                            AgendaFragmentDirections.actionAgendaFragmentToSubmitFragment(
+                                    task.getId(),
+                                    R.id.agendaFragment,
+                                    task.getTitle(),
+                                    task.getLeagueTitle()
+                            );
                     Navigation.findNavController(getView()).navigate(action);
                 }
             }

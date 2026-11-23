@@ -99,23 +99,11 @@ public class MainActivity extends AppCompatActivity {
             });
 
             // Listen for destination changes
-//            navController.addOnDestinationChangedListener(
-//                    (controller, destination, arguments) -> {
-//                int destinationId = destination.getId();
-//                Log.d("MainActivityLog", String.format("destinationId=%s", getResources().getResourceEntryName(destinationId)));
-//                int selectedTab = getSelectedTab(controller, destinationId);
-//                if (selectedTab != -1) {
-//                    MenuItem selectedItem = bottomNav.getMenu().findItem(selectedTab);
-//                    if (selectedItem != null && !selectedItem.isChecked()) {
-//                        selectedItem.setChecked(true);
-//                    }
-//                }
-//            });
             navController.addOnDestinationChangedListener(
                     (controller, destination, arguments) -> {
                 int destinationId = destination.getId();
                 int selectedTab;
-                // Top Level Fragments
+                // Handle top Level fragments
                 if (topLevelDestinations.contains(destinationId)) {
                     selectedTab = destinationId;
                 } else {
