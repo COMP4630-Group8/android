@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -16,6 +17,7 @@ import org.json.JSONException;
 import java.io.IOException;
 import java.util.List;
 
+import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.adapters.TasksAdapter;
 import edu.uml.group8.tasktracker.api.Client;
 import edu.uml.group8.tasktracker.api.models.Task;
@@ -54,7 +56,14 @@ public class AgendaFragment extends Fragment {
         TasksAdapter adapter = new TasksAdapter(tasks, showLeagueName, new TasksAdapter.OnTasksListener() {
             @Override
             public void onPostSubmissionClicked(int position) {
-                // TODO: Move to appropriate fragment for uploading
+//                CreateLeagueFragmentDirections.ActionCreateLeagueFragmentToLeagueDetailsFragment action =
+//                        CreateLeagueFragmentDirections.actionCreateLeagueFragmentToLeagueDetailsFragment(createdLeague.getId());
+//                loadingDialog.dismiss();
+//                if (isAdded() && getView() != null) {
+//                    Navigation.findNavController(getView()).navigate(action);
+//                }
+                AgendaFragmentDirections.ActionAgendaFragmentToSubmitFragment action =
+                        AgendaFragmentDirections.actionAgendaFragmentToSubmitFragment("taskID", R.id.agendaFragment);
             }
         });
         rvAgenda.setAdapter(adapter);

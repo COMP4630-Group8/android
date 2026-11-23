@@ -38,6 +38,9 @@
         <action
             android:id="@+id/action_createLeagueFragment_to_leagueDetailsFragment"
             app:destination="@id/leagueDetailsFragment" />
+        <argument
+            android:name="originTab"
+            app:argType="integer" />
     </fragment>
     <fragment
         android:id="@+id/leagueDetailsFragment"
@@ -56,6 +59,9 @@
         <action
             android:id="@+id/action_leagueDetailsFragment_to_leagueParticipantsFragment"
             app:destination="@id/leagueParticipantsFragment" />
+        <argument
+            android:name="originTab"
+            app:argType="integer" />
     </fragment>
     <fragment
         android:id="@+id/taskFragment"
@@ -63,6 +69,12 @@
         android:label="Task Details"
         tools:layout="@layout/fragment_task">
         <argument android:name="taskID" />
+        <action
+            android:id="@+id/action_taskFragment_to_submitFragment"
+            app:destination="@id/submitFragment" />
+        <argument
+            android:name="originTab"
+            app:argType="integer" />
     </fragment>
     <fragment
         android:id="@+id/tasksFragment"
@@ -73,12 +85,22 @@
             android:id="@+id/action_tasksFragment_to_taskFragment"
             app:destination="@id/taskFragment" />
         <argument android:name="leagueID" />
+        <action
+            android:id="@+id/action_tasksFragment_to_submitFragment"
+            app:destination="@id/submitFragment" />
+        <argument
+            android:name="originTab"
+            app:argType="integer" />
     </fragment>
     <fragment
         android:id="@+id/agendaFragment"
         android:name="edu.uml.group8.tasktracker.fragments.AgendaFragment"
         android:label="Agenda"
-        tools:layout="@layout/fragment_agenda" />
+        tools:layout="@layout/fragment_agenda" >
+        <action
+            android:id="@+id/action_agendaFragment_to_submitFragment"
+            app:destination="@id/submitFragment" />
+    </fragment>
     <fragment
         android:id="@+id/leagueParticipantsFragment"
         android:name="edu.uml.group8.tasktracker.fragments.LeagueParticipantsFragment"
@@ -88,10 +110,20 @@
         <argument
             android:name="taskCount"
             app:argType="integer" />
+        <argument
+            android:name="originTab"
+            app:argType="integer" />
     </fragment>
     <fragment
-        android:id="@+id/submitTaskFragment"
-        android:name="edu.uml.group8.tasktracker.fragments.SubmitTaskFragment"
-        android:label="fragment_submit_task"
-        tools:layout="@layout/fragment_submit_task" />
+        android:id="@+id/submitFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.SubmitFragment"
+        android:label="fragment_submit"
+        tools:layout="@layout/fragment_submit" >
+        <argument
+            android:name="taskID"
+            app:argType="string" />
+        <argument
+            android:name="originTab"
+            app:argType="integer" />
+    </fragment>
 </navigation>

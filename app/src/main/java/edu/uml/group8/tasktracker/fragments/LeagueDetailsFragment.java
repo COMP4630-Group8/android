@@ -49,6 +49,7 @@ public class LeagueDetailsFragment extends Fragment {
     private String leagueID;
     private League league;
     private List<Submission> submissions;
+    private int originTab;
 
     public LeagueDetailsFragment() {}
 
@@ -70,6 +71,7 @@ public class LeagueDetailsFragment extends Fragment {
         if (getArguments() != null) {
             LeagueDetailsFragmentArgs args = LeagueDetailsFragmentArgs.fromBundle(getArguments());
             leagueID = args.getId();
+            originTab = args.getOriginTab();
         }
 
         // View Bindings
@@ -94,7 +96,7 @@ public class LeagueDetailsFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 NavDirections action =
-                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTasksFragment(league.getId());
+                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTasksFragment(league.getId(), originTab);
                 Navigation.findNavController(v).navigate(action);
             }
         });
@@ -103,7 +105,7 @@ public class LeagueDetailsFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 NavDirections action =
-                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToLeagueParticipantsFragment(league.getId(), league.getTotalTasks());
+                        LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToLeagueParticipantsFragment(league.getId(), league.getTotalTasks(), originTab);
                 Navigation.findNavController(v).navigate(action);
             }
         });
@@ -142,7 +144,7 @@ public class LeagueDetailsFragment extends Fragment {
                 if (getView() != null) {
                     Task task = submissions.get(position).getTask();
                     NavDirections action =
-                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId());
+                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId(), originTab);
                     Navigation.findNavController(getView()).navigate(action);
                 }
             }
