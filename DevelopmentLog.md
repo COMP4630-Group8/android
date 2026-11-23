@@ -78,3 +78,28 @@ A chronological record of changes, pull requests, and individual contributions.
   * None at this moment
 
 ---
+
+## Week 2 — [Nov 23 – Nov 29, 2026]
+
+### Contributions and Changes
+
+#### Peter Soboyejo
+* **Focus Area:** Android and Web Server Develpment
+* **Pull Requests:**
+  * None at this moment
+  
+
+#### Taylor McDermott
+* **Focus Area:** TBD
+* **Pull Requests:**
+  * None at this moment
+
+#### Alex Bircsak
+* **Focus Area:** TBD
+* **Pull Requests:**
+  * None at this moment
+
+#### Yuuki Akira
+* **Focus Area:** TBD
+* **Pull Requests:**
+  * None at this moment
