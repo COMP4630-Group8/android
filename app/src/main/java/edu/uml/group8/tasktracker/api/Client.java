@@ -1,6 +1,7 @@
 package edu.uml.group8.tasktracker.api;
 
 import android.content.Context;
+import android.net.Uri;
 
 import androidx.annotation.Nullable;
 
@@ -35,6 +36,7 @@ public class Client {
         this.client = new OkHttpClient();
     }
 
+    // League requests
     public List<League> getLeagues() throws JSONException {
         List<League> events = new ArrayList<>();
         String responseExample = loadJSONFromAsset(context, "leagues.json");
@@ -58,6 +60,28 @@ public class Client {
         }
         throw new IOException("Could not find a league with the ID provided");
     }
+
+    public League createLeague(CreateLeagueRequest req) throws JSONException {
+        JSONObject data;
+        String payload = req.toJSON().toString();
+        RequestBody body = RequestBody.create(payload, MediaType.get("application/json; charset=utf-8"));
+        Request request = new Request.Builder().url(BASE_URL + "/leagues/create").post(body).build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                throw new IOException("Error: Failed to complete request.");
+            }
+            data = new JSONObject(response.body().string()).optJSONObject("data");
+            if (data == null) {
+                throw new IOException("Failed to parse response");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return new League(data.toString());
+    }
+
+    // Task requests
 
     public Task getTask(String id) throws JSONException, IOException {
         String responseExample = loadJSONFromAsset(context, "tasks.json");
@@ -95,6 +119,8 @@ public class Client {
         return tasks;
     }
 
+    // Submission Requests
+
     public List<Submission> getLeagueSubmissions(String leagueID) throws JSONException, IOException {
         List<Submission> submissions = new ArrayList<>();
         String responseExample = loadJSONFromAsset(context, "league_submissions.json");
@@ -117,20 +143,10 @@ public class Client {
         return submissions;
     }
 
-    public List<Submission> getSubmissionsFeed() throws JSONException, IOException {
-        List<Submission> submissions = new ArrayList<>();
-        String responseExample = loadJSONFromAsset(context, "league_submissions.json");
-        JSONArray jsonArray = new JSONArray(responseExample);
-        for (int i = 0; i < jsonArray.length(); i++) {
-            Submission submission = new Submission(jsonArray.get(i).toString());
-            submissions.add(submission);
-        }
-        return submissions;
-    }
-    
-    public League createLeague(CreateLeagueRequest req) throws JSONException {
+    public Submission createSubmission(String leagueID, String taskID, String notes, @Nullable Uri imageUri) throws JSONException, IOException {
         JSONObject data;
-        String payload = req.toJSON().toString();
+        JSONObject req = new JSONObject(); // TODO: Form HTTP request
+        String payload = req.toString();
         RequestBody body = RequestBody.create(payload, MediaType.get("application/json; charset=utf-8"));
         Request request = new Request.Builder().url(BASE_URL + "/leagues/create").post(body).build();
         try {
@@ -145,9 +161,21 @@ public class Client {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        return new League(data.toString());
+        return new Submission(data.toString());
     }
 
+    public List<Submission> getSubmissionsFeed() throws JSONException, IOException {
+        List<Submission> submissions = new ArrayList<>();
+        String responseExample = loadJSONFromAsset(context, "league_submissions.json");
+        JSONArray jsonArray = new JSONArray(responseExample);
+        for (int i = 0; i < jsonArray.length(); i++) {
+            Submission submission = new Submission(jsonArray.get(i).toString());
+            submissions.add(submission);
+        }
+        return submissions;
+    }
+
+    // Participants requests
     public List<Participant> getParticipants(String leagueID) throws JSONException {
         List<Participant> participants = new ArrayList<>();
         String responseExample = loadJSONFromAsset(context, "participants.json");

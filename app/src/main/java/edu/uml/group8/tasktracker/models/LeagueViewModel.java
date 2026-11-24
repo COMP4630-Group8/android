@@ -20,6 +20,7 @@ public class LeagueViewModel extends AndroidViewModel {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     private final MutableLiveData<List<League>> leagues = new MutableLiveData<>();
+    private final MutableLiveData<League> league = new MutableLiveData<>();
     private final MutableLiveData<League> createdLeague = new MutableLiveData<>();
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
 
@@ -30,6 +31,10 @@ public class LeagueViewModel extends AndroidViewModel {
 
     public LiveData<List<League>> getLeagues() {
         return leagues;
+    }
+
+    public LiveData<League> getLeague() {
+        return league;
     }
 
     public LiveData<League> getCreatedLeague() {
@@ -45,6 +50,17 @@ public class LeagueViewModel extends AndroidViewModel {
             try {
                 List<League> result = client.getLeagues();
                 leagues.postValue(result);
+            } catch (Exception e) {
+                errorMessage.postValue(e.getMessage());
+            }
+        });
+    }
+
+    public void loadLeague(String id) {
+        executor.execute(() -> {
+            try {
+                League result = client.getLeague(id);
+                league.postValue(result);
             } catch (Exception e) {
                 errorMessage.postValue(e.getMessage());
             }
