@@ -92,7 +92,17 @@ A chronological record of changes, pull requests, and individual contributions.
     * Creation of `SubmitFragment`
     * Implementation of Material UI Toolbar Subtitle for SubmitFragment (values for it are passed via SafeArgs)
     * Functional Image Picker for the SubmitFragment featuring conditional viewing on UI components depending on the type of submission.
-  
+  * **[#11](https://github.com/COMP4630-Group8/android/pull/11) — View Models** *(Merged)*:
+    * Bug Fix for Navigation action for TasksFragment to SubmitFragment is broken selecting the wrong task
+    * Upon discovery, I learned that it is not ideal to perform asynchronous HTTP calls within Fragment classes in Android as it can yield irregular behavior. As a result a several view model classes were created to enable this type of functionality that best suits this application as a majority of the fragments depend on these calls to load active data.
+    * Classes that have been modified to adhere to the following changes discussed
+      * FeedFragment
+      * TaskFragment
+      * LeaguesFragment
+      * TasksFragment
+      * AgendaFragment
+      * ParticipantsFragment
+      * LeagueDetailsFragment
 
 #### Taylor McDermott
 * **Focus Area:** TBD
