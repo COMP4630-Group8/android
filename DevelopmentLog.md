@@ -86,7 +86,12 @@ A chronological record of changes, pull requests, and individual contributions.
 #### Peter Soboyejo
 * **Focus Area:** Android and Web Server Develpment
 * **Pull Requests:**
-  * None at this moment
+  * **[#10](https://github.com/COMP4630-Group8/android/pull/10) — SubmitFragment Init** *(Merged)*:
+    * Added an argument to every sub-fragment (every fragment except for top level fragments) in the navigation graph called `originTab` which is used for backtracking to the origin point of a fragment. This was used to revise the active state logic which is handled in the Main Activity class enabling cleaner handling of the Navigation controller and bottom bar. 
+    * Modification to all SafeArgs within the Fragments to adhere to the addition of the `originTab` argument.
+    * Creation of `SubmitFragment`
+    * Implementation of Material UI Toolbar Subtitle for SubmitFragment (values for it are passed via SafeArgs)
+    * Functional Image Picker for the SubmitFragment featuring conditional viewing on UI components depending on the type of submission.
   
 
 #### Taylor McDermott
