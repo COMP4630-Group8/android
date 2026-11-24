@@ -75,11 +75,9 @@ public class SubmissionViewModel extends AndroidViewModel {
     }
 
     public void loadSubmissionFeed() {
-        Log.d("loadSubmissionFeed()", "called method");
         executor.execute(() -> {
             try {
                 List<Submission> result = client.getSubmissionsFeed();
-                Log.d("loadSubmissionFeed()", "got the list returning");
                 submissionFeed.postValue(result);
             } catch (Exception e) {
                 errorMessage.postValue(e.getMessage());
