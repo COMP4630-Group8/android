@@ -102,8 +102,18 @@ public class MainActivity extends AppCompatActivity {
             navController.addOnDestinationChangedListener(
                     (controller, destination, arguments) -> {
                 int destinationId = destination.getId();
-                Log.d("MainActivityLog", String.format("destinationId=%s", getResources().getResourceEntryName(destinationId)));
-                int selectedTab = getSelectedTab(controller, destinationId);
+                int selectedTab;
+                // Handle top Level fragments
+                if (topLevelDestinations.contains(destinationId)) {
+                    selectedTab = destinationId;
+                } else {
+                    // use originTab argument to trace back
+                    selectedTab = - 1;
+                    if (arguments != null) {
+                        selectedTab = arguments.getInt("originTab", -1);
+                    }
+                }
+                // Handle selection
                 if (selectedTab != -1) {
                     MenuItem selectedItem = bottomNav.getMenu().findItem(selectedTab);
                     if (selectedItem != null && !selectedItem.isChecked()) {
@@ -151,6 +161,24 @@ public class MainActivity extends AppCompatActivity {
                 }
                 if (previousDestination == R.id.feedFragment) {
                     return R.id.feedFragment;
+                }
+            }
+            return bottomNav.getSelectedItemId();
+        }
+
+        // Submit Fragment
+        if (destinationId == R.id.submitFragment) {
+            NavBackStackEntry previousEntry = controller.getPreviousBackStackEntry();
+            if (previousEntry != null) {
+                int previousDestination = previousEntry.getDestination().getId();
+                if (previousDestination == R.id.tasksFragment) {
+                    return R.id.leaguesFragment;
+                }
+                if (previousDestination == R.id.taskFragment) {
+                    // can either go back to leaguesFragment or feedFragment, hard to tell how to do this
+                }
+                if (previousDestination == R.id.agendaFragment) {
+                    return R.id.agendaFragment;
                 }
             }
             return bottomNav.getSelectedItemId();

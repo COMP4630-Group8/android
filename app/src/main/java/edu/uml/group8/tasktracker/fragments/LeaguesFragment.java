@@ -16,6 +16,8 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+
+import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.adapters.LeaguesAdapter;
 import edu.uml.group8.tasktracker.adapters.OnLeaguesListener;
 import edu.uml.group8.tasktracker.api.Client;
@@ -66,7 +68,7 @@ public class LeaguesFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 NavDirections action =
-                        LeaguesFragmentDirections.actionLeaguesFragmentToCreateLeagueFragment();
+                        LeaguesFragmentDirections.actionLeaguesFragmentToCreateLeagueFragment(R.id.leaguesFragment);
                 Navigation.findNavController(v).navigate(action);
             }
         });
@@ -79,7 +81,7 @@ public class LeaguesFragment extends Fragment {
                     if (getView() != null) {
                         String leagueID = leagues.get(position).getId();
                         NavDirections action =
-                                LeaguesFragmentDirections.actionLeaguesFragmentToLeagueDetailsFragment(leagueID);
+                                LeaguesFragmentDirections.actionLeaguesFragmentToLeagueDetailsFragment(leagueID, R.id.leaguesFragment);
                         Navigation.findNavController(getView()).navigate(action);
                     }
                 }

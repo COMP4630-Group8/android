@@ -57,6 +57,7 @@ public class CreateLeagueFragment extends Fragment {
     private DatePickerFragment startDatePicker, endDatePicker;
     private List<TaskCreationItem> newTasks;
     private LoadingDialog loadingDialog;
+    private int originTab;
 
     public CreateLeagueFragment() {}
 
@@ -76,6 +77,12 @@ public class CreateLeagueFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
 
         super.onViewCreated(view, savedInstanceState);
+
+        if (getArguments() != null) {
+            CreateLeagueFragmentArgs args = CreateLeagueFragmentArgs.fromBundle(getArguments());
+            originTab = args.getOriginTab();
+        }
+
         // Alert Dialog Init
         loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
         // Toolbar Config
@@ -229,7 +236,7 @@ public class CreateLeagueFragment extends Fragment {
                         @Override
                         public void run() {
                             CreateLeagueFragmentDirections.ActionCreateLeagueFragmentToLeagueDetailsFragment action =
-                                    CreateLeagueFragmentDirections.actionCreateLeagueFragmentToLeagueDetailsFragment(createdLeague.getId());
+                                    CreateLeagueFragmentDirections.actionCreateLeagueFragmentToLeagueDetailsFragment(createdLeague.getId(), originTab);
                             loadingDialog.dismiss();
                             if (isAdded() && getView() != null) {
                                 Navigation.findNavController(getView()).navigate(action);

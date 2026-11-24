@@ -31,6 +31,9 @@ public class LeagueParticipantsFragment extends Fragment {
 
     private FragmentLeagueParticipantsBinding binding;
     private RecyclerView rvParticipants;
+
+    private int originTab;
+
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentLeagueParticipantsBinding.inflate(inflater, container, false);
@@ -39,6 +42,13 @@ public class LeagueParticipantsFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        // Load ID passed from previous fragment
+        if (getArguments() != null) {
+            LeagueParticipantsFragmentArgs args = LeagueParticipantsFragmentArgs.fromBundle(getArguments());
+            originTab = args.getOriginTab();
+        }
+
         rvParticipants = binding.rvParticipants;
         rvParticipants.setLayoutManager(new LinearLayoutManager(getContext()));
         // Fetch Data

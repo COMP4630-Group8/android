@@ -5,6 +5,8 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavDirections;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -36,6 +38,7 @@ public class TaskFragment extends Fragment {
     private String taskID;
     private Task task;
     private List<Submission> submissions;
+    int originTab;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -45,8 +48,13 @@ public class TaskFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        // View Bindings
 
+        if (getArguments() != null) {
+            TaskFragmentArgs args = TaskFragmentArgs.fromBundle(getArguments());
+            originTab = args.getOriginTab();
+        }
+
+        // View Bindings
         // TODO: find a way to remove the "View Task Details Button" from the card
         recyclerView = binding.rvTaskSubmissions;
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -55,7 +63,15 @@ public class TaskFragment extends Fragment {
         taskCard.setOnTaskCardActionListener(new TaskCard.OnTaskCardActionListener() {
             @Override
             public void onSubmitButtonClicked(TaskCard card) {
-                // TODO: Navigate to upload fragment
+                NavDirections action =
+                        TaskFragmentDirections.actionTaskFragmentToSubmitFragment(
+                                task.getId(),
+                                originTab,
+                                task.getTitle(),
+                                task.getLeagueTitle(),
+                                task.isAcceptsImage()
+                        );
+                Navigation.findNavController(card).navigate(action);
             }
         });
 
