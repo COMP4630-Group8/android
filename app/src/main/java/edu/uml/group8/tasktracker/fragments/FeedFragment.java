@@ -70,9 +70,10 @@ public class FeedFragment extends Fragment {
         SubmissionsAdapter adapter = new SubmissionsAdapter(submissions, SubmissionsAdapter.Mode.Feed, new OnSubmissionsListener() {
             @Override
             public void onViewTaskClicked(int position) {
-                String taskID = submissions.get(position).getTask().getId();
+                Submission submission = submissions.get(position);
+                String taskID = submission.getTask().getId();
                 edu.uml.group8.tasktracker.fragments.FeedFragmentDirections.ActionFeedFragmentToTaskFragment action =
-                        FeedFragmentDirections.actionFeedFragmentToTaskFragment(taskID, R.id.feedFragment);
+                        FeedFragmentDirections.actionFeedFragmentToTaskFragment(taskID, R.id.feedFragment, submission.getTask().getId());
                 if (isAdded() && getView() != null) {
                     Navigation.findNavController(getView()).navigate(action);
                 }

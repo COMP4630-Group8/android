@@ -144,7 +144,7 @@ public class LeagueDetailsFragment extends Fragment {
                 if (getView() != null) {
                     Task task = submissions.get(position).getTask();
                     NavDirections action =
-                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId(), originTab);
+                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId(), originTab, task.getLeagueID());
                     Navigation.findNavController(getView()).navigate(action);
                 }
             }

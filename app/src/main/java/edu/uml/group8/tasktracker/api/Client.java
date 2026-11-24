@@ -83,7 +83,7 @@ public class Client {
 
     // Task requests
 
-    public Task getTask(String id) throws JSONException, IOException {
+    public Task getTask(String leagueID, String id) throws JSONException, IOException {
         String responseExample = loadJSONFromAsset(context, "tasks.json");
         JSONArray jsonArray = new JSONArray(responseExample);
         for (int i = 0; i < jsonArray.length(); i++) {
