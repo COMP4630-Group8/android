@@ -142,7 +142,8 @@ public class TasksFragment extends Fragment {
                                     task.getId(),
                                     originTab,
                                     task.getTitle(),
-                                    task.getLeagueTitle()
+                                    task.getLeagueTitle(),
+                                    task.isAcceptsImage()
                             );
                     if (isAdded() && getView() != null) {
                         Navigation.findNavController(getView()).navigate(action);
