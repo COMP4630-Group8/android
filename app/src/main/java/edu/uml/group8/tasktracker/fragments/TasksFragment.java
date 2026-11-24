@@ -136,7 +136,7 @@ public class TasksFragment extends Fragment {
                     showLeagueName, new TasksAdapter.OnTasksListener() {
                 @Override
                 public void onPostSubmissionClicked(int position) {
-                    Task task = tasks.get(position);
+                    Task task = filterTasks(currentFilter).get(position);
                     NavDirections action =
                             TasksFragmentDirections.actionTasksFragmentToSubmitFragment(
                                     task.getId(),
