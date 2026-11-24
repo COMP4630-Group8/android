@@ -57,7 +57,7 @@ public class TaskViewModel extends AndroidViewModel {
         });
     }
 
-    public void loadAgenda(String leagueID, String taskID) {
+    public void loadAgenda() {
         executor.execute(() -> {
             try {
                 List<Task> result = client.getAgenda();

@@ -34,7 +34,7 @@ public class ParticipantViewModel extends AndroidViewModel {
         return errorMessage;
     }
 
-    public void loadTasks(String leagueID) {
+    public void loadParticipant(String leagueID) {
         executor.execute(() -> {
             try {
                 List<Participant> result = client.getParticipants(leagueID);
