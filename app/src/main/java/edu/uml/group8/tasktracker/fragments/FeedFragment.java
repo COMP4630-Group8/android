@@ -5,11 +5,13 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -31,6 +33,8 @@ import edu.uml.group8.tasktracker.api.Client;
 import edu.uml.group8.tasktracker.api.models.Submission;
 import edu.uml.group8.tasktracker.api.models.Task;
 import edu.uml.group8.tasktracker.databinding.FragmentFeedBinding;
+import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
+import edu.uml.group8.tasktracker.models.SubmissionViewModel;
 
 public class FeedFragment extends Fragment {
 
@@ -39,6 +43,7 @@ public class FeedFragment extends Fragment {
 
     // UI elements
     private RecyclerView rvFeedSubmissions;
+    private LoadingDialog loadingDialog;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -49,20 +54,33 @@ public class FeedFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle  savedInstanceState) {
 
+        // Loading Dialog
+        loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
+        loadingDialog.show();
+
         // Bindings and RV setup
         rvFeedSubmissions = binding.rvFeedSubmissions;
         rvFeedSubmissions.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        // Fetch
-        try {
-            Client api = new Client(getContext());
-            submissions = api.getSubmissionsFeed();
-            updateUI();
-        } catch (JSONException | IOException e) {
-            throw new RuntimeException(e);
-        }
+        // View Model Setup
+        SubmissionViewModel viewModel = new ViewModelProvider(this).get(SubmissionViewModel.class);
 
-        updateUI();
+        // Listen for submissions fetch
+        viewModel.getSubmissionFeed().observe(getViewLifecycleOwner(), submissions -> {
+            this.submissions = submissions;
+            loadingDialog.dismiss();
+            updateUI();
+        });
+
+        // Handle Fetch Error
+        viewModel.getErrorMessage().observe(getViewLifecycleOwner(), message -> {
+            loadingDialog.dismiss();
+            if (message != null) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        viewModel.loadSubmissionFeed();
 
     }
 

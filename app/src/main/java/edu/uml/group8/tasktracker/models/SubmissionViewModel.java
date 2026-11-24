@@ -2,6 +2,7 @@ package edu.uml.group8.tasktracker.models;
 
 import android.app.Application;
 import android.net.Uri;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -43,6 +44,10 @@ public class SubmissionViewModel extends AndroidViewModel {
         return createdSubmission;
     }
 
+    public LiveData<List<Submission>> getSubmissionFeed() {
+        return submissionFeed;
+    }
+
     public LiveData<String> getErrorMessage() {
         return errorMessage;
     }
@@ -70,9 +75,11 @@ public class SubmissionViewModel extends AndroidViewModel {
     }
 
     public void loadSubmissionFeed() {
+        Log.d("loadSubmissionFeed()", "called method");
         executor.execute(() -> {
             try {
                 List<Submission> result = client.getSubmissionsFeed();
+                Log.d("loadSubmissionFeed()", "got the list returning");
                 submissionFeed.postValue(result);
             } catch (Exception e) {
                 errorMessage.postValue(e.getMessage());
