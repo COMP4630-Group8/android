@@ -53,8 +53,4 @@ public class Task {
         return leagueID;
     }
 
-    public TaskStatus getStatus() {
-        return status;
-    }
-
 }

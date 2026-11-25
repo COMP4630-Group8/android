@@ -68,10 +68,10 @@ public class TaskViewModel extends AndroidViewModel {
         });
     }
 
-    public void loadTask(String leagueID, String id) {
+    public void loadTask(String leagueID, String taskID) {
         executor.execute(() -> {
             try {
-                Task result = client.getTask(leagueID, id);
+                Task result = client.getTask(leagueID, taskID);
                 task.postValue(result);
             } catch (Exception e) {
                 errorMessage.postValue(e.getMessage());
