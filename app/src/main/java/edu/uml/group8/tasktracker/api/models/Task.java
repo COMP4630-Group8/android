@@ -10,7 +10,6 @@ public class Task {
     private final int points;
     private final boolean completed;
     private final boolean acceptsImage;
-    private final TaskStatus status;
     public Task(String json) throws JSONException, IOException {
         JSONObject obj = new JSONObject(json);
         this.id = obj.optString("id");
@@ -21,12 +20,6 @@ public class Task {
         this.description = obj.optString("description");
         this.acceptsImage = obj.optBoolean("accepts_image");
         this.completed = obj.optBoolean("completed");
-        JSONObject statusObj = obj.optJSONObject("status");
-        if (statusObj != null) {
-            this.status = new TaskStatus(statusObj.toString());
-        } else {
-            throw new IOException("Unable to parse status data from Task");
-        }
     }
 
     public String getLeagueTitle() {

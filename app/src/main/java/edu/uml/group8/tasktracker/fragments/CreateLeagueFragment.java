@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SimpleItemAnimator;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -31,6 +32,7 @@ import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.adapters.OnTaskCreationListener;
 import edu.uml.group8.tasktracker.adapters.TaskCreationAdapter;
 import edu.uml.group8.tasktracker.api.Client;
+import edu.uml.group8.tasktracker.api.Utils;
 import edu.uml.group8.tasktracker.api.models.CreateLeagueRequest;
 import edu.uml.group8.tasktracker.api.models.League;
 import edu.uml.group8.tasktracker.databinding.FragmentCreateLeagueBinding;
@@ -101,6 +103,11 @@ public class CreateLeagueFragment extends Fragment {
                             endDatePicker.getDate(),
                             newTasks
                     );
+                    try {
+                        Utils.logJson("JSON", request.toJSON().toString());
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
                     submitForm(request);
                     return true;
                 }
