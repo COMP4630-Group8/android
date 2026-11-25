@@ -75,6 +75,9 @@
         <argument
             android:name="originTab"
             app:argType="integer" />
+        <argument
+            android:name="leagueID"
+            app:argType="string" />
     </fragment>
     <fragment
         android:id="@+id/tasksFragment"

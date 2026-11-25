@@ -5,11 +5,13 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavDirections;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -29,6 +31,9 @@ import edu.uml.group8.tasktracker.adapters.TasksAdapter;
 import edu.uml.group8.tasktracker.api.Client;
 import edu.uml.group8.tasktracker.api.models.Task;
 import edu.uml.group8.tasktracker.databinding.FragmentTasksBinding;
+import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
+import edu.uml.group8.tasktracker.models.SubmissionViewModel;
+import edu.uml.group8.tasktracker.models.TaskViewModel;
 
 public class TasksFragment extends Fragment {
 
@@ -39,16 +44,17 @@ public class TasksFragment extends Fragment {
     private String leagueID;
     private List<Task> tasks;
     private FragmentTasksBinding binding;
+    private int originTab;
 
     // UI elements
     private RecyclerView rvTasks;
     private ChipGroup cg;
     private TaskFilter currentFilter;
-    private int originTab;
+    private LoadingDialog loadingDialog;
 
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentTasksBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
@@ -59,7 +65,12 @@ public class TasksFragment extends Fragment {
         if (getArguments() != null) {
             TasksFragmentArgs args = TasksFragmentArgs.fromBundle(getArguments());
             originTab = args.getOriginTab();
+            leagueID = args.getLeagueID();
         }
+
+        // Loading Dialog
+        loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
+        loadingDialog.show();
 
         // Bindings
         rvTasks = binding.rvTasks;
@@ -82,17 +93,23 @@ public class TasksFragment extends Fragment {
         // Set all chip to default/inital state
         updateFilter(R.id.allTasksChip);
 
-        if (getArguments() != null) {
-            Client api = new Client(getContext());
-            TasksFragmentArgs args = TasksFragmentArgs.fromBundle(getArguments());
-            leagueID = args.getLeagueID();
-            try {
-                tasks = api.getTasks(leagueID);
-                updateUI();
-            } catch (JSONException | IOException e) {
-                throw new RuntimeException(e);
+        // View Model Setup
+        TaskViewModel viewModel = new ViewModelProvider(this).get(TaskViewModel.class);
+        viewModel.getTasks().observe(getViewLifecycleOwner(), tasks -> {
+            this.tasks = tasks;
+            loadingDialog.dismiss();
+            updateUI();
+        });
+
+        // Handle Fetch Error
+        viewModel.getErrorMessage().observe(getViewLifecycleOwner(), message -> {
+            loadingDialog.dismiss();
+            if (message != null) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             }
-        }
+        });
+
+        viewModel.loadTasks(leagueID);
 
     }
 
@@ -136,7 +153,7 @@ public class TasksFragment extends Fragment {
                     showLeagueName, new TasksAdapter.OnTasksListener() {
                 @Override
                 public void onPostSubmissionClicked(int position) {
-                    Task task = tasks.get(position);
+                    Task task = filterTasks(currentFilter).get(position);
                     NavDirections action =
                             TasksFragmentDirections.actionTasksFragmentToSubmitFragment(
                                     task.getId(),

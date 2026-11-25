@@ -6,6 +6,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavDirections;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -16,9 +17,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
+import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.adapters.SubmissionsAdapter;
 import edu.uml.group8.tasktracker.adapters.OnSubmissionsListener;
 import edu.uml.group8.tasktracker.api.Client;
@@ -27,6 +30,9 @@ import edu.uml.group8.tasktracker.api.models.League;
 import edu.uml.group8.tasktracker.api.models.Submission;
 import edu.uml.group8.tasktracker.api.models.Task;
 import edu.uml.group8.tasktracker.databinding.FragmentLeagueDetailsBinding;
+import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
+import edu.uml.group8.tasktracker.models.LeagueViewModel;
+import edu.uml.group8.tasktracker.models.SubmissionViewModel;
 import edu.uml.group8.tasktracker.ui.NavigationButton;
 
 import org.json.JSONException;
@@ -44,6 +50,7 @@ public class LeagueDetailsFragment extends Fragment {
     private Button shareButton;
     private LinearProgressIndicator progressBar;
     private RecyclerView recyclerView;
+    private LoadingDialog loadingDialog;
 
     // Loaded and fetched via API
     private String leagueID;
@@ -73,6 +80,10 @@ public class LeagueDetailsFragment extends Fragment {
             leagueID = args.getId();
             originTab = args.getOriginTab();
         }
+
+        // Loading Dialog
+        loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
+        loadingDialog.show();
 
         // View Bindings
         viewTasksButton = binding.viewTasksButton;
@@ -110,17 +121,35 @@ public class LeagueDetailsFragment extends Fragment {
             }
         });
 
-        // Fetch
-        if (leagueID != null) {
-            try {
-                league = api.getLeague(leagueID); // Fetch League Data
-                submissions = api.getLeagueSubmissions(leagueID); // Fetch all submissions
-                updateUI();
-            } catch (JSONException | IOException e) {
-                // TODO: Have a toast display error and display failed to fetch or something like that
-                throw new RuntimeException(e);
+        // View Model Setup
+
+        SubmissionViewModel submissionVM = new ViewModelProvider(this).get(SubmissionViewModel.class);
+        submissionVM.getSubmissionFeed().observe(getViewLifecycleOwner(), submissions -> {
+            this.submissions = submissions;
+            loadingDialog.dismiss();
+            updateUI();
+        });
+        submissionVM.getErrorMessage().observe(getViewLifecycleOwner(), message -> {
+            loadingDialog.dismiss();
+            if (message != null) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             }
-        }
+        });
+
+        LeagueViewModel leagueViewModel = new ViewModelProvider(this).get(LeagueViewModel.class);
+        leagueViewModel.getLeague().observe(getViewLifecycleOwner(), league -> {
+            this.league = league;
+            loadingDialog.dismiss();
+            updateUI();
+        });
+        leagueViewModel.getErrorMessage().observe(getViewLifecycleOwner(), message -> {
+            loadingDialog.dismiss();
+            if (message != null) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+            }
+        });
+        leagueViewModel.loadLeague(leagueID);
+        submissionVM.loadSubmissions(leagueID);
     }
 
     @SuppressLint({"SetTextI18n", "DefaultLocale"})
@@ -144,7 +173,7 @@ public class LeagueDetailsFragment extends Fragment {
                 if (getView() != null) {
                     Task task = submissions.get(position).getTask();
                     NavDirections action =
-                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId(), originTab);
+                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId(), originTab, task.getLeagueID());
                     Navigation.findNavController(getView()).navigate(action);
                 }
             }
