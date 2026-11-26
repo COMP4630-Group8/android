@@ -244,6 +244,7 @@ public class Client {
         return submissions;
     }
 
+    // Fetch Task Submissions by League ID and Task ID - HTTP GET  /api/leagues/:league_id/submissions?task=:task_id
     public List<Submission> getTaskSubmissions(String leagueID, String taskID) throws JSONException, IOException {
         JSONArray data;
         List<Submission> submissions = new ArrayList<>();
@@ -278,6 +279,7 @@ public class Client {
         return submissions;
     }
 
+    // Fetch Feed - HTTP GET  /api/user/feed
     public List<Submission> getSubmissionsFeed() throws JSONException, IOException {
         List<Submission> submissions = new ArrayList<>();
         JSONArray data;
@@ -305,11 +307,17 @@ public class Client {
         return submissions;
     }
 
+    // Create League - HTTP POST (JSON Body) /api/leagues/create
     public League createLeague(CreateLeagueRequest req) throws JSONException {
         JSONObject data;
         String payload = req.toJSON().toString();
         RequestBody body = RequestBody.create(payload, MediaType.get("application/json; charset=utf-8"));
-        Request request = new Request.Builder().url(BASE_URL + "/api/leagues/create").post(body).build();
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/api/leagues/create")
+                .addHeader("Accept", "application/json")
+                .addHeader("Authorization", TEST_KEY)
+                .post(body)
+                .build();
         try {
             Response response = client.newCall(request).execute();
             if (!response.isSuccessful()) {
@@ -367,8 +375,10 @@ public class Client {
         }
 
         return new Submission(data.toString());
+
     }
 
+    // Get League Members - HTTP GET /api/leagues/:league_id/members
     public List<Participant> getParticipants(String leagueID) throws JSONException {
         List<Participant> participants = new ArrayList<>();
         JSONArray data;
