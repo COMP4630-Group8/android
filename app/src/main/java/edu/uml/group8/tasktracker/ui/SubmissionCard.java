@@ -81,7 +81,7 @@ public class SubmissionCard extends MaterialCardView {
         setDisplayName(s.getUser().getDisplayName());
         setTaskName(s.getTask().getTitle());
         setSummary(s.getSummary());
-        setLeagueName(s.getLeagueTitle());
+        setLeagueName(s.getTask().getLeagueTitle());
         setTime("1hr"); // TODO have it fetch the actual time ago value
         setReward(s.getTask().getPoints());
     }

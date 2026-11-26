@@ -12,6 +12,7 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -124,7 +125,7 @@ public class LeagueDetailsFragment extends Fragment {
         // View Model Setup
 
         SubmissionViewModel submissionVM = new ViewModelProvider(this).get(SubmissionViewModel.class);
-        submissionVM.getSubmissionFeed().observe(getViewLifecycleOwner(), submissions -> {
+        submissionVM.getSubmissions().observe(getViewLifecycleOwner(), submissions -> {
             this.submissions = submissions;
             loadingDialog.dismiss();
             updateUI();
@@ -154,31 +155,37 @@ public class LeagueDetailsFragment extends Fragment {
 
     @SuppressLint({"SetTextI18n", "DefaultLocale"})
     private void updateUI() {
-        titleTV.setText(league.getTitle());
-        hostTV.setText("Hosted by " + league.getHost().getDisplayName());
-        startTV.setText("Started " + Utils.getDaysAgo(league.getStartDate()) + " days ago");
-        endTV.setText("Ends in " + Utils.getDaysAgo(league.getEndDate()) + " days");
-        progressTV.setText(String.format("Your progress (%d/%d)", league.getTasksCompleted(), league.getTotalTasks()));
-        progressPercentTV.setText(league.getProgress() + "%");
-
-        viewTasksButton.setSubtitle(league.getTotalTasks() + " Tasks");
-        viewMembersButton.setSubtitle(league.getParticipantCount() + " Members");
+        // TODO: Have the text reflect properly and not show negative values
+//        long starts = Utils.getDaysAgo(league.getStartDate());
+//        long ends = Utils.getDaysAgo(league.getEndDate());
+        if (league != null) {
+            titleTV.setText(league.getTitle());
+            hostTV.setText("Hosted by " + league.getHost().getDisplayName());
+            startTV.setText("Started " + Utils.getDaysAgo(league.getStartDate()) + " days ago");
+            endTV.setText("Ends in " + Utils.getDaysAgo(league.getEndDate()) + " days");
+            progressTV.setText(String.format("Your progress (%d/%d)", league.getTasksCompleted(), league.getTotalTasks()));
+            progressPercentTV.setText(league.getProgress() + "%");
+            viewTasksButton.setSubtitle(league.getTotalTasks() + " Tasks");
+            viewMembersButton.setSubtitle(league.getParticipantCount() + " Members");
+        }
 
         progressBar.setProgress(league.getProgress());
-        SubmissionsAdapter adapter = new SubmissionsAdapter(
-                submissions,
-                SubmissionsAdapter.Mode.LeaguesDetails, new OnSubmissionsListener() {
-            @Override
-            public void onViewTaskClicked(int position) {
-                if (getView() != null) {
-                    Task task = submissions.get(position).getTask();
-                    NavDirections action =
-                            LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId(), originTab, task.getLeagueID());
-                    Navigation.findNavController(getView()).navigate(action);
+        if (submissions != null) {
+            SubmissionsAdapter adapter = new SubmissionsAdapter(
+                    submissions,
+                    SubmissionsAdapter.Mode.LeaguesDetails, new OnSubmissionsListener() {
+                @Override
+                public void onViewTaskClicked(int position) {
+                    if (getView() != null) {
+                        Task task = submissions.get(position).getTask();
+                        NavDirections action =
+                                LeagueDetailsFragmentDirections.actionLeagueDetailsFragmentToTaskFragment(task.getId(), originTab, task.getLeagueID());
+                        Navigation.findNavController(getView()).navigate(action);
+                    }
                 }
-            }
-        });
-        recyclerView.setAdapter(adapter);
+            });
+            recyclerView.setAdapter(adapter);
+        }
     }
 
 

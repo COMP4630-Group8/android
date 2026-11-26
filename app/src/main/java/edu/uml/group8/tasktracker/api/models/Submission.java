@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 public class Submission {
-    private final String id, summary, leagueTitle;
+    private final String id, summary;
     private final User user;
     private final Task task;
     private LocalDate dateCreated;
@@ -23,7 +23,6 @@ public class Submission {
 
         this.id = obj.optString("id");
         this.summary = obj.optString("summary", "");
-        this.leagueTitle = obj.optString("league_title");
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             this.dateCreated = Instant.parse(obj.optString("date_created")).atZone(ZoneId.systemDefault()).toLocalDate();
@@ -35,10 +34,6 @@ public class Submission {
         } else {
             throw new IOException("Could not parse user object from response");
         }
-    }
-
-    public String getLeagueTitle() {
-        return leagueTitle;
     }
 
     public LocalDate getDateCreated() {
@@ -56,9 +51,18 @@ public class Submission {
     public String getId() {
         return id;
     }
-
     public User getUser() {
         return user;
     }
 
+    @Override
+    public String toString() {
+        return "Submission{" +
+                "id='" + id + '\'' +
+                ", summary='" + summary + '\'' +
+                ", user=" + user +
+                ", task=" + task +
+                ", dateCreated=" + dateCreated +
+                '}';
+    }
 }

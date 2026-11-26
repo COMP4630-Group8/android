@@ -1,6 +1,7 @@
 package edu.uml.group8.tasktracker.api;
 
 import android.content.Context;
+import android.util.Log;
 
 import androidx.annotation.Nullable;
 
@@ -28,6 +29,7 @@ import okhttp3.Response;
 
 public class Client {
     private static final String BASE_URL = "http://192.168.1.194:8080";
+    private static  final String TEST_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDY3YzlkZDcxNWIzNzAwY2I4NjJjNyIsImlhdCI6MTc5NTU4NzIyOSwiZXhwIjoxNzk4MTc5MjI5fQ.lPNRS6ENFMLIMR12dNzsRG5XHMdqnNuPH0p2ApecBck";
     private final OkHttpClient client;
     private final Context context;
     public Client(Context context) {
@@ -36,39 +38,97 @@ public class Client {
     }
 
     public List<League> getLeagues() throws JSONException {
-        List<League> events = new ArrayList<>();
-        String responseExample = loadJSONFromAsset(context, "leagues.json");
-        JSONArray jsonArray = new JSONArray(responseExample);
-        for (int i = 0; i < jsonArray.length(); i++) {
-            League event = new League(jsonArray.get(i).toString());
-            events.add(event);
+        JSONArray data;
+        List<League> leagues = new ArrayList<>();
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/api/leagues/")
+                .addHeader("Accept", "application/json")
+                .addHeader("Authorization", TEST_KEY)
+                .build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                JSONObject responseObject = new JSONObject(response.body().string());
+                if (responseObject.has("message")) {
+                    String errorResponse = responseObject.optString("message");
+                    throw new IOException(errorResponse);
+                } else {
+                    throw new IOException("Internal Server Error");
+                }
+            }
+            data = new JSONObject(response.body().string()).optJSONArray("data");
+            if (data == null) {
+                throw new IOException("Failed to parse response");
+            }
+            for (int i = 0; i < data.length(); i++) {
+                JSONObject obj = (JSONObject) data.get(i);
+                League league = new League(obj.toString());
+                leagues.add(league);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-        return events;
+        return leagues;
     }
 
-    public League getLeague(String id) throws JSONException, IOException {
-        String responseExample = loadJSONFromAsset(context, "leagues.json");
-        JSONArray jsonArray = new JSONArray(responseExample);
-        for (int i = 0; i < jsonArray.length(); i++) {
-            JSONObject obj = (JSONObject) jsonArray.get(i);
-            String leagueID = obj.optString("id");
-            if (leagueID.equals(id))   {
-                return new League(obj.toString());
+    public League getLeague(String leagueID) throws JSONException, IOException {
+        League league;
+        JSONObject data;
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/api/leagues/" + leagueID)
+                .addHeader("Accept", "application/json")
+                .addHeader("Authorization", TEST_KEY)
+                .build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                JSONObject responseObject = new JSONObject(response.body().string());
+                if (responseObject.has("message")) {
+                    String errorResponse = responseObject.optString("message");
+                    throw new IOException(errorResponse);
+                } else {
+                    throw new IOException("Internal Server Error");
+                }
             }
+            data = new JSONObject(response.body().string()).optJSONObject("data");
+            if (data == null) {
+                throw new IOException("Failed to parse response");
+            }
+            league = new League(data.toString());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-        throw new IOException("Could not find a league with the ID provided");
+        return league;
     }
 
     public Task getTask(String leagueID, String taskID) throws JSONException, IOException {
-        String responseExample = loadJSONFromAsset(context, "tasks.json");
-        JSONArray jsonArray = new JSONArray(responseExample);
-        for (int i = 0; i < jsonArray.length(); i++) {
-            JSONObject obj = (JSONObject) jsonArray.get(i);
-            if (taskID.equals(obj.optString("id")))   {
-                return new Task(obj.toString());
+        Task task;
+        JSONObject data;
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/api/leagues/" + leagueID + "/tasks/" + taskID)
+                .addHeader("Accept", "application/json")
+                .addHeader("Authorization", TEST_KEY)
+                .build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                JSONObject responseObject = new JSONObject(response.body().string());
+                if (responseObject.has("message")) {
+                    String errorResponse = responseObject.optString("message");
+                    throw new IOException(errorResponse);
+                } else {
+                    throw new IOException("Internal Server Error");
+                }
             }
+            data = new JSONObject(response.body().string()).optJSONObject("data");
+            if (data == null) {
+                throw new IOException("Failed to parse response");
+            }
+            task = new Task(data.toString());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-        throw new IOException("Could not find a task with the ID provided");
+        return task;
     }
 
     public List<Task> getTasks(String leagueID) throws JSONException, IOException {
@@ -94,13 +154,36 @@ public class Client {
         return tasks;
     }
 
-    public List<Submission> getLeagueSubmissions(String leagueID) throws JSONException, IOException {
+    public List<Submission> getLeagueSubmissions(String leagueID) throws JSONException {
+        JSONArray data;
         List<Submission> submissions = new ArrayList<>();
-        String responseExample = loadJSONFromAsset(context, "league_submissions.json");
-        JSONArray jsonArray = new JSONArray(responseExample);
-        for (int i = 0; i < jsonArray.length(); i++) {
-            Submission submission = new Submission(jsonArray.get(i).toString());
-            submissions.add(submission);
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/api/leagues/" + leagueID +"/submissions")
+                .addHeader("Accept", "application/json")
+                .addHeader("Authorization", TEST_KEY)
+                .build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                JSONObject responseObject = new JSONObject(response.body().string());
+                if (responseObject.has("message")) {
+                    String errorResponse = responseObject.optString("message");
+                    throw new IOException(errorResponse);
+                } else {
+                    throw new IOException("Internal Server Error");
+                }
+            }
+            data = new JSONObject(response.body().string()).optJSONArray("data");
+            if (data == null) {
+                throw new IOException("Failed to parse response");
+            }
+            for (int i = 0; i < data.length(); i++) {
+                JSONObject obj = (JSONObject) data.get(i);
+                Submission submission = new Submission(obj.toString());
+                submissions.add(submission);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
         return submissions;
     }
@@ -122,7 +205,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/api/user/feed")
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDY3YzlkZDcxNWIzNzAwY2I4NjJjNyIsImlhdCI6MTc5NTU4NzIyOSwiZXhwIjoxNzk4MTc5MjI5fQ.lPNRS6ENFMLIMR12dNzsRG5XHMdqnNuPH0p2ApecBck")
+                .addHeader("Authorization", TEST_KEY)
                 .build();
         try {
             Response response = client.newCall(request).execute();
