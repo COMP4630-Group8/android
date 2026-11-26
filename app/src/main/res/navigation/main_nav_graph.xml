@@ -137,5 +137,8 @@
         <argument
             android:name="requiresImage"
             app:argType="boolean" />
+        <argument
+            android:name="leagueID"
+            app:argType="string" />
     </fragment>
 </navigation>

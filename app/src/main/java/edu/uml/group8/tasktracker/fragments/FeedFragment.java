@@ -89,9 +89,8 @@ public class FeedFragment extends Fragment {
             @Override
             public void onViewTaskClicked(int position) {
                 Submission submission = submissions.get(position);
-                String taskID = submission.getTask().getId();
                 edu.uml.group8.tasktracker.fragments.FeedFragmentDirections.ActionFeedFragmentToTaskFragment action =
-                        FeedFragmentDirections.actionFeedFragmentToTaskFragment(taskID, R.id.feedFragment, submission.getTask().getId());
+                        FeedFragmentDirections.actionFeedFragmentToTaskFragment(submission.getTask().getId(), R.id.feedFragment, submission.getTask().getLeagueID());
                 if (isAdded() && getView() != null) {
                     Navigation.findNavController(getView()).navigate(action);
                 }

@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavDirections;
 import androidx.navigation.Navigation;
 
@@ -27,6 +28,9 @@ import android.widget.Toast;
 
 import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.databinding.FragmentSubmitBinding;
+import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
+import edu.uml.group8.tasktracker.models.LeagueViewModel;
+import edu.uml.group8.tasktracker.models.SubmissionViewModel;
 
 public class SubmitFragment extends Fragment {
     private FragmentSubmitBinding binding;
@@ -34,7 +38,7 @@ public class SubmitFragment extends Fragment {
     // Fragment Arguments
     private int originTab;
     private boolean acceptsImage;
-    private String taskID, taskTitle, leagueTitle;
+    private String taskID, taskTitle, leagueTitle, leagueID;
 
     // UI
     private EditText notes;
@@ -42,17 +46,18 @@ public class SubmitFragment extends Fragment {
     private ImageView imagePreview;
     private LinearLayout imageUploadLL;
     private TextView imageHint, notesHeader;
+    private LoadingDialog loadingDialog;
+    private Uri imageURI;
 
     private final ActivityResultLauncher<Intent> pickSingleImageLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), result -> {
             if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
-                Uri singleImageUri = result.getData().getData();
-                if (singleImageUri != null && imagePreview != null) {
-                    imagePreview.setImageURI(singleImageUri);
+                imageURI = result.getData().getData();
+                if (imageURI != null && imagePreview != null) {
+                    imagePreview.setImageURI(imageURI);
                     imageHint.setVisibility(View.GONE);
                 }
             } else {
-                // Use requireContext() instead of 'this' inside a Fragment
                 Toast.makeText(requireContext(), "No image selected", Toast.LENGTH_SHORT).show();
             }
     });
@@ -74,12 +79,15 @@ public class SubmitFragment extends Fragment {
             taskTitle = args.getTaskTitle();
             leagueTitle = args.getLeagueName();
             acceptsImage = args.getRequiresImage();
+            leagueID = args.getLeagueID();
         }
         // Toolbar setup
         AppCompatActivity activity = (AppCompatActivity) requireActivity();
         if (activity.getSupportActionBar() != null) {
             activity.getSupportActionBar().setSubtitle(String.format("%s", taskTitle));
         }
+        // Loading Dialog
+        loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
         // Bindings
         notes = binding.newSubmissionNotesET;
         actionButton = binding.newSubmissionActionButton;
@@ -103,6 +111,28 @@ public class SubmitFragment extends Fragment {
                 }
             });
         }
+
+        SubmissionViewModel viewModel = new ViewModelProvider(this).get(SubmissionViewModel.class);
+        viewModel.getCreatedSubmission().observe(getViewLifecycleOwner(), submission -> {
+            loadingDialog.dismiss();
+            Toast.makeText(requireContext(), "Submission has been successfully added", Toast.LENGTH_SHORT).show();
+            Navigation.findNavController(view).navigateUp();
+        });
+
+        viewModel.getErrorMessage().observe(getViewLifecycleOwner(), message -> {
+            loadingDialog.dismiss();
+            if (message != null) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        actionButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                loadingDialog.show();
+                viewModel.createSubmission(leagueID, taskID, notes.getText().toString(), imageURI);
+            }
+        });
 
     }
 
