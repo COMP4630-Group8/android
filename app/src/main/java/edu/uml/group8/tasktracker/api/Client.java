@@ -22,6 +22,7 @@ import edu.uml.group8.tasktracker.api.models.Participant;
 import edu.uml.group8.tasktracker.api.models.Submission;
 import edu.uml.group8.tasktracker.api.models.Task;
 import okhttp3.MediaType;
+import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
@@ -298,7 +299,7 @@ public class Client {
         JSONObject data;
         String payload = req.toJSON().toString();
         RequestBody body = RequestBody.create(payload, MediaType.get("application/json; charset=utf-8"));
-        Request request = new Request.Builder().url(BASE_URL + "/leagues/create").post(body).build();
+        Request request = new Request.Builder().url(BASE_URL + "/api/leagues/create").post(body).build();
         try {
             Response response = client.newCall(request).execute();
             if (!response.isSuccessful()) {
@@ -312,6 +313,35 @@ public class Client {
             throw new RuntimeException(e);
         }
         return new League(data.toString());
+    }
+
+    // HTTP POST (Multi-Part Body) /api/leagues/:league_id/submit
+    public Submission createSubmission(String leagueID, String taskID, String summary) throws JSONException, IOException {
+        Response response;
+        JSONObject jsonResponse;
+        RequestBody body = new MultipartBody.Builder().setType(MultipartBody.FORM)
+                .addFormDataPart("summary", summary)
+                .addFormDataPart("task_id", taskID)
+                .build();
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/api/leagues/" + leagueID + "/submit")
+                .post(body)
+                .addHeader("Authorization", TEST_KEY)
+                .build();
+        try {
+            response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                throw new IOException("Error: Failed to complete request.");
+            }
+            jsonResponse = new JSONObject(response.body().string());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        JSONObject data = jsonResponse.optJSONObject("data");
+        if (data == null) {
+            throw new IOException("Internal Server Error");
+        }
+        return new Submission(data.toString());
     }
 
     public List<Participant> getParticipants(String leagueID) throws JSONException {
