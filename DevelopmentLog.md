@@ -68,14 +68,14 @@ A chronological record of changes, pull requests, and individual contributions.
     * Implemented XML for `fragment_welcome`, `fragment_enter_secret_key`, and `fragment_secret_key`; no Java implementation yet.
 
 #### Alex Bircsak
-* **Focus Area:** TBD
+* **Focus Area:** None
 * **Pull Requests:**
-  * None at this moment
+  * None
 
 #### Yuuki Akira
-* **Focus Area:** TBD
+* **Focus Area:** None
 * **Pull Requests:**
-  * None at this moment
+  * None
 
 ---
 
@@ -103,6 +103,11 @@ A chronological record of changes, pull requests, and individual contributions.
       * AgendaFragment
       * ParticipantsFragment
       * LeagueDetailsFragment
+  * **[#12](https://github.com/COMP4630-Group8/android/pull/12) — API Implementation** *(Merged)*:
+    * Majority of the changes were performed on the `Client.java` file to make real network requests to the server to complement the completed web server that was developed.
+    * Minor changes to a few schema definitions to better align with the applications needs
+    * All fragments now function and align with realistic values from the database, the “dummy” data has been completely eliminated now.
+    * Functional HTTP implementation for Creating Submissions and Leagues
 
 #### Taylor McDermott
 * **Focus Area:** TBD
