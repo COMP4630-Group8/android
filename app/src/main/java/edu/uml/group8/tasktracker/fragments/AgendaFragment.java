@@ -87,7 +87,8 @@ public class AgendaFragment extends Fragment {
                                     R.id.agendaFragment,
                                     task.getTitle(),
                                     task.getLeagueTitle(),
-                                    task.isAcceptsImage()
+                                    task.isAcceptsImage(),
+                                    task.getLeagueID()
                             );
                     Navigation.findNavController(getView()).navigate(action);
                 }

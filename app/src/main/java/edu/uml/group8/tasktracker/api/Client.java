@@ -1,12 +1,20 @@
 package edu.uml.group8.tasktracker.api;
 
+import android.content.ContentResolver;
 import android.content.Context;
-import android.util.Log;
+import android.database.Cursor;
+import android.net.Uri;
+import android.provider.OpenableColumns;
+import android.webkit.MimeTypeMap;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import edu.uml.group8.tasktracker.api.models.CreateLeagueRequest;
 import edu.uml.group8.tasktracker.api.models.League;
+import edu.uml.group8.tasktracker.api.models.Participant;
+import edu.uml.group8.tasktracker.api.models.Submission;
+import edu.uml.group8.tasktracker.api.models.Task;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -17,22 +25,24 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
-import edu.uml.group8.tasktracker.api.models.Participant;
-import edu.uml.group8.tasktracker.api.models.Submission;
-import edu.uml.group8.tasktracker.api.models.Task;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import okio.BufferedSink;
+import okio.Okio;
+import okio.Source;
 
 public class Client {
     private static final String BASE_URL = "http://192.168.1.194:8080";
-    private static  final String TEST_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDY3YzlkZDcxNWIzNzAwY2I4NjJjNyIsImlhdCI6MTc5NTU4NzIyOSwiZXhwIjoxNzk4MTc5MjI5fQ.lPNRS6ENFMLIMR12dNzsRG5XHMdqnNuPH0p2ApecBck";
+    private static final String TEST_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDY3YzlkZDcxNWIzNzAwY2I4NjJjNyIsImlhdCI6MTc5NTU4NzIyOSwiZXhwIjoxNzk4MTc5MjI5fQ.lPNRS6ENFMLIMR12dNzsRG5XHMdqnNuPH0p2ApecBck";
     private final OkHttpClient client;
     private final Context context;
+
     public Client(Context context) {
         this.context = context;
         this.client = new OkHttpClient();
@@ -204,7 +214,7 @@ public class Client {
         JSONArray data;
         List<Submission> submissions = new ArrayList<>();
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/" + leagueID +"/submissions")
+                .url(BASE_URL + "/api/leagues/" + leagueID + "/submissions")
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -238,7 +248,7 @@ public class Client {
         JSONArray data;
         List<Submission> submissions = new ArrayList<>();
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/" + leagueID +"/submissions?task=" + taskID)
+                .url(BASE_URL + "/api/leagues/" + leagueID + "/submissions?task=" + taskID)
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -315,25 +325,39 @@ public class Client {
         return new League(data.toString());
     }
 
-    // HTTP POST (Multi-Part Body) /api/leagues/:league_id/submit
-    public Submission createSubmission(String leagueID, String taskID, String summary) throws JSONException, IOException {
+    // Submit Proof (Text Only or Image) - HTTP POST (Multi-Part Body) /api/leagues/:league_id/submit
+    public Submission createSubmission(String leagueID, String taskID, String summary, @Nullable Uri image) throws JSONException, IOException {
         Response response;
         JSONObject jsonResponse;
-        RequestBody body = new MultipartBody.Builder().setType(MultipartBody.FORM)
-                .addFormDataPart("summary", summary)
-                .addFormDataPart("task_id", taskID)
-                .build();
+        RequestBody body;
+
+        if (image != null) {
+            String fileName = generateFileName(image);
+            RequestBody imageBody = createRequestBodyFromUri(context, image);
+            body = new MultipartBody.Builder().setType(MultipartBody.FORM)
+                    .addFormDataPart("summary", summary)
+                    .addFormDataPart("task_id", taskID)
+                    .addFormDataPart("image", fileName, imageBody)
+                    .build();
+        } else {
+            body = new MultipartBody.Builder().setType(MultipartBody.FORM)
+                    .addFormDataPart("summary", summary)
+                    .addFormDataPart("task_id", taskID)
+                    .build();
+        }
+
         Request request = new Request.Builder()
                 .url(BASE_URL + "/api/leagues/" + leagueID + "/submit")
                 .post(body)
                 .addHeader("Authorization", TEST_KEY)
                 .build();
+
         try {
             response = client.newCall(request).execute();
-            if (!response.isSuccessful()) {
-                throw new IOException("Error: Failed to complete request.");
-            }
             jsonResponse = new JSONObject(response.body().string());
+            if (!response.isSuccessful()) {
+                throw new IOException("Error: " + jsonResponse.optString("message"));
+            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -341,6 +365,7 @@ public class Client {
         if (data == null) {
             throw new IOException("Internal Server Error");
         }
+
         return new Submission(data.toString());
     }
 
@@ -369,6 +394,39 @@ public class Client {
             throw new RuntimeException(e);
         }
         return participants;
+    }
+
+    private String generateFileName(Uri uri) {
+        ContentResolver resolver = context.getContentResolver();
+        String mimeType = resolver.getType(uri);
+        String extension = MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType);
+        if (extension == null || extension.isEmpty()) {
+            extension = "jpg";
+        }
+        return UUID.randomUUID().toString() + "." + extension;
+    }
+
+    private static RequestBody createRequestBodyFromUri(Context context, Uri uri) throws IOException {
+        ContentResolver resolver = context.getContentResolver();
+        String mimeType = resolver.getType(uri);
+        MediaType mediaType = MediaType.parse(mimeType != null ? mimeType : "application/octet-stream");
+        return new RequestBody() {
+            @Override
+            public MediaType contentType() {
+                return mediaType;
+            }
+            @Override
+            public void writeTo(@NonNull BufferedSink sink) throws IOException {
+                try (InputStream inputStream = resolver.openInputStream(uri)) {
+                    if (inputStream == null) {
+                        throw new IOException("Unable to open input stream for URI: " + uri);
+                    }
+                    try (Source source = Okio.source(inputStream)) {
+                        sink.writeAll(source);
+                    }
+                }
+            }
+        };
     }
 
     // Used from testing and debugging

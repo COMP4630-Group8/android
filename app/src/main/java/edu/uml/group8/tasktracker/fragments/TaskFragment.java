@@ -107,7 +107,8 @@ public class TaskFragment extends Fragment {
                                 originTab,
                                 task.getTitle(),
                                 task.getLeagueTitle(),
-                                task.isAcceptsImage()
+                                task.isAcceptsImage(),
+                                leagueID
                         );
                 Navigation.findNavController(card).navigate(action);
             }
