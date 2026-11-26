@@ -66,7 +66,7 @@ public class SubmissionViewModel extends AndroidViewModel {
     public void loadSubmissions(String leagueID, String taskID) {
         executor.execute(() -> {
             try {
-                List<Submission> result = client.getLeagueSubmissions(leagueID, taskID);
+                List<Submission> result = client.getTaskSubmissions(leagueID, taskID);
                 submissions.postValue(result);
             } catch (Exception e) {
                 errorMessage.postValue(e.getMessage());
@@ -85,16 +85,16 @@ public class SubmissionViewModel extends AndroidViewModel {
         });
     }
 
-//    public void createSubmission(String leagueID, String taskID, String notes, @Nullable Uri imageUri) {
-//        executor.execute(() -> {
-//            try {
-//                Submission created = client.createSubmission(leagueID, taskID, notes, imageUri);
-//                createdSubmission.postValue(created);
-//            } catch (Exception e) {
-//                errorMessage.postValue(e.getMessage());
-//            }
-//        });
-//    }
+    public void createSubmission(String leagueID, String taskID, String notes, @Nullable Uri imageUri) {
+        executor.execute(() -> {
+            try {
+                Submission created = client.createSubmission(leagueID, taskID, notes, imageUri);
+                createdSubmission.postValue(created);
+            } catch (Exception e) {
+                errorMessage.postValue(e.getMessage());
+            }
+        });
+    }
 
     @Override
     protected void onCleared() {

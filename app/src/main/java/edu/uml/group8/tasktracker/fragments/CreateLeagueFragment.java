@@ -11,6 +11,7 @@ import androidx.core.view.MenuProvider;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -31,13 +32,12 @@ import android.widget.Toast;
 import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.adapters.OnTaskCreationListener;
 import edu.uml.group8.tasktracker.adapters.TaskCreationAdapter;
-import edu.uml.group8.tasktracker.api.Client;
 import edu.uml.group8.tasktracker.api.Utils;
 import edu.uml.group8.tasktracker.api.models.CreateLeagueRequest;
-import edu.uml.group8.tasktracker.api.models.League;
 import edu.uml.group8.tasktracker.databinding.FragmentCreateLeagueBinding;
 import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
 import edu.uml.group8.tasktracker.api.models.TaskCreationItem;
+import edu.uml.group8.tasktracker.models.LeagueViewModel;
 
 import org.json.JSONException;
 
@@ -85,8 +85,24 @@ public class CreateLeagueFragment extends Fragment {
             originTab = args.getOriginTab();
         }
 
+        // View Model Setup
+        LeagueViewModel viewModel = new ViewModelProvider(this).get(LeagueViewModel.class);
+        viewModel.getCreatedLeague().observe(getViewLifecycleOwner(), league -> {
+            loadingDialog.dismiss();
+            Toast.makeText(requireContext(), "League has been successfully created", Toast.LENGTH_SHORT).show();
+            Navigation.findNavController(view).navigateUp();
+        });
+
+        viewModel.getErrorMessage().observe(getViewLifecycleOwner(), message -> {
+            loadingDialog.dismiss();
+            if (message != null) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+            }
+        });
+
         // Alert Dialog Init
         loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
+
         // Toolbar Config
         MenuHost menuHost = requireActivity();
         menuHost.addMenuProvider(new MenuProvider() {
@@ -108,7 +124,7 @@ public class CreateLeagueFragment extends Fragment {
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
                     }
-                    submitForm(request);
+                    viewModel.createLeague(request);
                     return true;
                 }
                 return false;
@@ -229,38 +245,6 @@ public class CreateLeagueFragment extends Fragment {
         // Refresh everything in the Recycler View starting from position 0
         adapter.notifyItemRangeChanged(0, newTasks.size());
         newTaskCount.setText(String.format("Tasks (%d)", newTasks.size()));
-    }
-
-    private void submitForm(CreateLeagueRequest request) {
-        Client api = new Client(getContext());
-        loadingDialog.show();
-        newSingleThreadExecutor().execute(new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    League createdLeague = api.createLeague(request);
-                    new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
-                        @Override
-                        public void run() {
-                            CreateLeagueFragmentDirections.ActionCreateLeagueFragmentToLeagueDetailsFragment action =
-                                    CreateLeagueFragmentDirections.actionCreateLeagueFragmentToLeagueDetailsFragment(createdLeague.getId(), originTab);
-                            loadingDialog.dismiss();
-                            if (isAdded() && getView() != null) {
-                                Navigation.findNavController(getView()).navigate(action);
-                            }
-                        }
-                    });
-                } catch (JSONException | RuntimeException e) {
-                    new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
-                        @Override
-                        public void run() {
-                            loadingDialog.dismiss();
-                            Toast.makeText(getContext(), "An error occured while trying to complete your request.", Toast.LENGTH_SHORT).show();
-                        }
-                    });
-                }
-            }
-        });
     }
 
 }

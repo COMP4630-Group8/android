@@ -107,14 +107,15 @@ public class TaskFragment extends Fragment {
                                 originTab,
                                 task.getTitle(),
                                 task.getLeagueTitle(),
-                                task.isAcceptsImage()
+                                task.isAcceptsImage(),
+                                leagueID
                         );
                 Navigation.findNavController(card).navigate(action);
             }
         });
 
         // Fetch via View Models
-        submissionVM.loadSubmissions(leagueID);
+        submissionVM.loadSubmissions(leagueID, taskID);
         taskVM.loadTask(leagueID, taskID);
 
     }
