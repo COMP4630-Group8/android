@@ -66,7 +66,7 @@ public class SubmissionViewModel extends AndroidViewModel {
     public void loadSubmissions(String leagueID, String taskID) {
         executor.execute(() -> {
             try {
-                List<Submission> result = client.getLeagueSubmissions(leagueID, taskID);
+                List<Submission> result = client.getTaskSubmissions(leagueID, taskID);
                 submissions.postValue(result);
             } catch (Exception e) {
                 errorMessage.postValue(e.getMessage());

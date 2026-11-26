@@ -114,7 +114,7 @@ public class TaskFragment extends Fragment {
         });
 
         // Fetch via View Models
-        submissionVM.loadSubmissions(leagueID);
+        submissionVM.loadSubmissions(leagueID, taskID);
         taskVM.loadTask(leagueID, taskID);
 
     }

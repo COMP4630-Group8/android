@@ -167,9 +167,9 @@ public class LeagueDetailsFragment extends Fragment {
             progressPercentTV.setText(league.getProgress() + "%");
             viewTasksButton.setSubtitle(league.getTotalTasks() + " Tasks");
             viewMembersButton.setSubtitle(league.getParticipantCount() + " Members");
+            progressBar.setProgress(league.getProgress());
         }
 
-        progressBar.setProgress(league.getProgress());
         if (submissions != null) {
             SubmissionsAdapter adapter = new SubmissionsAdapter(
                     submissions,
