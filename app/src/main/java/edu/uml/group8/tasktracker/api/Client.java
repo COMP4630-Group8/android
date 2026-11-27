@@ -38,7 +38,7 @@ import okio.Okio;
 import okio.Source;
 
 public class Client {
-    private static final String BASE_URL = "http://192.168.1.194:8080";
+    private static final String BASE_URL = "http://192.168.4.29:8080";
     private static final String TEST_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDY3YzlkZDcxNWIzNzAwY2I4NjJjNyIsImlhdCI6MTc5NTU4NzIyOSwiZXhwIjoxNzk4MTc5MjI5fQ.lPNRS6ENFMLIMR12dNzsRG5XHMdqnNuPH0p2ApecBck";
     private final OkHttpClient client;
     private final Context context;

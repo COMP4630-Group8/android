@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 public class Submission {
-    private final String id, summary;
+    private final String id, summary, imageURL;
     private final User user;
     private final Task task;
     private LocalDate dateCreated;
@@ -22,7 +22,8 @@ public class Submission {
         JSONObject taskObj = obj.optJSONObject("task");
 
         this.id = obj.optString("id");
-        this.summary = obj.optString("summary", "");
+        this.summary = obj.optString("summary", null);
+        this.imageURL = obj.optString("image_url", null);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             this.dateCreated = Instant.parse(obj.optString("date_created")).atZone(ZoneId.systemDefault()).toLocalDate();
@@ -38,6 +39,10 @@ public class Submission {
 
     public LocalDate getDateCreated() {
         return dateCreated;
+    }
+
+    public String getImageURL() {
+        return imageURL;
     }
 
     public String getSummary() {

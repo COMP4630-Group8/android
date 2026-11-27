@@ -115,10 +115,19 @@
                     app:layout_constraintTop_toTopOf="parent" />
             </LinearLayout>
         </RelativeLayout>
+
+        <ImageView
+            android:id="@+id/submissionImageView"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            tools:visibility="visible" />
+
         <TextView
             android:id="@+id/submissionSummaryTV"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="@string/random_paragraph"
             android:textColor="@color/md_theme_dark_onSurface"
             android:textSize="13sp" />
