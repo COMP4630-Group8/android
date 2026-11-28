@@ -22,8 +22,8 @@ public class Submission {
         JSONObject taskObj = obj.optJSONObject("task");
 
         this.id = obj.optString("id");
-        this.summary = obj.optString("summary", null);
-        this.imageURL = obj.optString("image_url", null);
+        this.summary = obj.isNull("summary") ? null : obj.optString("summary", null);
+        this.imageURL = obj.isNull("image_url") ? null : obj.optString("image_url", null);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             this.dateCreated = Instant.parse(obj.optString("date_created")).atZone(ZoneId.systemDefault()).toLocalDate();
