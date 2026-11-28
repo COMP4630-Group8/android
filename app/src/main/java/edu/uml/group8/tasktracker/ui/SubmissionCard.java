@@ -88,7 +88,6 @@ public class SubmissionCard extends MaterialCardView {
     public void setup(Submission s) {
         setDisplayName(s.getUser().getDisplayName());
         setTaskName(s.getTask().getTitle());
-        setSummary(s.getSummary());
         setLeagueName(s.getTask().getLeagueTitle());
         setTime("1hr"); // TODO have it fetch the actual time ago value
         setReward(s.getTask().getPoints());
@@ -102,6 +101,7 @@ public class SubmissionCard extends MaterialCardView {
         // Conditional for displaying TV
         if (s.getSummary() != null) {
             showSummary(true);
+            setSummary(s.getSummary());
         } else {
             showSummary(false);
         }

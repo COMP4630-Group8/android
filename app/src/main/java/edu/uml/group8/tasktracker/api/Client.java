@@ -38,7 +38,7 @@ import okio.Okio;
 import okio.Source;
 
 public class Client {
-    private static final String BASE_URL = "https://tracker.petersoboyejo.com";
+    private static final String BASE_URL = "https://tracker.petersoboyejo.com/api";
     private static final String TEST_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDY3YzlkZDcxNWIzNzAwY2I4NjJjNyIsImlhdCI6MTc5NTU4NzIyOSwiZXhwIjoxNzk4MTc5MjI5fQ.lPNRS6ENFMLIMR12dNzsRG5XHMdqnNuPH0p2ApecBck";
     private final OkHttpClient client;
     private final Context context;
@@ -52,7 +52,7 @@ public class Client {
         JSONArray data;
         List<League> leagues = new ArrayList<>();
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/")
+                .url(BASE_URL + "/leagues/")
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -86,7 +86,7 @@ public class Client {
         League league;
         JSONObject data;
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/" + leagueID)
+                .url(BASE_URL + "/leagues/" + leagueID)
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -116,7 +116,7 @@ public class Client {
         Task task;
         JSONObject data;
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/" + leagueID + "/tasks/" + taskID)
+                .url(BASE_URL + "/leagues/" + leagueID + "/tasks/" + taskID)
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -146,7 +146,7 @@ public class Client {
         JSONArray data;
         List<Task> tasks = new ArrayList<>();
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/" + leagueID + "/tasks")
+                .url(BASE_URL + "/leagues/" + leagueID + "/tasks")
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -180,7 +180,7 @@ public class Client {
         JSONArray data;
         List<Task> tasks = new ArrayList<>();
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/user/agenda")
+                .url(BASE_URL + "/user/agenda")
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -214,7 +214,7 @@ public class Client {
         JSONArray data;
         List<Submission> submissions = new ArrayList<>();
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/" + leagueID + "/submissions")
+                .url(BASE_URL + "/leagues/" + leagueID + "/submissions")
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -249,7 +249,7 @@ public class Client {
         JSONArray data;
         List<Submission> submissions = new ArrayList<>();
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/" + leagueID + "/submissions?task=" + taskID)
+                .url(BASE_URL + "/leagues/" + leagueID + "/submissions?task=" + taskID)
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -284,7 +284,7 @@ public class Client {
         List<Submission> submissions = new ArrayList<>();
         JSONArray data;
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/user/feed")
+                .url(BASE_URL + "/user/feed")
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -313,7 +313,7 @@ public class Client {
         String payload = req.toJSON().toString();
         RequestBody body = RequestBody.create(payload, MediaType.get("application/json; charset=utf-8"));
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/create")
+                .url(BASE_URL + "/leagues/create")
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .post(body)
@@ -355,7 +355,7 @@ public class Client {
         }
 
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/" + leagueID + "/submit")
+                .url(BASE_URL + "/leagues/" + leagueID + "/submit")
                 .post(body)
                 .addHeader("Authorization", TEST_KEY)
                 .build();
@@ -383,7 +383,7 @@ public class Client {
         List<Participant> participants = new ArrayList<>();
         JSONArray data;
         Request request = new Request.Builder()
-                .url(BASE_URL + "/api/leagues/" + leagueID + "/members")
+                .url(BASE_URL + "/leagues/" + leagueID + "/members")
                 .addHeader("Accept", "application/json")
                 .addHeader("Authorization", TEST_KEY)
                 .build();

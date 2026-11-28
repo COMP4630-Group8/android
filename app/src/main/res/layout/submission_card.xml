@@ -127,6 +127,7 @@
                 android:id="@+id/submissionImageView"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:background="@color/md_theme_dark_surfaceContainer"
                 android:scaleType="centerCrop"
                 android:visibility="visible"
                 app:shapeAppearanceOverlay="@style/RoundedImageView"
@@ -141,13 +142,6 @@
             android:text="@string/random_paragraph"
             android:textColor="@color/md_theme_dark_onSurface"
             android:textSize="13sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
-            android:background="@color/md_grey_900" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
