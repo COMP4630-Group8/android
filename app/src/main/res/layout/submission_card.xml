@@ -81,12 +81,12 @@
                         android:text="Submitted 1hr ago"
                         android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                         android:textColor="@color/md_theme_dark_onSurfaceVariant" />
+
                     <TextView
                         android:id="@+id/submissionLeagueNameTV"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:layout_marginRight="3dp"
+                        android:layout_marginTop="3dp"
                         android:layout_weight="1"
                         android:drawableStart="@drawable/ic_trophy"
                         android:drawablePadding="5dp"
@@ -114,14 +114,41 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
             </LinearLayout>
+
         </RelativeLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/imageCardView"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            app:cardCornerRadius="10dp">
+
+            <ImageView
+                android:id="@+id/submissionImageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:visibility="visible"
+                app:shapeAppearanceOverlay="@style/RoundedImageView"
+                tools:visibility="visible" />
+        </androidx.cardview.widget.CardView>
+
         <TextView
             android:id="@+id/submissionSummaryTV"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
             android:text="@string/random_paragraph"
             android:textColor="@color/md_theme_dark_onSurface"
             android:textSize="13sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/md_grey_900" />
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">

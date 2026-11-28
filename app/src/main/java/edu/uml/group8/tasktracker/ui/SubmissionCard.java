@@ -3,15 +3,19 @@ package edu.uml.group8.tasktracker.ui;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 
+import com.bumptech.glide.Glide;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.Chip;
 
@@ -28,6 +32,8 @@ public class SubmissionCard extends MaterialCardView {
 
     private TextView displayNameTV, taskNameTV, leagueNameTV, summaryTV, timeTV;
     private Button viewTaskButton;
+    private ImageView submissionImageView;
+    private CardView imageCardView;
     private Chip rewardChip;
 
     public SubmissionCard(Context context, AttributeSet attrs) {
@@ -58,6 +64,8 @@ public class SubmissionCard extends MaterialCardView {
         timeTV = findViewById(R.id.submissionTimeTV);
         viewTaskButton = findViewById(R.id.submissionViewTaskButton);
         rewardChip = findViewById(R.id.submissionRewardChip);
+        submissionImageView = findViewById(R.id.submissionImageView);
+        imageCardView = findViewById(R.id.imageCardView);
 
         viewTaskButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -84,6 +92,23 @@ public class SubmissionCard extends MaterialCardView {
         setLeagueName(s.getTask().getLeagueTitle());
         setTime("1hr"); // TODO have it fetch the actual time ago value
         setReward(s.getTask().getPoints());
+        // Conditional Rendering for ImageView
+        if (s.getImageURL() != null) {
+            showImage(true);
+            setImageByURL(s.getImageURL());
+        } else {
+            showImage(false);
+        }
+        // Conditional for displaying TV
+        if (s.getSummary() != null) {
+            showSummary(true);
+        } else {
+            showSummary(false);
+        }
+    }
+
+    public void setImageByURL(String url) {
+        Glide.with(this).load(url).into(submissionImageView);
     }
 
     public void setDisplayName(String displayName) {
@@ -126,6 +151,22 @@ public class SubmissionCard extends MaterialCardView {
         }
     }
 
+    public void showImage(boolean show) {
+        if (show) {
+            imageCardView.setVisibility(View.VISIBLE);
+        } else {
+            imageCardView.setVisibility(View.GONE);
+        }
+    }
+
+    public void showSummary(boolean show) {
+        if (show) {
+            summaryTV.setVisibility(View.VISIBLE);
+        } else {
+            summaryTV.setVisibility(View.GONE);
+        }
+    }
+
     public void showTaskDetailsButton(boolean show) {
         if (show) {
             viewTaskButton.setVisibility(View.VISIBLE);
@@ -133,7 +174,6 @@ public class SubmissionCard extends MaterialCardView {
             viewTaskButton.setVisibility(View.GONE);
         }
     }
-
 
     private void setupAttributes(Context context, @Nullable AttributeSet attrs) {
         if (attrs != null) {
