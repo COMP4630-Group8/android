@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -43,6 +44,7 @@ public class FeedFragment extends Fragment {
 
     // UI elements
     private RecyclerView rvFeedSubmissions;
+    private LinearLayout emptyFeedFragmentLL;
     private LoadingDialog loadingDialog;
 
     @Override
@@ -60,6 +62,7 @@ public class FeedFragment extends Fragment {
 
         // Bindings and RV setup
         rvFeedSubmissions = binding.rvFeedSubmissions;
+        emptyFeedFragmentLL = binding.emptyFeedFragmentLL;
         rvFeedSubmissions.setLayoutManager(new LinearLayoutManager(getContext()));
 
         // View Model Setup
@@ -97,6 +100,14 @@ public class FeedFragment extends Fragment {
             }
         });
         rvFeedSubmissions.setAdapter(adapter);
+        // Handle Empty RV
+        if (submissions.isEmpty()) {
+            emptyFeedFragmentLL.setVisibility(View.VISIBLE);
+            rvFeedSubmissions.setVisibility(View.GONE);
+        } else {
+            emptyFeedFragmentLL.setVisibility(View.GONE);
+            rvFeedSubmissions.setVisibility(View.VISIBLE);
+        }
     }
 
 }

@@ -14,6 +14,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -41,6 +43,8 @@ public class LeaguesFragment extends Fragment {
     private RecyclerView recyclerView;
     private ExtendedFloatingActionButton createLeagueButton;
     private LoadingDialog loadingDialog;
+    private LinearLayout emptyLeaguesFragmentLL;
+    private RelativeLayout activeLeaguesHeader;
 
     private FragmentLeaguesBinding binding;
     private List<League> leagues;
@@ -74,6 +78,8 @@ public class LeaguesFragment extends Fragment {
         loadingDialog.show();
 
         // Bindings and RV setup
+        activeLeaguesHeader = binding.activeLeaguesHeader;
+        emptyLeaguesFragmentLL = binding.emptyLeaguesFragmentLL;
         leagueCountTV = binding.leagueCountTV;
         recyclerView = binding.rvActiveEvents;
         createLeagueButton = binding.fabCreateLeague;
@@ -125,6 +131,16 @@ public class LeaguesFragment extends Fragment {
         });
         recyclerView.setAdapter(adapter);
         leagueCountTV.setText(String.format("%d in progress", leagues.size()));
+        // Handle empty RV
+        if (leagues.isEmpty()) {
+            emptyLeaguesFragmentLL.setVisibility(View.VISIBLE);
+            recyclerView.setVisibility(View.GONE);
+            activeLeaguesHeader.setVisibility(View.GONE);
+        } else {
+            emptyLeaguesFragmentLL.setVisibility(View.GONE);
+            recyclerView.setVisibility(View.VISIBLE);
+            activeLeaguesHeader.setVisibility(View.VISIBLE);
+        }
     }
 
 }
