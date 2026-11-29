@@ -4,7 +4,10 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.view.MenuHost;
+import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavDirections;
 import androidx.navigation.Navigation;
@@ -12,6 +15,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -21,17 +27,18 @@ import android.widget.Toast;
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
+import org.json.JSONException;
+
 import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.adapters.LeaguesAdapter;
 import edu.uml.group8.tasktracker.adapters.OnLeaguesListener;
-import edu.uml.group8.tasktracker.api.Client;
+import edu.uml.group8.tasktracker.api.Utils;
+import edu.uml.group8.tasktracker.api.models.CreateLeagueRequest;
 import edu.uml.group8.tasktracker.api.models.League;
 import edu.uml.group8.tasktracker.databinding.FragmentLeaguesBinding;
+import edu.uml.group8.tasktracker.dialogs.JoinLeagueDialog;
 import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
 import edu.uml.group8.tasktracker.models.LeagueViewModel;
-import edu.uml.group8.tasktracker.models.SubmissionViewModel;
-
-import org.json.JSONException;
 
 import java.util.List;
 
@@ -51,13 +58,6 @@ public class LeaguesFragment extends Fragment {
 
 
     public LeaguesFragment() {}
-
-    public static LeaguesFragment newInstance(String param1, String param2) {
-        LeaguesFragment fragment = new LeaguesFragment();
-        Bundle args = new Bundle();
-        fragment.setArguments(args);
-        return fragment;
-    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -85,6 +85,7 @@ public class LeaguesFragment extends Fragment {
         createLeagueButton = binding.fabCreateLeague;
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
+        // Button Listeners
         createLeagueButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -93,6 +94,27 @@ public class LeaguesFragment extends Fragment {
                 Navigation.findNavController(v).navigate(action);
             }
         });
+
+        // Toolbar Config
+        MenuHost menuHost = requireActivity();
+        menuHost.addMenuProvider(new MenuProvider() {
+            @Override
+            public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
+                menuInflater.inflate(R.menu.menu_leagues, menu);
+            }
+            @Override
+            public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                if (menuItem.getItemId() == R.id.action_join_league) {
+                    JoinLeagueDialog dialog = new JoinLeagueDialog();
+                    dialog.setOnJoinLeagueDialogListener(code -> {
+                        // TODO: Join Request via View Model
+                    });
+                    dialog.show(getChildFragmentManager(), "JoinLeagueDialog");
+                    return true;
+                }
+                return false;
+            }
+        }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
         // View Model Setup
         LeagueViewModel viewModel = new ViewModelProvider(this).get(LeagueViewModel.class);
@@ -112,7 +134,7 @@ public class LeaguesFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentLeaguesBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
