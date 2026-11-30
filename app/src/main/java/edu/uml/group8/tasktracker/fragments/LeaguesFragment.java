@@ -14,6 +14,7 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -73,6 +74,9 @@ public class LeaguesFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
 
+        // View Model Init
+        LeagueViewModel viewModel = new ViewModelProvider(this).get(LeagueViewModel.class);
+
         // Loading Dialog
         loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
         loadingDialog.show();
@@ -108,6 +112,7 @@ public class LeaguesFragment extends Fragment {
                     JoinLeagueDialog dialog = new JoinLeagueDialog();
                     dialog.setOnJoinLeagueDialogListener(code -> {
                         loadingDialog.show();
+                        viewModel.joinLeague(code);
                     });
                     dialog.show(getChildFragmentManager(), "JoinLeagueDialog");
                     return true;
@@ -117,18 +122,26 @@ public class LeaguesFragment extends Fragment {
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
         // View Model Setup
-        LeagueViewModel viewModel = new ViewModelProvider(this).get(LeagueViewModel.class);
         viewModel.getLeagues().observe(getViewLifecycleOwner(), leagues -> {
+            Log.d("LeaguesFragment", String.format("Go %d leagues", leagues.size()));
             this.leagues = leagues;
             loadingDialog.dismiss();
             updateUI();
         });
+
+        viewModel.getJoinedLeague().observe(getViewLifecycleOwner(), leagues -> {
+            viewModel.loadLeagues();
+            loadingDialog.dismiss();
+            updateUI();
+        });
+
         viewModel.getErrorMessage().observe(getViewLifecycleOwner(), message -> {
             loadingDialog.dismiss();
             if (message != null) {
                 Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
             }
         });
+
         viewModel.loadLeagues();
 
     }
