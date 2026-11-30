@@ -31,7 +31,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:text="Notes"
+                        android:text="@string/submit_notes"
                         android:textColor="@color/md_theme_dark_onSurfaceVariant"
                         android:textStyle="bold" />
 
@@ -43,7 +43,7 @@
                         android:background="@drawable/rounded_edittext"
                         android:ems="10"
                         android:gravity="start|top"
-                        android:hint="Write a short description of the task that was completed"
+                        android:hint="@string/submit_description_hint"
                         android:inputType="textMultiLine"
                         android:lines="10"
                         android:padding="15dp"
@@ -63,7 +63,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:text="Image Upload"
+                        android:text="@string/submit_image_upload"
                         android:textColor="@color/md_theme_dark_onSurfaceVariant"
                         android:textStyle="bold" />
 
@@ -97,7 +97,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:gravity="center_horizontal|center_vertical"
-                                    android:text="No Image Selected"
+                                    android:text="@string/submit_no_image"
                                     android:textColor="@color/md_theme_dark_onSurfaceVariant"
                                     android:textStyle="bold" />
                             </FrameLayout>
@@ -108,7 +108,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_alignParentEnd="true"
-                                android:text="Select Image"
+                                android:text="@string/submit_select_image"
                                 android:textColor="@color/brand_primary_emerald"
                                 app:icon="@drawable/image"
                                 app:iconGravity="textEnd"
@@ -125,7 +125,7 @@
                     android:id="@+id/newSubmissionActionButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Submit Proof"
+                    android:text="@string/submit_button"
                     android:textColor="@color/black"
                     app:icon="@drawable/ic_arrow_forward"
                     app:iconGravity="textEnd"

@@ -45,7 +45,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:text="2 in progress"
+                    android:text="@string/leagues_in_progress"
                     android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
                     android:textColor="@color/brand_primary_emerald" />
             </RelativeLayout>
@@ -73,7 +73,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
                     android:gravity="center_horizontal"
-                    android:text="No Active Leagues"
+                    android:text="@string/leagues_empty1"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -81,7 +81,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
-                    android:text="Nothing active right now. If you have an invite code, tap join above—or create a league and bring your friends along."
+                    android:text="@string/leagues_empty2"
                     android:textStyle="normal" />
             </LinearLayout>
         </LinearLayout>

@@ -31,7 +31,7 @@
             android:id="@+id/navigationButtonTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Tasks"
+            android:text="@string/navigation_button_tasks"
             android:textColor="@color/white"
             android:textStyle="bold" />
 
@@ -40,7 +40,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="12 Tasks"
+            android:text="@string/navigation_button_num_tasks"
             android:textColor="@color/md_theme_dark_onSurfaceVariant"
             android:textSize="11sp" />
     </LinearLayout>

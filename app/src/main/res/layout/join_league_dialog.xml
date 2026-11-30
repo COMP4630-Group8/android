@@ -21,7 +21,7 @@
         android:layout_marginTop="5dp"
         android:layout_marginBottom="15dp"
         android:gravity="center_horizontal"
-        android:text="Enter Invite Code"
+        android:text="@string/join_league_dialog_enter_invite_code"
         android:textColor="@color/brand_primary_emerald"
         android:textSize="18sp"
         android:textStyle="bold" />

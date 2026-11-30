@@ -26,7 +26,7 @@
                     android:id="@+id/submissionUserNameTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Summer 2027"
+                    android:text="@string/card_event_name"
                     android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                     android:textStyle="bold"
                     android:textColor="@color/md_theme_dark_onSurface" />
@@ -37,7 +37,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Hosted by Peter"
+            android:text="@string/card_event_host"
             android:textAppearance="@style/TextAppearance.Material3.BodySmall"
             android:textColor="@color/md_theme_dark_onSurfaceVariant" />
         <LinearLayout
@@ -54,7 +54,7 @@
                 android:drawablePadding="4dp"
                 android:drawableTint="@color/md_theme_dark_onSurfaceVariant"
                 android:gravity="center_vertical"
-                android:text="Started 5d ago"
+                android:text="@string/card_num_days_active"
                 android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                 android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
@@ -66,7 +66,7 @@
                 android:drawablePadding="4dp"
                 android:drawableTint="@color/md_amber_400"
                 android:gravity="center_vertical"
-                android:text="Ends in 30 days"
+                android:text="@string/card_num_days_left"
                 android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                 android:textColor="@color/md_amber_400"
                 app:drawableStartCompat="@drawable/ic_trophy" />
@@ -86,7 +86,7 @@
                 android:drawablePadding="4dp"
                 android:drawableTint="@color/md_theme_dark_onSurfaceVariant"
                 android:gravity="center_vertical"
-                android:text="4 Participants"
+                android:text="@string/card_num_participants_temp"
                 android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                 android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
@@ -116,7 +116,7 @@
                         android:id="@+id/leagueDetailsProgressTV"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Your progress (2/12)"
+                        android:text="@string/card_progress"
                         android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
                         android:textColor="@color/md_theme_dark_onSurface" />
 
@@ -125,7 +125,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:text="17%"
+                        android:text="@string/card_percent_progress"
                         android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
                         android:textColor="@color/brand_primary_emerald"
                         android:textStyle="bold" />

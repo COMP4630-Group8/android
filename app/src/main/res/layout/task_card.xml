@@ -45,7 +45,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
                             android:foregroundGravity="center_vertical"
-                            android:text="Task Title"
+                            android:text="@string/task_card_title"
                             android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                             android:textColor="@color/md_theme_dark_onSurface"
                             android:textStyle="bold" />
@@ -58,7 +58,7 @@
                             android:layout_marginRight="10dp"
                             android:backgroundTint="@color/md_amber_400"
                             android:includeFontPadding="false"
-                            android:text="+ 200pts"
+                            android:text="@string/participants_card_item_points"
                             android:textSize="10dp"
                             android:textStyle="bold"
                             app:chipCornerRadius="999dp"
@@ -87,7 +87,7 @@
                             android:drawablePadding="5dp"
                             android:drawableTint="@color/brand_primary_emerald"
                             android:gravity="center_vertical"
-                            android:text="League Name"
+                            android:text="@string/task_card_league_name"
                             android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                             android:textColor="@color/brand_primary_emerald"
                             android:textStyle="bold" />
@@ -143,7 +143,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:gravity="center_horizontal"
-                    android:text="Photo Upload Required"
+                    android:text="@string/task_card_photo_upload_required"
                     android:textColor="@color/md_teal_200"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -159,7 +159,7 @@
                 android:id="@+id/taskCardSubmitButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Post a Submission"
+                android:text="@string/task_card_post_submission"
                 android:textColor="@color/black"
                 app:icon="@drawable/send"
                 app:iconGravity="textStart"

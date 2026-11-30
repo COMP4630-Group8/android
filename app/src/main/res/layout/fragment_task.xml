@@ -44,7 +44,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:letterSpacing="0.05"
-                    android:text="SUBMISSIONS"
+                    android:text="@string/task_submissions"
                     android:textAllCaps="true"
                     android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
                     android:textColor="@color/md_theme_dark_onSurfaceVariant" />

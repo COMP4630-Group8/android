@@ -46,7 +46,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
                     android:gravity="center_horizontal"
-                    android:text="No Submissions Yet"
+                    android:text="@string/feed_empty1"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -55,7 +55,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
-                    android:text="Submissions will appear here once you or your league members post proof."
+                    android:text="@string/feed_empty2"
                     android:textStyle="normal" />
             </LinearLayout>
 
