@@ -82,6 +82,29 @@ public class Client {
         return leagues;
     }
 
+    public void joinLeague(String code) throws JSONException {
+        List<League> leagues = new ArrayList<>();
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/leagues/join?code=" + code)
+                .addHeader("Accept", "application/json")
+                .addHeader("Authorization", TEST_KEY)
+                .build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                JSONObject responseObject = new JSONObject(response.body().string());
+                if (responseObject.has("message")) {
+                    String errorResponse = responseObject.optString("message");
+                    throw new IOException(errorResponse);
+                } else {
+                    throw new IOException("Internal Server Error");
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public League getLeague(String leagueID) throws JSONException, IOException {
         League league;
         JSONObject data;

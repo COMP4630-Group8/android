@@ -107,7 +107,7 @@ public class LeaguesFragment extends Fragment {
                 if (menuItem.getItemId() == R.id.action_join_league) {
                     JoinLeagueDialog dialog = new JoinLeagueDialog();
                     dialog.setOnJoinLeagueDialogListener(code -> {
-                        // TODO: Join Request via View Model
+                        loadingDialog.show();
                     });
                     dialog.show(getChildFragmentManager(), "JoinLeagueDialog");
                     return true;
