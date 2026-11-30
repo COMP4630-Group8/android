@@ -108,6 +108,11 @@ A chronological record of changes, pull requests, and individual contributions.
     * Minor changes to a few schema definitions to better align with the applications needs
     * All fragments now function and align with realistic values from the database, the “dummy” data has been completely eliminated now.
     * Functional HTTP implementation for Creating Submissions and Leagues
+  * **[#14](https://github.com/COMP4630-Group8/android/pull/14) — RV Tweaks** *(Merged)*:
+    * View handling for empty recycler view’s throughout several fragments
+    * Creation of the JoinLeagueDialog which is a reusable class that creates a text input Dialog that has the addition of a listener.
+    * Better Error Response Parsing for Dialogs
+    * Join Leagues Dialog Creation and Functionality
 
 #### Taylor McDermott
 * **Focus Area:** TBD
