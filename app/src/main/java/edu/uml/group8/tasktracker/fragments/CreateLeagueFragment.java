@@ -63,13 +63,6 @@ public class CreateLeagueFragment extends Fragment {
 
     public CreateLeagueFragment() {}
 
-    public static CreateLeagueFragment newInstance(String param1, String param2) {
-        CreateLeagueFragment fragment = new CreateLeagueFragment();
-        Bundle args = new Bundle();
-        fragment.setArguments(args);
-        return fragment;
-    }
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

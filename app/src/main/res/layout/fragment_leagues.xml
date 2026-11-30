@@ -17,25 +17,28 @@
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
+            android:id="@+id/activeLeaguesLL"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="16dp">
 
             <RelativeLayout
+                android:id="@+id/activeLeaguesHeader"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:layout_marginBottom="8dp">
+                android:layout_marginBottom="8dp"
+                android:visibility="visible">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.05"
                     android:text="@string/leagues_active_leagues"
+                    android:textAllCaps="true"
                     android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
-                    android:textColor="@color/md_theme_dark_onSurfaceVariant"
-                    android:textAllCaps="true" />
+                    android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
                 <TextView
                     android:id="@+id/leagueCountTV"
@@ -53,7 +56,34 @@
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
                 tools:itemCount="1"
-                tools:listitem="@layout/league_card_item" />
+                tools:listitem="@layout/league_card_item"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/emptyLeaguesFragmentLL"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:gravity="center_horizontal"
+                    android:text="No Active Leagues"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:text="Nothing active right now. If you have an invite code, tap join above—or create a league and bring your friends along."
+                    android:textStyle="normal" />
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -71,4 +101,5 @@
         app:elevation="4dp"
         app:icon="@drawable/ic_add"
         app:iconTint="@color/black" />
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -17,6 +17,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -52,6 +53,7 @@ public class LeagueDetailsFragment extends Fragment {
     private LinearProgressIndicator progressBar;
     private RecyclerView recyclerView;
     private LoadingDialog loadingDialog;
+    private LinearLayout emptyLeagueSubmissionsLL;
 
     // Loaded and fetched via API
     private String leagueID;
@@ -97,6 +99,7 @@ public class LeagueDetailsFragment extends Fragment {
         progressTV = binding.leagueDetailsProgressTV;
         progressPercentTV = binding.leagueDetailsProgressPercentTV;
         progressBar = binding.leagueDetailsProgressBar;
+        emptyLeagueSubmissionsLL = binding.emptyLeagueSubmissionsLL;
 
         recyclerView = binding.rvGroupSubmissions;
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -185,6 +188,14 @@ public class LeagueDetailsFragment extends Fragment {
                 }
             });
             recyclerView.setAdapter(adapter);
+            // Handle Empty RV
+            if (submissions.isEmpty()) {
+                emptyLeagueSubmissionsLL.setVisibility(View.VISIBLE);
+                recyclerView.setVisibility(View.GONE);
+            } else {
+                emptyLeagueSubmissionsLL.setVisibility(View.GONE);
+                recyclerView.setVisibility(View.VISIBLE);
+            }
         }
     }
 

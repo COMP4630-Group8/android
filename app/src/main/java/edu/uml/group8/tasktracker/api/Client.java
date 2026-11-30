@@ -77,9 +77,40 @@ public class Client {
                 leagues.add(league);
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return leagues;
+    }
+
+    public League joinLeague(String code) throws JSONException {
+        League league;
+        JSONObject data;
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/leagues/join?code=" + code)
+                .addHeader("Accept", "application/json")
+                .addHeader("Authorization", TEST_KEY)
+                .put(RequestBody.create(new byte[0], null)) // empty body
+                .build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                JSONObject responseObject = new JSONObject(response.body().string());
+                if (responseObject.has("message")) {
+                    String errorResponse = responseObject.optString("message");
+                    throw new IOException(errorResponse);
+                } else {
+                    throw new IOException("Internal Server Error");
+                }
+            }
+            data = new JSONObject(response.body().string()).optJSONObject("data");
+            if (data == null) {
+                throw new IOException("Failed to parse response");
+            }
+            league = new League(data.toString());
+        } catch (IOException e) {
+            throw new RuntimeException(e.getMessage());
+        }
+        return league;
     }
 
     public League getLeague(String leagueID) throws JSONException, IOException {
@@ -107,7 +138,7 @@ public class Client {
             }
             league = new League(data.toString());
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return league;
     }
@@ -137,7 +168,7 @@ public class Client {
             }
             task = new Task(data.toString());
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return task;
     }
@@ -171,7 +202,7 @@ public class Client {
                 tasks.add(task);
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return tasks;
     }
@@ -205,7 +236,7 @@ public class Client {
                 tasks.add(task);
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return tasks;
     }
@@ -239,7 +270,7 @@ public class Client {
                 submissions.add(submission);
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return submissions;
     }
@@ -274,7 +305,7 @@ public class Client {
                 submissions.add(submission);
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return submissions;
     }
@@ -291,7 +322,7 @@ public class Client {
         try {
             Response response = client.newCall(request).execute();
             if (!response.isSuccessful()) {
-                throw new IOException("Error: Failed to complete request.");
+                throw new IOException("Failed to complete request.");
             }
             data = new JSONObject(response.body().string()).optJSONArray("data");
             if (data == null) {
@@ -302,7 +333,7 @@ public class Client {
                 submissions.add(submission);
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return submissions;
     }
@@ -321,14 +352,14 @@ public class Client {
         try {
             Response response = client.newCall(request).execute();
             if (!response.isSuccessful()) {
-                throw new IOException("Error: Failed to complete request.");
+                throw new IOException("Failed to complete request.");
             }
             data = new JSONObject(response.body().string()).optJSONObject("data");
             if (data == null) {
                 throw new IOException("Failed to parse response");
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return new League(data.toString());
     }
@@ -364,10 +395,10 @@ public class Client {
             response = client.newCall(request).execute();
             jsonResponse = new JSONObject(response.body().string());
             if (!response.isSuccessful()) {
-                throw new IOException("Error: " + jsonResponse.optString("message"));
+                throw new IOException(jsonResponse.optString("message"));
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         JSONObject data = jsonResponse.optJSONObject("data");
         if (data == null) {
@@ -390,7 +421,7 @@ public class Client {
         try {
             Response response = client.newCall(request).execute();
             if (!response.isSuccessful()) {
-                throw new IOException("Error: Failed to complete request.");
+                throw new IOException("Failed to complete request.");
             }
             data = new JSONObject(response.body().string()).optJSONArray("data");
             if (data == null) {
@@ -401,7 +432,7 @@ public class Client {
                 participants.add(participant);
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException(e.getMessage());
         }
         return participants;
     }
