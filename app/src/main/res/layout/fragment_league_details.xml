@@ -52,7 +52,7 @@
                                 android:id="@+id/leagueDetailsTitleTV"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Summer 2027"
+                                android:text="@string/card_event_name"
                                 android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                                 android:textColor="@color/md_theme_dark_onSurface"
                                 android:textStyle="bold" />
@@ -64,7 +64,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Hosted by Peter"
+                        android:text="@string/card_event_host"
                         android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                         android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
@@ -82,7 +82,7 @@
                             android:drawablePadding="4dp"
                             android:drawableTint="@color/md_theme_dark_onSurfaceVariant"
                             android:gravity="center_vertical"
-                            android:text="Started 5d ago"
+                            android:text="@string/card_num_days_active"
                             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                             android:textColor="@color/md_theme_dark_onSurfaceVariant" />
 
@@ -94,7 +94,7 @@
                             android:drawablePadding="4dp"
                             android:drawableTint="@color/md_amber_400"
                             android:gravity="center_vertical"
-                            android:text="Ends in 30 days"
+                            android:text="@string/card_num_days_left"
                             android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
                             android:textColor="@color/md_amber_400"
                             app:drawableStartCompat="@drawable/ic_trophy" />
@@ -124,7 +124,7 @@
                                     android:id="@+id/leagueDetailsProgressTV"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Your progress (2/12)"
+                                    android:text="@string/card_percent_progress"
                                     android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
                                     android:textColor="@color/md_theme_dark_onSurface" />
 
@@ -133,7 +133,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_alignParentEnd="true"
-                                    android:text="17%"
+                                    android:text="@string/card_percent_progress"
                                     android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
                                     android:textColor="@color/brand_primary_emerald"
                                     android:textStyle="bold" />
@@ -202,7 +202,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:drawableTint="@color/white"
-                        android:text="Share Invite Link"
+                        android:text="@string/league_details_share"
                         android:textColor="@color/black"
                         app:icon="@drawable/share"
                         app:iconGravity="textEnd"
@@ -222,7 +222,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:letterSpacing="0.05"
-                    android:text="LEAGUE UPDATES"
+                    android:text="@string/league_details_updates"
                     android:textAllCaps="true"
                     android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
                     android:textColor="@color/md_theme_dark_onSurfaceVariant" />
@@ -252,7 +252,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
                     android:gravity="center_horizontal"
-                    android:text="No Submissions Yet"
+                    android:text="@string/empty1"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -261,7 +261,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
-                    android:text="Submissions will appear here once you or your league members post proof."
+                    android:text="@string/empty2"
                     android:textStyle="normal" />
             </LinearLayout>
 

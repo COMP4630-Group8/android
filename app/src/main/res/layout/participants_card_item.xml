@@ -25,7 +25,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_weight="6"
-                android:text="Tay"
+                android:text="@string/participants_card_item_name"
                 android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                 android:textColor="@color/md_theme_dark_onSurfaceVariant"
                 android:textSize="16sp"
@@ -39,7 +39,7 @@
                 android:layout_marginRight="10dp"
                 android:backgroundTint="@color/md_amber_400"
                 android:includeFontPadding="false"
-                android:text="+ 200pts"
+                android:text="@string/participants_card_item_points"
                 android:textSize="10dp"
                 android:textStyle="bold"
                 app:chipCornerRadius="999dp"
@@ -60,7 +60,7 @@
                 android:id="@+id/participantProgressTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="2/12 Tasks Completed"
+                android:text="@string/participants_card_item_progress"
                 android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
                 android:textColor="@color/md_theme_dark_onSurface" />
 
@@ -69,7 +69,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
-                android:text="17%"
+                android:text="@string/participants_card_item_percent_progress"
                 android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
                 android:textColor="@color/brand_primary_emerald"
                 android:textStyle="bold" />

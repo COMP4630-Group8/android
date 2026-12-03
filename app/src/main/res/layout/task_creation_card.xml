@@ -33,7 +33,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="1"
-                    android:text="Task 0"
+                    android:text="@string/task_creation_card_task_num"
                     android:textColor="@color/white"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -45,7 +45,7 @@
                     android:backgroundTint="@color/md_red_800_translucent"
                     android:drawableLeft="@drawable/delete_24"
                     android:drawableTint="@color/md_red_800"
-                    android:text="Remove"
+                    android:text="@string/task_creation_card_remove"
                     android:textColor="@color/md_red_800"
                     app:iconPadding="4dp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -58,7 +58,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:text="Task Title"
+                android:text="@string/task_creation_card_task_title"
                 android:textColor="@color/md_theme_dark_onSurfaceVariant"
                 android:textStyle="bold" />
 
@@ -69,7 +69,7 @@
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/rounded_edittext"
                 android:ems="10"
-                android:hint="Enter your task title here"
+                android:hint="@string/task_creation_card_task_title_hint"
                 android:inputType="text"
                 android:padding="15dp"
                 android:textColor="@color/white"
@@ -81,7 +81,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:text="Task Description"
+                android:text="@string/task_creation_card_task_description"
                 android:textColor="@color/md_theme_dark_onSurfaceVariant"
                 android:textStyle="bold" />
 
@@ -93,7 +93,7 @@
                 android:background="@drawable/rounded_edittext"
                 android:ems="10"
                 android:gravity="start|top"
-                android:hint="Write a short description of what participants should do"
+                android:hint="@string/task_creation_card_task_description_hint"
                 android:inputType="textMultiLine"
                 android:lines="10"
                 android:padding="15dp"
@@ -106,7 +106,7 @@
                 android:layout_height="wrap_content"
                 android:drawablePadding="8dp"
                 android:gravity="center_vertical"
-                android:text="Task Points"
+                android:text="@string/task_creation_card_task_points"
                 android:textColor="@color/md_theme_dark_onSurfaceVariant"
                 android:textStyle="bold" />
 
@@ -130,7 +130,8 @@
                         android:drawableEnd="@drawable/ic_star_yellow_circle"
                         android:drawablePadding="8dp"
                         android:gravity="center_vertical"
-                        android:text="REWARD"
+                        android:text="@string/task_creation_card_reward"
+                        android:textAllCaps="true"
                         android:textColor="@color/md_amber_400"
                         android:textStyle="bold" />
 
@@ -138,7 +139,7 @@
                         android:id="@+id/newTaskPoints"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="200pts"
+                        android:text="@string/task_creation_card_points"
                         android:textColor="@color/md_amber_400"
                         android:textSize="24sp"
                         android:textStyle="bold" />
@@ -190,7 +191,7 @@
                 android:id="@+id/newTaskUploadPerms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Image Upload Required for Submission"
+                android:text="@string/task_creation_card_points_image_upload_required"
                 android:textColor="@color/md_theme_dark_onSurfaceVariant" />
         </LinearLayout>
     </RelativeLayout>

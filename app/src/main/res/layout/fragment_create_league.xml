@@ -139,7 +139,7 @@
                         android:id="@+id/newTasksCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tasks (1)"
+                        android:text="@string/create_league_num_tasks"
                         android:textColor="@color/white"
                         android:textSize="20sp"
                         android:textStyle="bold"
