@@ -1,6 +1,7 @@
 package edu.uml.group8.tasktracker.fragments;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -115,6 +116,20 @@ public class LeagueDetailsFragment extends Fragment {
                 Navigation.findNavController(v).navigate(action);
             }
         });
+
+        shareButton.setOnClickListener((new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (league.getInviteCode() != null) {
+                    Intent sendIntent = new Intent(Intent.ACTION_SEND);
+                    sendIntent.setType("text/plain");
+                    sendIntent.putExtra(Intent.EXTRA_SUBJECT, "You have been invited to join a league");
+                    sendIntent.putExtra(Intent.EXTRA_TEXT, String.format("Your invite code is %s", league.getInviteCode()));
+                    Intent shareIntent = Intent.createChooser(sendIntent, "Share via");
+                    startActivity(shareIntent);
+                }
+            }
+        }));
 
         viewMembersButton.setOnClickListener(new View.OnClickListener() {
             @Override

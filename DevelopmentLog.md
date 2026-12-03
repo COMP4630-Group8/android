@@ -128,3 +128,32 @@ A chronological record of changes, pull requests, and individual contributions.
 * **Focus Area:** TBD
 * **Pull Requests:**
   * None at this moment
+
+---
+
+## Week 3 — [Nov 30 – Dev 6, 2026]
+
+### Contributions and Changes
+
+#### Peter Soboyejo
+* **Focus Area:** TBD
+* **Pull Requests:**
+  * None at this moment
+
+#### Taylor McDermott
+* **Focus Area:** User Interface
+* **Pull Requests:**
+  * **[#15](https://github.com/COMP4630-Group8/android/pull/15) — Removed hardcoded strings** *(Merged)*:
+    * Changes were made to strings.xml and most XML files
+    * Any strings that rely on plurals will use a "temp" string in the XML file itself; these should be set to their plurals in their respective Java files (a future TODO for me)
+    * Some strings in certain Fragments use string resources from other Fragments because they're essentially the same (the main overlap is between fragment_league_details.xml and league_card_item.xml). For most other overlapping instances, I made separate string resources out of caution; I can always merge them later if I decide that having multiple is redundant
+
+#### Alex Bircsak
+* **Focus Area:** TBD
+* **Pull Requests:**
+  * None at this moment
+
+#### Yuuki Akira
+* **Focus Area:** TBD
+* **Pull Requests:**
+  * None at this moment
