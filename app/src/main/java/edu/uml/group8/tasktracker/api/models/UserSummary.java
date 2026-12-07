@@ -22,4 +22,9 @@ public class UserSummary extends User {
             }
         }
     }
+
+    public List<Summary> getSummaries() {
+        return summaries;
+    }
+
 }

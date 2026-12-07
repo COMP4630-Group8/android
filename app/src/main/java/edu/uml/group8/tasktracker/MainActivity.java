@@ -2,7 +2,6 @@
 package edu.uml.group8.tasktracker;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -79,7 +78,7 @@ public class MainActivity extends AppCompatActivity {
             topLevelDestinations.add(R.id.feedFragment);
             topLevelDestinations.add(R.id.leaguesFragment);
             topLevelDestinations.add(R.id.agendaFragment);
-            topLevelDestinations.add(R.id.settingsFragment);
+            topLevelDestinations.add(R.id.profileFragment);
 
             // Toolbar configuration
             AppBarConfiguration appBarConfiguration =
@@ -147,8 +146,8 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // Settings
-        if (destinationId == R.id.settingsFragment) {
-            return R.id.settingsFragment;
+        if (destinationId == R.id.profileFragment) {
+            return R.id.profileFragment;
         }
 
         // Task details

@@ -1,6 +1,5 @@
 package edu.uml.group8.tasktracker.fragments;
 
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -11,6 +10,8 @@ import androidx.core.view.MenuHost;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -18,31 +19,65 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import edu.uml.group8.tasktracker.AppPreferences;
-import edu.uml.group8.tasktracker.MainActivity;
 import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.SetupActivity;
-import edu.uml.group8.tasktracker.databinding.FragmentSettingsBinding;
-import edu.uml.group8.tasktracker.databinding.FragmentWelcomeBinding;
-import edu.uml.group8.tasktracker.dialogs.JoinLeagueDialog;
+import edu.uml.group8.tasktracker.api.models.UserSummary;
+import edu.uml.group8.tasktracker.databinding.FragmentEnterSecretKeyBinding;
+import edu.uml.group8.tasktracker.databinding.FragmentProfileBinding;
+import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
+import edu.uml.group8.tasktracker.models.UserViewModel;
 
-public class SettingsFragment extends Fragment {
+public class ProfileFragment extends Fragment {
 
-    private FragmentSettingsBinding binding;
+    private LoadingDialog loadingDialog;
+    private UserSummary summary;
+    private FragmentProfileBinding binding;
 
-    public SettingsFragment() {}
+
+    public ProfileFragment() {}
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        binding = FragmentSettingsBinding.inflate(inflater, container, false);
+        binding = FragmentProfileBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        // View Model Setup
+        UserViewModel viewModel = new ViewModelProvider(this).get(UserViewModel.class);
+
+        // Loading Dialog Init
+        loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
+        loadingDialog.show();
+
+        // Bindings
+
+
+        // View Model Listeners
+
+        viewModel.getUserSummary().observe(getViewLifecycleOwner(), summary -> {
+            loadingDialog.dismiss();
+            if (summary != null) {
+                this.summary = summary;
+                updateUI();
+            }
+        });
+
+        viewModel.getErrorMessage().observe(getViewLifecycleOwner(), message -> {
+            loadingDialog.dismiss();
+            if (message != null) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+            }
+        });
 
         // Toolbar Config
         MenuHost menuHost = requireActivity();
@@ -70,5 +105,25 @@ public class SettingsFragment extends Fragment {
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
+        // Fetch
+        viewModel.loadUserSummary();
+
     }
+
+    private void updateUI() {
+        LinearLayout emptyHistoryLL = binding.emptyHistoryLL;
+        RecyclerView rvSummaries = binding.rvSummaries;
+        TextView historyHeader = binding.historyHeader;
+        // Handle empty RV
+        if (summary.getSummaries().isEmpty()) {
+            emptyHistoryLL.setVisibility(View.VISIBLE);
+            rvSummaries.setVisibility(View.GONE);
+            historyHeader.setVisibility(View.GONE);
+        } else {
+            emptyHistoryLL.setVisibility(View.GONE);
+            rvSummaries.setVisibility(View.VISIBLE);
+            historyHeader.setVisibility(View.VISIBLE);
+        }
+    }
+
 }

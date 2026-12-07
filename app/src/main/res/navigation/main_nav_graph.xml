@@ -26,10 +26,10 @@
             app:destination="@id/taskFragment" />
     </fragment>
     <fragment
-        android:id="@+id/settingsFragment"
-        android:name="edu.uml.group8.tasktracker.fragments.SettingsFragment"
-        android:label="Settings"
-        tools:layout="@layout/fragment_settings" />
+        android:id="@+id/profileFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
     <fragment
         android:id="@+id/createLeagueFragment"
         android:name="edu.uml.group8.tasktracker.fragments.CreateLeagueFragment"
