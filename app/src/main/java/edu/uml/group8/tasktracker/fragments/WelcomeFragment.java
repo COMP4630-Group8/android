@@ -19,7 +19,7 @@ import android.widget.Toast;
 import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.databinding.FragmentWelcomeBinding;
 import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
-import edu.uml.group8.tasktracker.models.AuthViewModel;
+import edu.uml.group8.tasktracker.models.UserViewModel;
 
 public class WelcomeFragment extends Fragment {
     private FragmentWelcomeBinding binding;
@@ -37,7 +37,7 @@ public class WelcomeFragment extends Fragment {
         // TODO: what would you like to be called?
 
         // View Model Init
-        AuthViewModel viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+        UserViewModel viewModel = new ViewModelProvider(this).get(UserViewModel.class);
 
         // Loading Dialog
         loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);

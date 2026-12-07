@@ -453,7 +453,8 @@ public class Client {
         try {
             Response response = client.newCall(request).execute();
             if (!response.isSuccessful()) {
-                throw new IOException("Failed to complete request.");
+                String errorMessage = new JSONObject(response.body().string()).optString("message", null);
+                throw new IOException(errorMessage);
             }
             responseData = new JSONObject(response.body().string()).optJSONObject("data");
             if (responseData == null) {
