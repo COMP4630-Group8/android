@@ -33,16 +33,18 @@ public class WelcomeFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        // TODO: what would you like to be called?
 
         // View Model Init
         UserViewModel viewModel = new ViewModelProvider(this).get(UserViewModel.class);
 
         // Loading Dialog
         loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
+
+        // Text Inputs
         EditText displayNameET = binding.editTextWelcomeSetName;
         EditText fullNameET = binding.editTextWelcomeSetFullName;
 
+        // New User button
         Button buttonWelcomeStart = binding.buttonWelcomeStart;
         buttonWelcomeStart.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -58,6 +60,7 @@ public class WelcomeFragment extends Fragment {
             }
         });
 
+        // Existing User button
         Button buttonWelcomeHasAnAccount = binding.buttonWelcomeHasAnAccount;
         buttonWelcomeHasAnAccount.setOnClickListener(new View.OnClickListener() {
             @Override

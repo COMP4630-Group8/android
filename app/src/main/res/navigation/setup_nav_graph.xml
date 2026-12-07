@@ -30,5 +30,9 @@
         android:id="@+id/enterSecretKeyFragment"
         android:name="edu.uml.group8.tasktracker.fragments.EnterSecretKeyFragment"
         android:label="fragment_enter_secret_key"
-        tools:layout="@layout/fragment_enter_secret_key" />
+        tools:layout="@layout/fragment_enter_secret_key" >
+        <action
+            android:id="@+id/action_enterSecretKeyFragment_to_welcomeFragment"
+            app:destination="@id/welcomeFragment" />
+    </fragment>
 </navigation>

@@ -500,6 +500,35 @@ public class Client {
         return key;
     }
 
+    public void login(String displayName, String secretKey) throws JSONException {
+        JSONObject responseData;
+        JSONObject requestData = new JSONObject();
+        requestData.put("display_name", displayName);
+        requestData.put("key", secretKey);
+        RequestBody body = RequestBody.create(requestData.toString(), MediaType.get("application/json; charset=utf-8"));
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/auth/signin")
+                .addHeader("Accept", "application/json")
+                .post(body)
+                .build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                String errorMessage = new JSONObject(response.body().string()).optString("message", null);
+                throw new IOException(errorMessage);
+            }
+            responseData = new JSONObject(response.body().string()).optJSONObject("data");
+            if (responseData != null) {
+                AppPreferences.setAuthToken(context, responseData.optString("jwt_token"));
+                AppPreferences.setAuthExp(context, responseData.optString("expires"));
+            } else {
+                throw new IOException("Failed to parse response");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e.getMessage());
+        }
+    }
+
     private String generateFileName(Uri uri) {
         ContentResolver resolver = context.getContentResolver();
         String mimeType = resolver.getType(uri);

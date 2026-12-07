@@ -8,7 +8,9 @@
     <string name="welcome_title">Welcome!</string>
     <string name="welcome_body">TaskTracker allows you and your friends to compete in friendly competitions with each other. Create or join a League, and earn points by doing various activities!</string>
     <string name="welcome_set_name">What would you like to be called?</string>
-    <string name="welcome_set_name_hint">Enter a name here</string>
+    <string name="welcome_set_name_hint">Enter a username here</string>
+    <string name="welcome_set_full_name">What is your full name?</string>
+    <string name="welcome_set_full_name_hint">Enter your name here</string>
     <string name="welcome_button">Get Started</string>
     <string name="welcome_has_an_account_button">Already have an account?</string>
 
@@ -19,8 +21,11 @@
     <string name="secret_key_enter_app_button">Enter App</string>
 
     <!-- Enter Secret Key -->
+    <string name="enter_secret_key_back">Back</string>
+    <string name="enter_secret_key_name_title">Enter your display name</string>
+    <string name="enter_secret_key_name_hint">Enter name</string>
     <string name="enter_secret_key_title">Enter your secret key</string>
-    <string name="enter_secret_key_hint">Enter here</string>
+    <string name="enter_secret_key_hint">Enter key</string>
     <string name="enter_secret_key_submit_button">Submit</string>
 
 

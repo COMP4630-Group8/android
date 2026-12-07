@@ -18,6 +18,7 @@ public class UserViewModel extends AndroidViewModel {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     private final MutableLiveData<String> key = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> loginStatus = new MutableLiveData<>();
     private final MutableLiveData<UserSummary> userSummary = new MutableLiveData<>();
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
 
@@ -28,6 +29,10 @@ public class UserViewModel extends AndroidViewModel {
 
     public LiveData<String> getKey() {
         return key;
+    }
+
+    public LiveData<Boolean> getLoginStatus() {
+        return loginStatus;
     }
 
     public LiveData<UserSummary> getUserSummary() {
@@ -43,6 +48,17 @@ public class UserViewModel extends AndroidViewModel {
             try {
                 String result = client.register(displayName, fullName);
                 key.postValue(result);
+            } catch (Exception e) {
+                errorMessage.postValue(e.getMessage());
+            }
+        });
+    }
+
+    public void submitLogin(String displayName, String secretKey) {
+        executor.execute(() -> {
+            try {
+                client.login(displayName, secretKey);
+                loginStatus.postValue(true);
             } catch (Exception e) {
                 errorMessage.postValue(e.getMessage());
             }
