@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/setup_nav_graph"
+    app:startDestination="@id/welcomeFragment">
+
+    <fragment
+        android:id="@+id/welcomeFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.WelcomeFragment"
+        android:label="fragment_welcome"
+        tools:layout="@layout/fragment_welcome" >
+        <action
+            android:id="@+id/action_welcomeFragment_to_secretKeyFragment"
+            app:destination="@id/secretKeyFragment" />
+        <action
+            android:id="@+id/action_welcomeFragment_to_enterSecretKeyFragment"
+            app:destination="@id/enterSecretKeyFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/secretKeyFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.SecretKeyFragment"
+        android:label="fragment_secret_key"
+        tools:layout="@layout/fragment_secret_key" >
+        <argument
+            android:name="secretKey"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/enterSecretKeyFragment"
+        android:name="edu.uml.group8.tasktracker.fragments.EnterSecretKeyFragment"
+        android:label="fragment_enter_secret_key"
+        tools:layout="@layout/fragment_enter_secret_key" />
+</navigation>
