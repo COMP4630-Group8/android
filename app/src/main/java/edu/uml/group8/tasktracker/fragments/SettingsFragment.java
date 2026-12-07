@@ -1,10 +1,12 @@
 package edu.uml.group8.tasktracker.fragments;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.MenuHost;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
@@ -16,6 +18,8 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import edu.uml.group8.tasktracker.AppPreferences;
 import edu.uml.group8.tasktracker.MainActivity;
@@ -49,12 +53,20 @@ public class SettingsFragment extends Fragment {
             }
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
-                // TODO: finishing touch, add a confirm dialog
-                AppPreferences.setAuthToken(getContext(), null);
-                AppPreferences.setAuthExp(getContext(), null);
-                Intent intent = new Intent(requireContext(), SetupActivity.class);
-                startActivity(intent);
-                return menuItem.getItemId() == R.id.action_join_league;
+                if (getContext() != null) {
+                    new MaterialAlertDialogBuilder(getContext(), R.style.CustomAlertDialogTheme)
+                            .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.rounded_edittext))
+                            .setMessage("Are you sure you want to sign out?")
+                            .setPositiveButton("Yes", (dialog, which) -> {
+                                AppPreferences.setAuthToken(getContext(), null);
+                                AppPreferences.setAuthExp(getContext(), null);
+                                Intent intent = new Intent(requireContext(), SetupActivity.class);
+                                startActivity(intent);
+                            })
+                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .show();
+                }
+                return menuItem.getItemId() == R.id.action_logout;
             }
         }, getViewLifecycleOwner(), Lifecycle.State.RESUMED);
 
