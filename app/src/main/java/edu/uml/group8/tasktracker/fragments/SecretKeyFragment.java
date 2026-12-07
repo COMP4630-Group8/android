@@ -48,6 +48,7 @@ public class SecretKeyFragment extends Fragment {
             binding.textViewSecretKey.setText(secretKey);
         }
 
+        // Copy to Clipboard button
         Button buttonSecretKeyCopyToClipboard = binding.buttonSecretKeyCopyToClipboard;
         buttonSecretKeyCopyToClipboard.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -59,6 +60,7 @@ public class SecretKeyFragment extends Fragment {
             }
         });
 
+        // Enter app button
         Button buttonSecretKeyEnterApp = binding.buttonSecretKeyEnterApp;
         buttonSecretKeyEnterApp.setOnClickListener(new View.OnClickListener() {
             @Override

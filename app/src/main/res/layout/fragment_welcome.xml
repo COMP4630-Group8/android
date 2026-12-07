@@ -50,9 +50,9 @@
 
     <TextView
         android:id="@+id/textViewWelcomeSetFullName"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="What is your full name?"
+        android:text="@string/welcome_set_full_name"
         android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
         android:textColor="@color/md_theme_dark_onSurface" />
 
@@ -62,7 +62,7 @@
         android:layout_height="48dp"
         android:layout_marginBottom="36dp"
         android:ems="14"
-        android:hint="@string/welcome_set_name_hint"
+        android:hint="@string/welcome_set_full_name_hint"
         android:inputType="text"
         android:textAppearance="@style/TextAppearance.Material3.BodySmall"
         android:textColor="@color/md_theme_dark_onSurface" />

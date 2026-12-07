@@ -43,6 +43,7 @@ public class WelcomeFragment extends Fragment {
         EditText displayNameET = binding.editTextWelcomeSetName;
         EditText fullNameET = binding.editTextWelcomeSetFullName;
 
+        // New User button
         Button buttonWelcomeStart = binding.buttonWelcomeStart;
         buttonWelcomeStart.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -58,6 +59,7 @@ public class WelcomeFragment extends Fragment {
             }
         });
 
+        // Existing User button
         Button buttonWelcomeHasAnAccount = binding.buttonWelcomeHasAnAccount;
         buttonWelcomeHasAnAccount.setOnClickListener(new View.OnClickListener() {
             @Override

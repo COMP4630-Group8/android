@@ -30,6 +30,17 @@ public class EnterSecretKeyFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        // Back button
+        Button buttonEnterSecretKeyBack = binding.buttonEnterSecretKeyBack;
+        buttonEnterSecretKeyBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Navigation.findNavController(v).navigate(R.id.action_enterSecretKeyFragment_to_welcomeFragment);
+            }
+        });
+
+        // Submit name & key button
         Button buttonEnterSecretKeySubmit = binding.buttonEnterSecretKeySubmit;
         buttonEnterSecretKeySubmit.setOnClickListener(new View.OnClickListener() {
             @Override
