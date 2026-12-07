@@ -147,6 +147,7 @@ A chronological record of changes, pull requests, and individual contributions.
     * Changes were made to strings.xml and most XML files
     * Any strings that rely on plurals will use a "temp" string in the XML file itself; these should be set to their plurals in their respective Java files (a future TODO for me)
     * Some strings in certain Fragments use string resources from other Fragments because they're essentially the same (the main overlap is between fragment_league_details.xml and league_card_item.xml). For most other overlapping instances, I made separate string resources out of caution; I can always merge them later if I decide that having multiple is redundant
+    * Two strings being referenced in fragment_league_details.xml didn't exist in strings.xml ("empty1" and "empty2") - I fixed these to reference their proper strings ("feed_empty1" and "feed_empty2"). The app should run properly now
 
 #### Alex Bircsak
 * **Focus Area:** TBD

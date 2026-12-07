@@ -252,7 +252,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
                     android:gravity="center_horizontal"
-                    android:text="string/empty1"
+                    android:text="@string/feed_empty1"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -261,7 +261,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
-                    android:text="string/empty2"
+                    android:text="@string/feed_empty2"
                     android:textStyle="normal" />
             </LinearLayout>
 
