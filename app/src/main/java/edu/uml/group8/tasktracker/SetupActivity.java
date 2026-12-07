@@ -7,10 +7,13 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavDirections;
 import androidx.navigation.Navigation;
@@ -32,10 +35,16 @@ public class SetupActivity extends AppCompatActivity {
 
     private ActivitySetupBinding binding;
 
-    private Client client;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        // Top bar setup
+        EdgeToEdge.enable(
+                this,
+                SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+                SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        );
+
         super.onCreate(savedInstanceState);
 
         // Setup View Binding
@@ -45,16 +54,6 @@ public class SetupActivity extends AppCompatActivity {
 
         // Loading Dialog
         loadingDialog = new LoadingDialog(this, R.color.brand_primary_emerald);
-
-        // Client Init
-        client = new Client(this);
-
-        EdgeToEdge.enable(this);
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
         // Auth Check
         String savedAuthKey = AppPreferences.getAuthToken(this);
