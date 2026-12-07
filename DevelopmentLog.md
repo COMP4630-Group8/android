@@ -138,7 +138,9 @@ A chronological record of changes, pull requests, and individual contributions.
 #### Peter Soboyejo
 * **Focus Area:** Web Server and Final API implmentations
 * **Pull Requests:**
-  * None at this moment
+  * **[#18](https://github.com/COMP4630-Group8/android/pull/18) — Setup Activity Part 2** *(Merged)*:
+    * Addition of `login()` method to the `Client.java` file
+    * Functional Async functionality and implementation for `EnterSecretKeyFragment` class
 
 #### Taylor McDermott
 * **Focus Area:** User Interface
@@ -160,6 +162,10 @@ A chronological record of changes, pull requests, and individual contributions.
     * Creation of UserSummary Object Type
     * Conversion to SafeArgs
     * Authorization Check upon initial launch to determine Activity state condition
+  * **[#18](https://github.com/COMP4630-Group8/android/pull/18) — Setup Activity Part 2** *(Merged)*:
+    * Creation of back button for `enterSecretKeyFragment`
+    * Added additional EditText field for users display name
+    * Overall clean up Fragment resources in `setup_nav_graph`
 
 #### Yuuki Akira
 * **Focus Area:** TBD
