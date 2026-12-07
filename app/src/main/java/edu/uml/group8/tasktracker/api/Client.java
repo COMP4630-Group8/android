@@ -10,6 +10,7 @@ import android.webkit.MimeTypeMap;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import edu.uml.group8.tasktracker.AppPreferences;
 import edu.uml.group8.tasktracker.api.models.CreateLeagueRequest;
 import edu.uml.group8.tasktracker.api.models.League;
 import edu.uml.group8.tasktracker.api.models.Participant;
@@ -39,13 +40,16 @@ import okio.Source;
 
 public class Client {
     private static final String BASE_URL = "https://tracker.petersoboyejo.com/api";
-    private static final String TEST_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDY3YzlkZDcxNWIzNzAwY2I4NjJjNyIsImlhdCI6MTc5NTU4NzIyOSwiZXhwIjoxNzk4MTc5MjI5fQ.lPNRS6ENFMLIMR12dNzsRG5XHMdqnNuPH0p2ApecBck";
+//    private static final String TEST_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMDY3YzlkZDcxNWIzNzAwY2I4NjJjNyIsImlhdCI6MTc5NTU4NzIyOSwiZXhwIjoxNzk4MTc5MjI5fQ.lPNRS6ENFMLIMR12dNzsRG5XHMdqnNuPH0p2ApecBck";
     private final OkHttpClient client;
     private final Context context;
+    
+    private final String authKey;
 
     public Client(Context context) {
         this.context = context;
         this.client = new OkHttpClient();
+        this.authKey = AppPreferences.getAuthToken(context);
     }
 
     public List<League> getLeagues() throws JSONException {
@@ -54,7 +58,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/")
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
         try {
             Response response = client.newCall(request).execute();
@@ -88,7 +92,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/join?code=" + code)
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .put(RequestBody.create(new byte[0], null)) // empty body
                 .build();
         try {
@@ -119,7 +123,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/" + leagueID)
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
         try {
             Response response = client.newCall(request).execute();
@@ -149,7 +153,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/" + leagueID + "/tasks/" + taskID)
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
         try {
             Response response = client.newCall(request).execute();
@@ -179,7 +183,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/" + leagueID + "/tasks")
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
         try {
             Response response = client.newCall(request).execute();
@@ -213,7 +217,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/user/agenda")
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
         try {
             Response response = client.newCall(request).execute();
@@ -247,7 +251,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/" + leagueID + "/submissions")
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
         try {
             Response response = client.newCall(request).execute();
@@ -282,7 +286,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/" + leagueID + "/submissions?task=" + taskID)
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
         try {
             Response response = client.newCall(request).execute();
@@ -317,7 +321,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/user/feed")
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
         try {
             Response response = client.newCall(request).execute();
@@ -346,7 +350,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/create")
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .post(body)
                 .build();
         try {
@@ -388,7 +392,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/" + leagueID + "/submit")
                 .post(body)
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
 
         try {
@@ -416,7 +420,7 @@ public class Client {
         Request request = new Request.Builder()
                 .url(BASE_URL + "/leagues/" + leagueID + "/members")
                 .addHeader("Accept", "application/json")
-                .addHeader("Authorization", TEST_KEY)
+                .addHeader("Authorization", authKey)
                 .build();
         try {
             Response response = client.newCall(request).execute();
@@ -435,6 +439,38 @@ public class Client {
             throw new RuntimeException(e.getMessage());
         }
         return participants;
+    }
+
+    // Register Account
+    public String register(String displayName, String fullName) throws JSONException {
+        String key;
+        JSONObject responseData;
+        JSONObject requestData = new JSONObject();
+        requestData.put("display_name", displayName);
+        requestData.put("full_name", fullName);
+        RequestBody body = RequestBody.create(requestData.toString(), MediaType.get("application/json; charset=utf-8"));
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/auth/register")
+                .addHeader("Accept", "application/json")
+                .post(body)
+                .build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                throw new IOException("Failed to complete request.");
+            }
+            responseData = new JSONObject(response.body().string()).optJSONObject("data");
+            if (responseData != null) {
+                AppPreferences.setAuthToken(context, responseData.optString("jwt_token"));
+                AppPreferences.setAuthExp(context, responseData.optString("expires"));
+                key = responseData.optString("key");
+            } else {
+                throw new IOException("Failed to parse response");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e.getMessage());
+        }
+        return key;
     }
 
     private String generateFileName(Uri uri) {

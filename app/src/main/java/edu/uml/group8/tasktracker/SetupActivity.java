@@ -11,8 +11,12 @@ import androidx.core.view.WindowInsetsCompat;
 
 import edu.uml.group8.tasktracker.databinding.ActivityMainBinding;
 import edu.uml.group8.tasktracker.databinding.ActivitySetupBinding;
+import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
 
 public class SetupActivity extends AppCompatActivity {
+
+    // UI elements
+    private LoadingDialog loadingDialog;
 
     private ActivitySetupBinding binding;
 
@@ -26,11 +30,20 @@ public class SetupActivity extends AppCompatActivity {
         setContentView(rootView);
 
         EdgeToEdge.enable(this);
-        //setContentView(R.layout.activity_setup);
         ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        // Auth Check
+        String savedAuthKey = AppPreferences.getAuthToken(this);
+        if (savedAuthKey != null) {
+            loadingDialog = new LoadingDialog(this, R.color.brand_primary_emerald);
+            loadingDialog.show();
+        }
+
+        // TODO: Verify expiration and see if auth can be refreshed
+
     }
 }

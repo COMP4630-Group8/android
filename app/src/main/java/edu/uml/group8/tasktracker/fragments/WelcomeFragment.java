@@ -13,7 +13,6 @@ import android.view.ViewGroup;
 import android.widget.Button;
 
 import edu.uml.group8.tasktracker.R;
-import edu.uml.group8.tasktracker.databinding.FragmentSecretKeyBinding;
 import edu.uml.group8.tasktracker.databinding.FragmentWelcomeBinding;
 
 public class WelcomeFragment extends Fragment {
