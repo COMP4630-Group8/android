@@ -21,7 +21,11 @@
         android:id="@+id/secretKeyFragment"
         android:name="edu.uml.group8.tasktracker.fragments.SecretKeyFragment"
         android:label="fragment_secret_key"
-        tools:layout="@layout/fragment_secret_key" />
+        tools:layout="@layout/fragment_secret_key" >
+        <argument
+            android:name="secretKey"
+            app:argType="string" />
+    </fragment>
     <fragment
         android:id="@+id/enterSecretKeyFragment"
         android:name="edu.uml.group8.tasktracker.fragments.EnterSecretKeyFragment"

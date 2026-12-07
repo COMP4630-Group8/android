@@ -40,32 +40,13 @@ public class SecretKeyFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        //KeyGenParameterSpec keySpec = new KeyGenParameterSpec.Builder(
-        //);
-        //KeyGenerator keyGen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
-        KeyGenerator keyGen = null;
-        try {
-            keyGen = KeyGenerator.getInstance("AES");
-        } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException(e);
-        }
-        //keyGen.init(256);
-        try {
-            keyGen.init(
-                    new KeyGenParameterSpec.Builder("key2",
-                            KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
-                            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                            .build()
-            );
-        } catch (InvalidAlgorithmParameterException e) {
-            throw new RuntimeException(e);
-        }
-        SecretKey key = keyGen.generateKey();
-        String keyString = key.toString();
-        binding.textViewSecretKey.setText(keyString);
 
-        // TODO: Save secret key?
+        // Load Fragment Args
+        if (getArguments() != null) {
+            SecretKeyFragmentArgs args = SecretKeyFragmentArgs.fromBundle(getArguments());
+            String secretKey = args.getSecretKey();
+            binding.textViewSecretKey.setText(secretKey);
+        }
 
         Button buttonSecretKeyCopyToClipboard = binding.buttonSecretKeyCopyToClipboard;
         buttonSecretKeyCopyToClipboard.setOnClickListener(new View.OnClickListener() {
@@ -87,5 +68,6 @@ public class SecretKeyFragment extends Fragment {
                 startActivity(intent);
             }
         });
+
     }
 }

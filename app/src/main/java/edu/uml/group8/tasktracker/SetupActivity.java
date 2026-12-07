@@ -2,6 +2,7 @@ package edu.uml.group8.tasktracker;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +10,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import edu.uml.group8.tasktracker.api.models.Submission;
 import edu.uml.group8.tasktracker.databinding.ActivityMainBinding;
 import edu.uml.group8.tasktracker.databinding.ActivitySetupBinding;
 import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
@@ -41,9 +47,17 @@ public class SetupActivity extends AppCompatActivity {
         if (savedAuthKey != null) {
             loadingDialog = new LoadingDialog(this, R.color.brand_primary_emerald);
             loadingDialog.show();
+        } else {
+            // TODO: Verify expiration and see if auth can be refreshed
+            ExecutorService executor = Executors.newSingleThreadExecutor();
+            executor.execute(() -> {
+                try {
+                    List<Submission> result = client.getTaskSubmissions(leagueID, taskID);
+                } catch (Exception e) {
+                    Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            });
         }
-
-        // TODO: Verify expiration and see if auth can be refreshed
 
     }
 }

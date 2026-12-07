@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import edu.uml.group8.tasktracker.api.models.UserSummary;
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
@@ -441,6 +442,30 @@ public class Client {
         return participants;
     }
 
+    public UserSummary getUserSummary() throws JSONException {
+        UserSummary um;
+        JSONObject responseData;
+        Request request = new Request.Builder()
+                .url(BASE_URL + "/user/summary")
+                .addHeader("Accept", "application/json")
+                .addHeader("Authorization", authKey)
+                .build();
+        try {
+            Response response = client.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                throw new IOException("Failed to complete request.");
+            }
+            responseData = new JSONObject(response.body().string()).optJSONObject("data");
+            if (responseData == null) {
+                throw new IOException("Failed to parse response");
+            }
+            um = new UserSummary(responseData.toString());
+        } catch (IOException e) {
+            throw new RuntimeException(e.getMessage());
+        }
+        return um;
+    }
+
     // Register Account
     public String register(String displayName, String fullName) throws JSONException {
         String key;
@@ -457,7 +482,8 @@ public class Client {
         try {
             Response response = client.newCall(request).execute();
             if (!response.isSuccessful()) {
-                throw new IOException("Failed to complete request.");
+                String errorMessage = new JSONObject(response.body().string()).optString("message", null);
+                throw new IOException(errorMessage);
             }
             responseData = new JSONObject(response.body().string()).optJSONObject("data");
             if (responseData != null) {
