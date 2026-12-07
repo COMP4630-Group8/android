@@ -136,7 +136,7 @@ A chronological record of changes, pull requests, and individual contributions.
 ### Contributions and Changes
 
 #### Peter Soboyejo
-* **Focus Area:** TBD
+* **Focus Area:** Web Server and Final API implmentations
 * **Pull Requests:**
   * None at this moment
 
@@ -150,9 +150,16 @@ A chronological record of changes, pull requests, and individual contributions.
     * Two strings being referenced in fragment_league_details.xml didn't exist in strings.xml ("empty1" and "empty2") - I fixed these to reference their proper strings ("feed_empty1" and "feed_empty2"). The app should run properly now
 
 #### Alex Bircsak
-* **Focus Area:** TBD
+* **Focus Area:** Inital Activity Fragments and User Authorization
 * **Pull Requests:**
-  * None at this moment
+  * **[#17](https://github.com/COMP4630-Group8/android/pull/17) — Setup Activity Part 1** *(Merged)*:
+    * New Navigation Layout added for SetupActivity with the addition of 3 Fragment that are housed within it
+    * Functional Copy to Clipboard
+    * Functional User registration
+    * Creation of UserViewModel
+    * Creation of UserSummary Object Type
+    * Conversion to SafeArgs
+    * Authorization Check upon initial launch to determine Activity state condition
 
 #### Yuuki Akira
 * **Focus Area:** TBD
