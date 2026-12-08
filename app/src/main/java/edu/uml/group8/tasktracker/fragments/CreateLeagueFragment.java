@@ -237,7 +237,8 @@ public class CreateLeagueFragment extends Fragment {
     private void updateUI() {
         // Refresh everything in the Recycler View starting from position 0
         adapter.notifyItemRangeChanged(0, newTasks.size());
-        newTaskCount.setText(String.format("Tasks (%d)", newTasks.size()));
+        if (getContext() != null)
+            newTaskCount.setText(getContext().getString(R.string.leagues_in_progress, newTasks.size()));
     }
 
 }

@@ -1,6 +1,7 @@
 package edu.uml.group8.tasktracker.adapters;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -38,6 +39,8 @@ public class ParticipantsAdapter extends RecyclerView.Adapter<ParticipantsAdapte
     @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull ParticipantsHolder holder, int position) {
+        Context context = holder.itemView.getContext();
+
         Participant participant = participants.get(position);
         int completed = participant.getTasksCompleted();
         int progressPercent = 0;
@@ -46,7 +49,8 @@ public class ParticipantsAdapter extends RecyclerView.Adapter<ParticipantsAdapte
         }
         holder.participantName.setText(participant.getUser().getDisplayName());
         holder.participantRewardChip.setText("+ " + participant.getPoints() + "pts");
-        holder.participantProgressTV.setText(String.format("%d/%d Tasks Completed", participant.getTasksCompleted(), total_tasks));
+        holder.participantProgressTV.setText(context.getString(R.string.participants_card_item_progress,
+                participant.getTasksCompleted(), total_tasks));
         holder.participantProgressPercentTV.setText(progressPercent + "%");
         holder.participantProgressBar.setProgress(progressPercent);
     }

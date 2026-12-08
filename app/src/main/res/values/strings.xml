@@ -1,8 +1,6 @@
 <resources>
     <string name="app_name">TaskTracker</string>
 
-    <!-- NOTE: %1$s is placeholder for strings, %2$s is placeholder for integers -->
-
     <!-- === ActivitySetup === -->
     <!-- Welcome -->
     <string name="welcome_title">Welcome!</string>
@@ -36,7 +34,7 @@
 
     <!-- Leagues -->
     <string name="leagues_active_leagues">Active Leagues</string>
-    <string name="leagues_in_progress">%2$s in progress</string>
+    <string name="leagues_in_progress">%1$d in progress</string>
     <string name="leagues_empty1">No Active Leagues</string>
     <string name="leagues_empty2">Nothing active right now. If you have an invite code, tap join above—or create a league and bring your friends along.</string>
     <string name="leagues_create_league_button">Create League</string>
@@ -46,7 +44,7 @@
     <string name="create_league_event_name_hint">Enter your event name here</string>
     <string name="create_league_start_date">Start Date</string>
     <string name="create_league_end_date">End Date</string>
-    <string name="create_league_tasks">Tasks (%2$s)</string>
+    <string name="create_league_tasks">Tasks (%1$d)</string>
     <string name="create_league_add_task_button">Add Task</string>
     <string name="create_league_task_title">Task Title</string>
     <string name="create_league_task_title_hint">Enter your task title here</string>
@@ -54,12 +52,14 @@
     <string name="create_league_task_description_hint">Write a short description of what participants should do</string>
     <string name="create_league_task_point_value">Point Value</string>
     <string name="create_league_task_image_upload_checkbox">Image Upload Required for Submission</string>
-    <string name="create_league_num_tasks">Tasks (%2$s)</string>
+    <string name="create_league_num_tasks">Tasks (%1$d)</string>
 
     <!-- League Details -->
     <string name="random_paragraph">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.</string>
     <!-- NOTE: Fragment uses string resources from League Card Item and Feed -->
-    <string name="league_details_share">Share Invite Link</string>
+    <string name="league_details_invite_notification">You have been invited to join a league</string>
+    <string name="league_details_invite_code">Your invite code is %1$s</string>
+    <string name="league_details_share">Share via</string>
     <string name="league_details_updates">League Updates</string>
 
     <!-- League Participants -->
@@ -93,34 +93,34 @@
     <!-- League Card Item -->
     <string name="card_event_name">%1$s</string>
     <string name="card_event_host">Hosted by %1$s</string>
-    <string name="card_num_days_active">Started %2$sd ago</string>
-    <string name="card_num_days_left">Ends in %2$sd</string>
+    <string name="card_num_days_active">Started %1$dd ago</string>
+    <string name="card_num_days_left">Ends in %1$dd</string>
     <plurals name="card_num_participants">
-        <item quantity="one">%2$s Participant</item>
-        <item quantity="other">%2$s Participants</item>
+        <item quantity="one">%1$d Participant</item>
+        <item quantity="other">%1$d Participants</item>
     </plurals>
     <string name="card_num_participants_temp">x Participants</string>
-    <string name="card_progress">Your progress (%2$s/%2$s)</string>
-    <string name="card_percent_progress">%2$s\%</string>
+    <string name="card_progress">Your progress (%1$d/%2$d)</string>
+    <string name="card_percent_progress">%1$d\%</string>
     <string name="card_view_event_button">View League</string>
 
     <!-- Navigation Button -->
     <string name="navigation_button_tasks">Tasks</string>
-    <string name="navigation_button_num_tasks">%2$s Tasks</string>
+    <string name="navigation_button_num_tasks">%1$d Tasks</string>
 
     <!-- Participants Card Item -->
     <string name="participants_card_item_name">%1$s</string>
-    <string name="participants_card_item_points">+ %2$spts</string>
-    <string name="participants_card_item_progress">%2$s/%2$s Tasks Completed</string>
-    <string name="participants_card_item_percent_progress">%2$s%</string>
+    <string name="participants_card_item_points">+ %1$dpts</string>
+    <string name="participants_card_item_progress">%1$s/%2$d Tasks Completed</string>
+    <string name="participants_card_item_percent_progress">%1$d%</string>
 
     <!-- Submission Card -->
     <string name="submission_card_name">%1$s</string>
     <string name="submission_card_completed">Completed</string>
     <string name="submission_card_task_name">%1$s</string>
     <plurals name="submission_card_submitted_hrs_ago">
-        <item quantity="one">%2$shr ago</item>
-        <item quantity="other">%2$shrs ago</item>
+        <item quantity="one">%1$dhr ago</item>
+        <item quantity="other">%1$dhrs ago</item>
     </plurals>
     <string name="submission_card_submitted_hrs_ago_temp">Submitted xhr ago</string>
     <string name="submission_card_league_name">League Name</string>
@@ -139,7 +139,7 @@
     <!-- Task Card Item -->
 
     <!-- Task Creation Card -->
-    <string name="task_creation_card_task_num">Task %2$s</string>
+    <string name="task_creation_card_task_num">Task %1$d</string>
     <string name="task_creation_card_remove">Remove</string>
     <string name="task_creation_card_task_title">Task Title</string>
     <string name="task_creation_card_task_title_hint">Enter your task title here</string>
@@ -147,7 +147,7 @@
     <string name="task_creation_card_task_description_hint">Write a short description of what participants should do</string>
     <string name="task_creation_card_task_points">Task Points</string>
     <string name="task_creation_card_reward">Reward</string>
-    <string name="task_creation_card_points">%2$spts</string>
+    <string name="task_creation_card_points">%1$dpts</string>
     <string name="task_creation_card_points_image_upload_required">Image Upload Required for Submission</string>
 
 </resources>

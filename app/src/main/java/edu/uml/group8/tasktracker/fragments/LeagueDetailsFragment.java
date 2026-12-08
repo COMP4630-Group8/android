@@ -123,9 +123,11 @@ public class LeagueDetailsFragment extends Fragment {
                 if (league.getInviteCode() != null) {
                     Intent sendIntent = new Intent(Intent.ACTION_SEND);
                     sendIntent.setType("text/plain");
-                    sendIntent.putExtra(Intent.EXTRA_SUBJECT, "You have been invited to join a league");
-                    sendIntent.putExtra(Intent.EXTRA_TEXT, String.format("Your invite code is %s", league.getInviteCode()));
-                    Intent shareIntent = Intent.createChooser(sendIntent, "Share via");
+                    sendIntent.putExtra(Intent.EXTRA_SUBJECT, R.string.league_details_invite_notification);
+                    if (getContext() != null)
+                        sendIntent.putExtra(Intent.EXTRA_TEXT, getContext().getString(
+                                R.string.league_details_invite_code, league.getInviteCode()));
+                    Intent shareIntent = Intent.createChooser(sendIntent, getContext().getString(R.string.league_details_share));
                     startActivity(shareIntent);
                 }
             }
