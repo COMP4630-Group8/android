@@ -104,7 +104,6 @@ public class LeagueDetailsFragment extends Fragment {
 
         recyclerView = binding.rvGroupSubmissions;
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        Client api = new Client(getContext()); // API for HTTP requests
 
         // Button Listeners
 
