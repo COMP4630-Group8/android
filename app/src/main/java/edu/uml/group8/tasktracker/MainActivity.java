@@ -156,69 +156,6 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private int getSelectedTab(NavController controller, int destinationId) {
-
-        // Feed
-        if (destinationId == R.id.feedFragment) {
-            return R.id.feedFragment;
-        }
-
-        // Leagues
-        if (destinationId == R.id.leaguesFragment ||
-                destinationId == R.id.createLeagueFragment ||
-                destinationId == R.id.leagueDetailsFragment ||
-                destinationId == R.id.tasksFragment ||
-                destinationId == R.id.leagueParticipantsFragment) {
-            return R.id.leaguesFragment;
-        }
-
-        // Agenda
-        if (destinationId == R.id.agendaFragment) {
-            return R.id.agendaFragment;
-        }
-
-        // Settings
-        if (destinationId == R.id.profileFragment) {
-            return R.id.profileFragment;
-        }
-
-        // Task details
-        if (destinationId == R.id.taskFragment) {
-            NavBackStackEntry previousEntry = controller.getPreviousBackStackEntry();
-            if (previousEntry != null) {
-                int previousDestination = previousEntry.getDestination().getId();
-                if (previousDestination == R.id.leagueDetailsFragment || previousDestination == R.id.tasksFragment) {
-                    return R.id.leaguesFragment;
-                }
-                if (previousDestination == R.id.feedFragment) {
-                    return R.id.feedFragment;
-                }
-            }
-            return bottomNav.getSelectedItemId();
-        }
-
-        // Submit Fragment
-        if (destinationId == R.id.submitFragment) {
-            NavBackStackEntry previousEntry = controller.getPreviousBackStackEntry();
-            if (previousEntry != null) {
-                int previousDestination = previousEntry.getDestination().getId();
-                if (previousDestination == R.id.tasksFragment) {
-                    return R.id.leaguesFragment;
-                }
-                if (previousDestination == R.id.taskFragment) {
-                    // can either go back to leaguesFragment or feedFragment, hard to tell how to do this
-                }
-                if (previousDestination == R.id.agendaFragment) {
-                    return R.id.agendaFragment;
-                }
-            }
-            return bottomNav.getSelectedItemId();
-        }
-
-        return -1;
-    }
-
-
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         return super.onCreateOptionsMenu(menu);
