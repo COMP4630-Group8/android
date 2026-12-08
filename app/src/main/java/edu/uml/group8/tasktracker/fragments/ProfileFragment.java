@@ -126,7 +126,7 @@ public class ProfileFragment extends Fragment {
             int completedTasks = 0;
             for (int i = 0; i < summary.getSummaries().size(); i++) {
                 Summary s = summary.getSummaries().get(i);
-                completedTasks += 0; // TODO
+                completedTasks += s.getTasksCompleted();
             }
             completedTasksCount.setText(String.valueOf(completedTasks));
             pointsEarned.setText(String.valueOf(summary.getPointsEarned()));
