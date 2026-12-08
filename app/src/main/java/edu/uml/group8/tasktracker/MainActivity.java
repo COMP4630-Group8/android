@@ -1,3 +1,35 @@
+/***********************************************
+     Project Team: 8
+     Primary Developer(s): Alex Bircsak, Peter Soboyejo, Yuuki Akira, and Taylor McDermott​
+     Date: 12/07/2026 Purpose: Activity starting point for applications main functionality
+     External APIs/Libraries:
+        - OkHTTP: https://github.com/lysine-dev/okhttp
+        - Glide: https://github.com/bumptech/glide
+     External Code References: None
+     Sources of Help: StackOverflow, geeksforgeeks.org and Android API Docs
+ ***********************************************/
+
+/*
+    Mobile App Development I -- COMP.4630 Honor Statement
+    The practice of good ethical behavior is essential for maintaining good order
+    in the classroom, providing an enriching learning experience for students, and
+    training as a practicing computing professional upon graduation. This practice
+    is manifested in the University's Academic Integrity policy. Students are
+    expected to strictly avoid academic dishonesty and adhere to the Academic
+    Integrity policy as outlined in the course catalog. Violations will be dealt
+    with as outlined therein. For this team project, your team must complete the
+    app’s core design and implementation. Instructor-approved data APIs may supply
+    external information, but must not replace the team’s own development of major
+    features. External resources and assistance must be acknowledged as required by
+    these instructions. Unauthorized assistance and presenting others’ work as your
+    own are prohibited.
+    I certify that the work submitted by our team is our own, except for approved
+    and properly acknowledged external resources, and was completed in a manner
+    consistent with this document, the course Academic Integrity Policy on Canvas,
+    and the UMass Lowell Academic Integrity Policy.
+    Date: 12/07/2026
+    Names: Alex Bircsak, Peter Soboyejo, Yuuki Akira, and Taylor McDermott
+*/
 
 package edu.uml.group8.tasktracker;
 
