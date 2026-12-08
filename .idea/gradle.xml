@@ -8,8 +8,8 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
-            <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/app" />
+            <option value="/run/media/azria/DEV/College/Junior/task_tracker/android" />
+            <option value="/run/media/azria/DEV/College/Junior/task_tracker/android/app" />
           </set>
         </option>
       </GradleProjectSettings>

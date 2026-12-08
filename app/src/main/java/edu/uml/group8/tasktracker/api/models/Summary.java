@@ -8,7 +8,7 @@ import java.io.IOException;
 public class Summary {
 
     private final String id;
-    private final int ranking;
+    private final int ranking, tasksCompleted;
     private final int pointsEarned;
     private final League league;
 
@@ -17,6 +17,7 @@ public class Summary {
         this.id = obj.optString("id");
         this.ranking = obj.optInt("ranking");
         this.pointsEarned = obj.optInt("points_earned");
+        this.tasksCompleted = obj.optInt("tasks_completed");
 
         JSONObject leagueObj = obj.optJSONObject("league");
         if (leagueObj != null) {
@@ -24,6 +25,10 @@ public class Summary {
         } else {
             throw new IOException("Failed to parse league data from Summary");
         }
+    }
+
+    public int getTasksCompleted() {
+        return tasksCompleted;
     }
 
     public String getId() {

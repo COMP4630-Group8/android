@@ -173,14 +173,11 @@ public class LeagueDetailsFragment extends Fragment {
 
     @SuppressLint({"SetTextI18n", "DefaultLocale"})
     private void updateUI() {
-        // TODO: Have the text reflect properly and not show negative values
-//        long starts = Utils.getDaysAgo(league.getStartDate());
-//        long ends = Utils.getDaysAgo(league.getEndDate());
         if (league != null) {
             titleTV.setText(league.getTitle());
             hostTV.setText("Hosted by " + league.getHost().getDisplayName());
             startTV.setText("Started " + Utils.getDaysAgo(league.getStartDate()) + " days ago");
-            endTV.setText("Ends in " + Utils.getDaysAgo(league.getEndDate()) + " days");
+            endTV.setText("Ends in " + Math.abs(Utils.getDaysAgo(league.getEndDate())) + " days");
             progressTV.setText(String.format("Your progress (%d/%d)", league.getTasksCompleted(), league.getTotalTasks()));
             progressPercentTV.setText(league.getProgress() + "%");
             viewTasksButton.setSubtitle(league.getTotalTasks() + " Tasks");

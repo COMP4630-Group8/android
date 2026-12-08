@@ -46,7 +46,7 @@ public class League {
     }
 
     public long getEndDateAsDays() {
-        return getDaysAgo(endDate);
+        return Math.abs(getDaysAgo(endDate));
     }
 
     public String getId() {
