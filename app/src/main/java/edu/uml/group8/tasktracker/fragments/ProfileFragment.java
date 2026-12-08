@@ -25,6 +25,9 @@ import android.widget.Toast;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
 import edu.uml.group8.tasktracker.AppPreferences;
 import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.SetupActivity;
@@ -116,9 +119,20 @@ public class ProfileFragment extends Fragment {
         RecyclerView rvSummaries = binding.rvSummaries;
         TextView historyHeader = binding.historyHeader;
 
+        TextView fullName = binding.profileFragmentFullName;
+        TextView displayName = binding.profileFragmentDisplayName;
+        TextView joinDate = binding.profileFragmentJoinDate;
+
         TextView completedLeaguesCount = binding.profileFragmentCompletedLeagues;
         TextView completedTasksCount = binding.profileFragmentCompletedTasks;
         TextView pointsEarned = binding.profileFragmentPointsEarned;
+
+        fullName.setText(summary.getFullName());
+        displayName.setText(summary.displayName);
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM, d yyyy", Locale.ENGLISH);
+        String formattedDate = summary.getDateCreated().format(formatter); // "December, 12 2026"
+        joinDate.setText(formattedDate);
 
         if (summary != null) {
 
