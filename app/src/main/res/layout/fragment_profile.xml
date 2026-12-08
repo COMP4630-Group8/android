@@ -87,7 +87,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="center_horizontal"
                                 android:text="0"
-                                android:textColor="@color/white"
+                                android:textColor="@color/md_theme_dark_onSurface"
                                 android:textSize="20sp"
                                 android:textStyle="bold" />
 
@@ -97,7 +97,7 @@
                                 android:layout_gravity="center_horizontal"
                                 android:gravity="center"
                                 android:text="Completed\nLeagues"
-                                android:textColor="@color/white" />
+                                android:textColor="@color/md_theme_dark_onSurface" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -112,7 +112,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="center_horizontal"
                                 android:text="0"
-                                android:textColor="@color/white"
+                                android:textColor="@color/md_theme_dark_onSurface"
                                 android:textSize="20sp"
                                 android:textStyle="bold" />
 
@@ -122,7 +122,7 @@
                                 android:layout_gravity="center_horizontal"
                                 android:gravity="center_horizontal"
                                 android:text="Completed\nTasks"
-                                android:textColor="@color/white" />
+                                android:textColor="@color/md_theme_dark_onSurface" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -137,7 +137,7 @@
                                 android:layout_height="wrap_content"
                                 android:gravity="center_horizontal"
                                 android:text="0"
-                                android:textColor="@color/white"
+                                android:textColor="@color/md_theme_dark_onSurface"
                                 android:textSize="20sp"
                                 android:textStyle="bold" />
 
@@ -146,7 +146,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center_horizontal"
                                 android:text="Points\nEarned"
-                                android:textColor="@color/white" />
+                                android:textColor="@color/md_theme_dark_onSurface" />
                         </LinearLayout>
 
                     </androidx.gridlayout.widget.GridLayout>

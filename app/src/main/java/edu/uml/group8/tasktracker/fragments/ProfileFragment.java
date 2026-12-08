@@ -28,8 +28,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import edu.uml.group8.tasktracker.AppPreferences;
 import edu.uml.group8.tasktracker.R;
 import edu.uml.group8.tasktracker.SetupActivity;
+import edu.uml.group8.tasktracker.api.models.Summary;
 import edu.uml.group8.tasktracker.api.models.UserSummary;
-import edu.uml.group8.tasktracker.databinding.FragmentEnterSecretKeyBinding;
 import edu.uml.group8.tasktracker.databinding.FragmentProfileBinding;
 import edu.uml.group8.tasktracker.dialogs.LoadingDialog;
 import edu.uml.group8.tasktracker.models.UserViewModel;
@@ -111,19 +111,38 @@ public class ProfileFragment extends Fragment {
     }
 
     private void updateUI() {
+
         LinearLayout emptyHistoryLL = binding.emptyHistoryLL;
         RecyclerView rvSummaries = binding.rvSummaries;
         TextView historyHeader = binding.historyHeader;
-        // Handle empty RV
-        if (summary.getSummaries().isEmpty()) {
-            emptyHistoryLL.setVisibility(View.VISIBLE);
-            rvSummaries.setVisibility(View.GONE);
-            historyHeader.setVisibility(View.GONE);
-        } else {
-            emptyHistoryLL.setVisibility(View.GONE);
-            rvSummaries.setVisibility(View.VISIBLE);
-            historyHeader.setVisibility(View.VISIBLE);
+
+        TextView completedLeaguesCount = binding.profileFragmentCompletedLeagues;
+        TextView completedTasksCount = binding.profileFragmentCompletedTasks;
+        TextView pointsEarned = binding.profileFragmentPointsEarned;
+
+        if (summary != null) {
+
+            completedLeaguesCount.setText(String.valueOf(summary.getSummaries().size()));
+            int completedTasks = 0;
+            for (int i = 0; i < summary.getSummaries().size(); i++) {
+                Summary s = summary.getSummaries().get(i);
+                completedTasks += 0; // TODO
+            }
+            completedTasksCount.setText(String.valueOf(completedTasks));
+            pointsEarned.setText(String.valueOf(summary.getPointsEarned()));
+
+            // Handle empty RV
+            if (summary.getSummaries().isEmpty()) {
+                emptyHistoryLL.setVisibility(View.VISIBLE);
+                rvSummaries.setVisibility(View.GONE);
+                historyHeader.setVisibility(View.GONE);
+            } else {
+                emptyHistoryLL.setVisibility(View.GONE);
+                rvSummaries.setVisibility(View.VISIBLE);
+                historyHeader.setVisibility(View.VISIBLE);
+            }
         }
+
     }
 
 }
