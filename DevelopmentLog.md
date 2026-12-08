@@ -131,7 +131,7 @@ A chronological record of changes, pull requests, and individual contributions.
 
 ---
 
-## Week 3 — [Nov 30 – Dev 6, 2026]
+## Week 3 — [Nov 30 – Dev 7, 2026]
 
 ### Contributions and Changes
 
@@ -141,6 +141,13 @@ A chronological record of changes, pull requests, and individual contributions.
   * **[#18](https://github.com/COMP4630-Group8/android/pull/18) — Setup Activity Part 2** *(Merged)*:
     * Addition of `login()` method to the `Client.java` file
     * Functional Async functionality and implementation for `EnterSecretKeyFragment` class
+  * **[#19](https://github.com/COMP4630-Group8/android/pull/19) — Profile Fragment** *(Merged)*:
+    * Confirmation Alert Dialog for Signing Out
+    * Renamed SettingsFragment to ProfileFragment
+    * Creation of MaterialCardView for ProfileFragment that houses user information
+    * Functional RecyclerView for Completed Leagues
+    * Added Honor Statement
+    * Formatting Corrections for Date days
 
 #### Taylor McDermott
 * **Focus Area:** User Interface
@@ -168,6 +175,8 @@ A chronological record of changes, pull requests, and individual contributions.
     * Overall clean up Fragment resources in `setup_nav_graph`
 
 #### Yuuki Akira
-* **Focus Area:** TBD
+* **Focus Area:** Account Managment
 * **Pull Requests:**
-  * None at this moment
+  * **[#19](https://github.com/COMP4630-Group8/android/pull/19) — Profile Fragment** *(Merged)*:
+    * Rendering of Statistical Data for ProfileFragment
+    * Date/Time conversions within the ProfileFragment
