@@ -1,5 +1,6 @@
 package edu.uml.group8.tasktracker.fragments;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -24,6 +25,7 @@ import edu.uml.group8.tasktracker.models.UserViewModel;
 public class WelcomeFragment extends Fragment {
     private FragmentWelcomeBinding binding;
     private LoadingDialog loadingDialog;
+    private Context context;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -33,6 +35,10 @@ public class WelcomeFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        // Get context
+        if (getContext() != null)
+            context = getContext();
 
         // View Model Init
         UserViewModel viewModel = new ViewModelProvider(this).get(UserViewModel.class);
@@ -52,7 +58,8 @@ public class WelcomeFragment extends Fragment {
                 String displayName = displayNameET.getText().toString();
                 String fullName = fullNameET.getText().toString();
                 if (displayName.isEmpty() || fullName.isEmpty()) {
-                    Toast.makeText(requireContext(), "Text field(s) cannot be left empty", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), context.getString(R.string.welcome_empty_text_field_error),
+                            Toast.LENGTH_SHORT).show();
                 } else {
                     loadingDialog.show();
                     viewModel.submitRegistration(displayName, fullName);

@@ -1,6 +1,7 @@
 package edu.uml.group8.tasktracker.adapters;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
@@ -24,6 +25,7 @@ public class TaskCreationAdapter extends RecyclerView.Adapter<TaskCreationAdapte
 
     private final List<TaskCreationItem> tasks;
     private final OnTaskCreationListener listener;
+    private Context context;
 
     public TaskCreationAdapter(List<TaskCreationItem> tasks, OnTaskCreationListener listener) {
         this.tasks = tasks;
@@ -40,12 +42,15 @@ public class TaskCreationAdapter extends RecyclerView.Adapter<TaskCreationAdapte
     @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull TaskCreationHolder holder, int position) {
+        if (holder.itemView.getContext() != null)
+            context = holder.itemView.getContext();
+
         TaskCreationItem task = tasks.get(position);
         holder.title.setText(task.getTitle());
         holder.description.setText(task.getDescription());
         holder.imagePerms.setChecked(task.isAcceptsImage());
-        holder.taskCount.setText(String.format("Task %d", position + 1));
-        holder.newTaskPoints.setText(String.format("%dpts", task.getPoints()));
+        holder.taskCount.setText(context.getString(R.string.task_creation_card_task_num, position + 1));
+        holder.newTaskPoints.setText(context.getString(R.string.task_creation_card_points, task.getPoints()));
         if (tasks.size() == 1) {
             holder.removeNewTaskButton.setVisibility(View.INVISIBLE);
         } else {

@@ -35,9 +35,15 @@ public class SubmissionCard extends MaterialCardView {
     private ImageView submissionImageView;
     private CardView imageCardView;
     private Chip rewardChip;
+    private Context context;
 
     public SubmissionCard(Context context, AttributeSet attrs) {
         super(context, attrs);
+
+        // Get context
+        if (getContext() != null)
+            context = getContext();
+
         // Inflate
         LayoutInflater.from(context).inflate(R.layout.submission_card, this, true);
 
@@ -128,11 +134,11 @@ public class SubmissionCard extends MaterialCardView {
     }
 
     public void setTime(String time) {
-        timeTV.setText(String.format("Submitted %s ago", time));
+        timeTV.setText(context.getString(R.string.submission_card_submitted_hrs_ago, time));
     }
 
     public void setReward(int points) {
-        rewardChip.setText(String.format("+ %dpts", points));
+        rewardChip.setText(context.getString(R.string.participants_card_item_points, points));
     }
 
     public void showLeagueName(boolean show) {
@@ -207,7 +213,7 @@ public class SubmissionCard extends MaterialCardView {
                 // submissionTime (String)
                 String timeAttr = a.getString(R.styleable.SubmissionCard_submissionTime);
                 if (timeAttr != null) {
-                    timeTV.setText(String.format("Submitted %s ago", timeAttr));
+                    timeTV.setText(context.getString(R.string.submission_card_submitted_hrs_ago, timeAttr));
                 }
 
                 // submissionReward (int)

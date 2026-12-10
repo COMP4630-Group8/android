@@ -1,6 +1,7 @@
 package edu.uml.group8.tasktracker.fragments;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -48,6 +49,7 @@ public class SubmitFragment extends Fragment {
     private TextView imageHint, notesHeader;
     private LoadingDialog loadingDialog;
     private Uri imageURI;
+    private Context context;
 
     private final ActivityResultLauncher<Intent> pickSingleImageLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -58,7 +60,8 @@ public class SubmitFragment extends Fragment {
                     imageHint.setVisibility(View.GONE);
                 }
             } else {
-                Toast.makeText(requireContext(), "No image selected", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), context.getString(R.string.submit_no_image),
+                        Toast.LENGTH_SHORT).show();
             }
     });
 
@@ -81,6 +84,9 @@ public class SubmitFragment extends Fragment {
             acceptsImage = args.getRequiresImage();
             leagueID = args.getLeagueID();
         }
+        // Get context
+        if (getContext() != null)
+            context = getContext();
         // Toolbar setup
         AppCompatActivity activity = (AppCompatActivity) requireActivity();
         if (activity.getSupportActionBar() != null) {
@@ -101,7 +107,7 @@ public class SubmitFragment extends Fragment {
         if (!acceptsImage) {
             imageUploadLL.setVisibility(View.GONE);
         } else {
-            notesHeader.setText("Notes (Optional)");
+            notesHeader.setText(context.getString(R.string.submit_notes));
             selectImageButton.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -115,7 +121,8 @@ public class SubmitFragment extends Fragment {
         SubmissionViewModel viewModel = new ViewModelProvider(this).get(SubmissionViewModel.class);
         viewModel.getCreatedSubmission().observe(getViewLifecycleOwner(), submission -> {
             loadingDialog.dismiss();
-            Toast.makeText(requireContext(), "Submission has been successfully added", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), context.getString(R.string.submit_success),
+                    Toast.LENGTH_SHORT).show();
             Navigation.findNavController(view).navigateUp();
         });
 

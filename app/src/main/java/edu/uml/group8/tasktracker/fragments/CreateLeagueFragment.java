@@ -2,6 +2,7 @@ package edu.uml.group8.tasktracker.fragments;
 
 import static java.util.concurrent.Executors.newSingleThreadExecutor;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -60,6 +61,7 @@ public class CreateLeagueFragment extends Fragment {
     private List<TaskCreationItem> newTasks;
     private LoadingDialog loadingDialog;
     private int originTab;
+    private Context context;
 
     public CreateLeagueFragment() {}
 
@@ -78,11 +80,14 @@ public class CreateLeagueFragment extends Fragment {
             originTab = args.getOriginTab();
         }
 
+        context = getContext();
+
         // View Model Setup
         LeagueViewModel viewModel = new ViewModelProvider(this).get(LeagueViewModel.class);
         viewModel.getCreatedLeague().observe(getViewLifecycleOwner(), league -> {
             loadingDialog.dismiss();
-            Toast.makeText(requireContext(), "League has been successfully created", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), context.getString(R.string.create_league_success),
+                    Toast.LENGTH_SHORT).show();
             Navigation.findNavController(view).navigateUp();
         });
 
@@ -237,7 +242,7 @@ public class CreateLeagueFragment extends Fragment {
     private void updateUI() {
         // Refresh everything in the Recycler View starting from position 0
         adapter.notifyItemRangeChanged(0, newTasks.size());
-        newTaskCount.setText(String.format("Tasks (%d)", newTasks.size()));
+        newTaskCount.setText(context.getString(R.string.leagues_in_progress, newTasks.size()));
     }
 
 }

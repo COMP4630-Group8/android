@@ -1,5 +1,6 @@
 package edu.uml.group8.tasktracker.fragments;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -42,6 +43,7 @@ public class ProfileFragment extends Fragment {
     private LoadingDialog loadingDialog;
     private UserSummary summary;
     private FragmentProfileBinding binding;
+    private Context context;
 
 
     public ProfileFragment() {}
@@ -54,6 +56,10 @@ public class ProfileFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        // Get context
+        if (getContext() != null)
+            context = getContext();
 
         // View Model Setup
         UserViewModel viewModel = new ViewModelProvider(this).get(UserViewModel.class);
@@ -94,14 +100,16 @@ public class ProfileFragment extends Fragment {
                 if (getContext() != null) {
                     new MaterialAlertDialogBuilder(getContext(), R.style.CustomAlertDialogTheme)
                             .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.rounded_edittext))
-                            .setMessage("Are you sure you want to sign out?")
-                            .setPositiveButton("Yes", (dialog, which) -> {
+                            .setMessage(context.getString(R.string.profile_sign_out_confirm_prompt))
+                            .setPositiveButton(context.getString(R.string.profile_sign_out_confirm_yes),
+                                    (dialog, which) -> {
                                 AppPreferences.setAuthToken(getContext(), null);
                                 AppPreferences.setAuthExp(getContext(), null);
                                 Intent intent = new Intent(requireContext(), SetupActivity.class);
                                 startActivity(intent);
                             })
-                            .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                            .setNegativeButton(context.getString(R.string.profile_sign_out_confirm_no),
+                                    (dialog, which) -> dialog.dismiss())
                             .show();
                 }
                 return menuItem.getItemId() == R.id.action_logout;

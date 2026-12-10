@@ -1,5 +1,6 @@
 package edu.uml.group8.tasktracker.fragments;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -28,6 +29,8 @@ public class EnterSecretKeyFragment extends Fragment {
     private LoadingDialog loadingDialog;
     private FragmentEnterSecretKeyBinding binding;
 
+    private Context context;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentEnterSecretKeyBinding.inflate(inflater, container, false);
@@ -36,6 +39,10 @@ public class EnterSecretKeyFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        // Get context
+        if (getContext() != null)
+            context = getContext();
 
         // View Model Init
         UserViewModel viewModel = new ViewModelProvider(this).get(UserViewModel.class);
@@ -71,7 +78,8 @@ public class EnterSecretKeyFragment extends Fragment {
         viewModel.getLoginStatus().observe(getViewLifecycleOwner(), status -> {
             loadingDialog.dismiss();
             if (status && getActivity() != null) {
-                Toast.makeText(requireContext(), "Authentication Successful", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), context.getString(R.string.enter_secret_key_success),
+                        Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(getActivity().getApplicationContext(), MainActivity.class);
                 startActivity(intent);
             }
