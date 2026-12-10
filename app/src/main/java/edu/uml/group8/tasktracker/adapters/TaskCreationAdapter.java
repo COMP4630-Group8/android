@@ -25,6 +25,7 @@ public class TaskCreationAdapter extends RecyclerView.Adapter<TaskCreationAdapte
 
     private final List<TaskCreationItem> tasks;
     private final OnTaskCreationListener listener;
+    private Context context;
 
     public TaskCreationAdapter(List<TaskCreationItem> tasks, OnTaskCreationListener listener) {
         this.tasks = tasks;
@@ -41,7 +42,8 @@ public class TaskCreationAdapter extends RecyclerView.Adapter<TaskCreationAdapte
     @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull TaskCreationHolder holder, int position) {
-        Context context = holder.itemView.getContext();
+        if (holder.itemView.getContext() != null)
+            context = holder.itemView.getContext();
 
         TaskCreationItem task = tasks.get(position);
         holder.title.setText(task.getTitle());

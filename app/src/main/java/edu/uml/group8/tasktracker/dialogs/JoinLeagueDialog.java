@@ -2,6 +2,7 @@ package edu.uml.group8.tasktracker.dialogs;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -23,21 +24,28 @@ public class JoinLeagueDialog extends DialogFragment {
     }
 
     private OnJoinLeagueDialogListener listener;
+    private Context context;
 
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
+        // Get context
+        if (getContext() != null)
+            context = getContext();
+
         View view = getLayoutInflater().inflate(R.layout.join_league_dialog, null);
         EditText editText = view.findViewById(R.id.et_dialog_input);
         return new MaterialAlertDialogBuilder(requireContext())
                 .setView(view)
                 .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.rounded_edittext))
-                .setPositiveButton("Join", (dialog, which) -> {
+                .setPositiveButton(context.getString(R.string.join_league_dialog_join),
+                        (dialog, which) -> {
                     if (listener != null) {
                         listener.onSubmit(editText.getText().toString().trim());
                     }
                 })
-                .setNegativeButton("Cancel", (dialog, which) -> dismiss())
+                .setNegativeButton(context.getString(R.string.join_league_dialog_cancel),
+                        (dialog, which) -> dismiss())
                 .create();
     }
 

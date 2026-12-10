@@ -33,9 +33,14 @@ public class TaskCard extends MaterialCardView {
     private final Button submitButton;
     private final Chip rewardChip;
     private final ConstraintLayout taskCardPhotoRequirementCL;
+    private Context context;
 
     public TaskCard(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
+
+        // Get context
+        if (getContext() != null)
+            context = getContext();
 
         // Inflate
         LayoutInflater.from(context).inflate(R.layout.task_card, this, true);
@@ -103,7 +108,7 @@ public class TaskCard extends MaterialCardView {
     }
 
     public void setPoints(int pts) {
-        rewardChip.setText("+ " + pts + "pts");
+        rewardChip.setText(context.getString(R.string.participants_card_item_points, pts));
     }
 
     public void hideLeagueName() {
@@ -155,7 +160,8 @@ public class TaskCard extends MaterialCardView {
 
                 // taskPoints (int)
                 int taskPointsAttr = a.getInt(R.styleable.TaskCard_taskPoints, 0);
-                rewardChip.setText("+ " + taskPointsAttr + "pts");
+                rewardChip.setText(context.getString(R.string.participants_card_item_points,
+                        taskPointsAttr));
 
                 // acceptsImage (boolean)
                 boolean acceptsImageAttr = a.getBoolean(R.styleable.TaskCard_acceptsImage, false);

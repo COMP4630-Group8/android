@@ -23,6 +23,7 @@ public class ParticipantsAdapter extends RecyclerView.Adapter<ParticipantsAdapte
 
     private static List<Participant> participants = Collections.emptyList();
     private static int total_tasks;
+    private Context context;
 
     public ParticipantsAdapter(List<Participant> participants, int total_tasks) {
         this.participants = participants;
@@ -39,7 +40,8 @@ public class ParticipantsAdapter extends RecyclerView.Adapter<ParticipantsAdapte
     @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull ParticipantsHolder holder, int position) {
-        Context context = holder.itemView.getContext();
+        if (holder.itemView.getContext() != null)
+            context = holder.itemView.getContext();
 
         Participant participant = participants.get(position);
         int completed = participant.getTasksCompleted();
@@ -48,10 +50,12 @@ public class ParticipantsAdapter extends RecyclerView.Adapter<ParticipantsAdapte
             progressPercent = (int) Math.round((completed * 100.0) / total_tasks);
         }
         holder.participantName.setText(participant.getUser().getDisplayName());
-        holder.participantRewardChip.setText("+ " + participant.getPoints() + "pts");
+        holder.participantRewardChip.setText(context.getString(R.string.participants_card_item_points,
+                participant.getPoints()));
         holder.participantProgressTV.setText(context.getString(R.string.participants_card_item_progress,
                 participant.getTasksCompleted(), total_tasks));
-        holder.participantProgressPercentTV.setText(progressPercent + "%");
+        holder.participantProgressPercentTV.setText(context.getString(R.string.card_percent_progress,
+                progressPercent));
         holder.participantProgressBar.setProgress(progressPercent);
     }
 

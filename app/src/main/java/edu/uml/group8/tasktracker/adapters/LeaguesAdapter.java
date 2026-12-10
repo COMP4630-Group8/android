@@ -1,6 +1,7 @@
 package edu.uml.group8.tasktracker.adapters;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,6 +22,7 @@ public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEv
 
     private static List<League> eventsList = Collections.emptyList();
     private final OnLeaguesListener listener;
+    private Context context;
     public LeaguesAdapter(List<League> eventsList, OnLeaguesListener listener) {
         this.eventsList = eventsList;
         this.listener = listener;
@@ -36,15 +38,23 @@ public class LeaguesAdapter extends RecyclerView.Adapter<LeaguesAdapter.ActiveEv
     @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull ActiveEventsHolder holder, int position) {
+        if (holder.itemView.getContext() != null)
+            context = holder.itemView.getContext();
+
         League event = eventsList.get(position);
         holder.eventTitle.setText(event.getTitle());
-        holder.hostName.setText("Hosted by " + event.getHost().getDisplayName());
-        holder.participants.setText(event.getParticipantCount() + " Participants");
-        holder.timeStarted.setText("Started " + event.getStartDateAsDays() + "d ago");
-        holder.timeEnds.setText("Ends in " + event.getEndDateAsDays() + " days");
+        holder.hostName.setText(context.getString(R.string.card_event_host,
+                event.getHost().getDisplayName()));
+        holder.participants.setText(context.getString(R.string.card_num_participants,
+                event.getParticipantCount()));
+        holder.timeStarted.setText(context.getString(R.string.card_num_days_active,
+                event.getStartDateAsDays()));
+        holder.timeEnds.setText(context.getString(R.string.card_num_days_left, event.getEndDateAsDays()));
         holder.progressIndicator.setProgress(event.getProgress());
-        holder.progressTV.setText("Your progress ("+ event.getTasksCompleted() + "/" + event.getTotalTasks() +")");
-        holder.progressPercentageTV.setText(event.getProgress() + "%");
+        holder.progressTV.setText(context.getString(R.string.card_progress, event.getTasksCompleted(),
+                event.getTotalTasks()));
+        holder.progressPercentageTV.setText(context.getString(R.string.card_percent_progress,
+                event.getProgress()));
     }
 
     @Override
