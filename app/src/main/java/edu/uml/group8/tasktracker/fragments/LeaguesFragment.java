@@ -1,5 +1,6 @@
 package edu.uml.group8.tasktracker.fragments;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -57,6 +58,8 @@ public class LeaguesFragment extends Fragment {
     private FragmentLeaguesBinding binding;
     private List<League> leagues;
 
+    private Context context;
+
 
     public LeaguesFragment() {}
 
@@ -73,6 +76,10 @@ public class LeaguesFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        // Get context
+        if (getContext() != null)
+            context = getContext();
 
         // View Model Init
         LeagueViewModel viewModel = new ViewModelProvider(this).get(LeagueViewModel.class);
@@ -165,7 +172,7 @@ public class LeaguesFragment extends Fragment {
             }
         });
         recyclerView.setAdapter(adapter);
-        leagueCountTV.setText(String.format("%d in progress", leagues.size()));
+        leagueCountTV.setText(context.getString(R.string.leagues_in_progress, leagues.size()));
         // Handle empty RV
         if (leagues.isEmpty()) {
             emptyLeaguesFragmentLL.setVisibility(View.VISIBLE);

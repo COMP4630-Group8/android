@@ -1,6 +1,7 @@
 package edu.uml.group8.tasktracker.fragments;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -62,6 +63,9 @@ public class LeagueDetailsFragment extends Fragment {
     private List<Submission> submissions;
     private int originTab;
 
+    // Context
+    private Context context;
+
     public LeagueDetailsFragment() {}
 
     @Override
@@ -78,6 +82,10 @@ public class LeagueDetailsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
 
+        // Get context
+        if (getContext() != null)
+            context = getContext();
+
         // Load ID passed from previous fragment
         if (getArguments() != null) {
             LeagueDetailsFragmentArgs args = LeagueDetailsFragmentArgs.fromBundle(getArguments());
@@ -88,6 +96,10 @@ public class LeagueDetailsFragment extends Fragment {
         // Loading Dialog
         loadingDialog = new LoadingDialog(getContext(), R.color.brand_primary_emerald);
         loadingDialog.show();
+
+        // Get context
+        if (getContext() != null)
+            context = getContext();
 
         // View Bindings
         viewTasksButton = binding.viewTasksButton;
@@ -124,10 +136,10 @@ public class LeagueDetailsFragment extends Fragment {
                     Intent sendIntent = new Intent(Intent.ACTION_SEND);
                     sendIntent.setType("text/plain");
                     sendIntent.putExtra(Intent.EXTRA_SUBJECT, R.string.league_details_invite_notification);
-                    if (getContext() != null)
-                        sendIntent.putExtra(Intent.EXTRA_TEXT, getContext().getString(
+                        sendIntent.putExtra(Intent.EXTRA_TEXT, context.getString(
                                 R.string.league_details_invite_code, league.getInviteCode()));
-                    Intent shareIntent = Intent.createChooser(sendIntent, getContext().getString(R.string.league_details_share));
+                    Intent shareIntent = Intent.createChooser(sendIntent,
+                            context.getString(R.string.league_details_share));
                     startActivity(shareIntent);
                 }
             }
@@ -177,13 +189,20 @@ public class LeagueDetailsFragment extends Fragment {
     private void updateUI() {
         if (league != null) {
             titleTV.setText(league.getTitle());
-            hostTV.setText("Hosted by " + league.getHost().getDisplayName());
-            startTV.setText("Started " + Utils.getDaysAgo(league.getStartDate()) + " days ago");
-            endTV.setText("Ends in " + Math.abs(Utils.getDaysAgo(league.getEndDate())) + " days");
-            progressTV.setText(String.format("Your progress (%d/%d)", league.getTasksCompleted(), league.getTotalTasks()));
-            progressPercentTV.setText(league.getProgress() + "%");
-            viewTasksButton.setSubtitle(league.getTotalTasks() + " Tasks");
-            viewMembersButton.setSubtitle(league.getParticipantCount() + " Members");
+            hostTV.setText(context.getString(R.string.card_event_host,
+                    league.getHost().getDisplayName()));
+            startTV.setText(context.getString(R.string.card_num_days_active, Utils.getDaysAgo(
+                    league.getStartDate())));
+            endTV.setText(context.getString(R.string.card_num_days_left, Math.abs(Utils.getDaysAgo(
+                    league.getEndDate()))));
+            progressTV.setText(context.getString(R.string.card_progress, league.getTasksCompleted(),
+                    league.getTotalTasks()));
+            progressPercentTV.setText(context.getString(R.string.card_percent_progress,
+                    league.getProgress()));
+            viewTasksButton.setSubtitle(context.getString(R.string.navigation_button_num_tasks,
+                    league.getTotalTasks()));
+            viewMembersButton.setSubtitle(context.getString(R.string.submission_card_submitted_hrs_ago,
+                    league.getParticipantCount()));
             progressBar.setProgress(league.getProgress());
         }
 
